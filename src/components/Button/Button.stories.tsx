@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Button } from "./Button";
+import { GoogleIcon } from "../icons/GoogleIcon";
 
 const meta: Meta<typeof Button> = {
   title: "Components/Button",
@@ -12,21 +13,37 @@ type Story = StoryObj<typeof Button>;
 
 export const Primary: Story = {
   args: {
-    children: "Click me",
+    children: "Login",
     variant: "primary",
+    fullWidth: true,
   },
 };
 
-export const Secondary: Story = {
+export const Google: Story = {
   args: {
-    children: "Secondary button",
     variant: "secondary",
+    fullWidth: true,
+    children: (
+      <>
+        Login with Google
+        <GoogleIcon />
+      </>
+    ),
+  },
+};
+
+export const Ghost: Story = {
+  args: {
+    children: "Forgot password?",
+    variant: "ghost",
   },
 };
 
 export const Disabled: Story = {
   args: {
-    children: "Disabled",
+    children: "Login",
+    variant: "primary",
+    fullWidth: true,
     disabled: true,
   },
 };

@@ -1,0 +1,18 @@
+.divider {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 12px;
+}
+
+.divider__line {
+  flex: 1;
+  height: 1px;
+  background: #e4e7ec;
+}
+
+.divider__text {
+  font-size: 14px;
+  color: #6b6b6b;
+  white-space: nowrap;
+}

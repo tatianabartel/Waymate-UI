@@ -1,8 +1,10 @@
-import React from "react";
+import type { ReactNode } from "react";
+import "./Button.css";
 
 export type ButtonProps = {
-  children: React.ReactNode;
-  variant?: "primary" | "secondary";
+  children: ReactNode;
+  variant?: "primary" | "secondary" | "ghost";
+  fullWidth?: boolean;
   disabled?: boolean;
   onClick?: () => void;
 };
@@ -10,23 +12,15 @@ export type ButtonProps = {
 export function Button({
   children,
   variant = "primary",
+  fullWidth = false,
   disabled = false,
   onClick,
 }: ButtonProps) {
   return (
     <button
-      type="button"
-      disabled={disabled}
+      className={`button button--${variant} ${fullWidth ? "button--full" : ""}`}
       onClick={onClick}
-      style={{
-        padding: "10px 16px",
-        borderRadius: "12px",
-        border: "none",
-        cursor: disabled ? "not-allowed" : "pointer",
-        background: variant === "primary" ? "#111827" : "#e5e7eb",
-        color: variant === "primary" ? "white" : "#111827",
-        opacity: disabled ? 0.6 : 1,
-      }}
+      disabled={disabled}
     >
       {children}
     </button>

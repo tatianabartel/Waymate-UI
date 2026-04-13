@@ -1,0 +1,73 @@
+.input-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  font-family: "Inter", sans-serif;
+}
+
+.input-field__label {
+  font-size: 14px;
+  font-weight: 500;
+  font-family: "Inter", sans-serif;
+  font-weight: bold;
+  color: #111827;
+}
+
+/* wrapper = border + layout */
+.input-field__wrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid #d0d5dd;
+  border-radius: 12px;
+  padding: 0 12px;
+  background: #ffffff;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+/* focus */
+.input-field__wrapper:focus-within {
+  border-color: #12b76a;
+  box-shadow: 0 0 0 4px rgba(18, 183, 106, 0.12);
+}
+
+/* input */
+.input-field__input {
+  flex: 1;
+  padding: 12px 0;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  background: transparent;
+  color: #6b6b6b;
+}
+
+.input-field__input::placeholder {
+  color: #6b6b6b;
+}
+
+/* icon */
+.input-field__icon {
+  display: flex;
+  align-items: center;
+  color: #6b6b6b;
+}
+
+.input-field__icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* icon zmena pri focus */
+.input-field__wrapper:focus-within .input-field__icon {
+  color: #12b76a;
+}
+
+/* disabled */
+.input-field__wrapper:has(input:disabled) {
+  background: #f2f4f7;
+  cursor: not-allowed;
+}
