@@ -7,3 +7,4 @@ export * from "./components/Input";
 export * from "./components/Divider";
 export * from "./components/TextLink";
 export * from "./components/LoginBox";
+export * from "./components/RegisterBox";

@@ -54,19 +54,19 @@ export function LoginBox({
             </TextLink>
           </div>
 
-          <Divider label="or" />
-
-          <Button variant="secondary" fullWidth onClick={onGoogleLoginClick}>
-            <>
-              <span>Login with Google</span>
-              <GoogleIcon />
-            </>
-          </Button>
-
           <Button fullWidth onClick={onLoginClick}>
             Login
           </Button>
         </div>
+
+        <Divider label="or" />
+
+        <Button variant="secondary" fullWidth onClick={onGoogleLoginClick}>
+          <>
+            <span>Login with Google</span>
+            <GoogleIcon />
+          </>
+        </Button>
 
         <div className="login-box__footer">
           <span className="login-box__footer-text">
