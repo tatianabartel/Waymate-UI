@@ -4,11 +4,26 @@ stages:
 prettier:
     stage: check
     image: oven/bun:1
-    script:
-        - bun install --frozen-lockfile
-        - bun format:check
-    rules:
-        - if: $CI_PIPELINE_SOURCE == "merge_request_event"
-        - if: $CI_COMMIT_BRANCH
     tags:
         - shared-fi
+    script:
+        - bun install --frozen-lockfile
+        - bun run format:check
+
+chromatic:
+    stage: check
+    image: oven/bun:1
+    tags:
+        - shared-fi
+    variables:
+        GIT_DEPTH: 0
+    before_script:
+        - apt-get update
+        - apt-get install -y git
+    script:
+        - bun install --frozen-lockfile
+        - bun run build-storybook
+        - bun run chromatic
+    rules:
+        - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+        - if: "$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH"
