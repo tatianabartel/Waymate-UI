@@ -24,6 +24,11 @@ chromatic:
     image: oven/bun:1
     tags:
         - shared-fi
+    variables:
+        GIT_DEPTH: 0
+    before_script:
+        - apt-get update
+        - apt-get install -y git
     script:
         - bun install --frozen-lockfile
         - bun run chromatic
