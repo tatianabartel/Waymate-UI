@@ -6,7 +6,7 @@ This repository contains reusable React components, Storybook setup for isolated
 
 ---
 
-## 🚀 Tech Stack
+## Tech Stack
 
 - React 19
 - TypeScript
@@ -15,7 +15,7 @@ This repository contains reusable React components, Storybook setup for isolated
 
 ---
 
-## 📦 Project Structure
+## Project Structure
 
 ```
 src/
@@ -33,7 +33,7 @@ src/
 
 ---
 
-## 🛠️ Getting Started
+## Getting Started
 
 ### Install dependencies
 
@@ -61,7 +61,7 @@ bun run build
 
 ---
 
-## 📚 Storybook
+## Storybook
 
 Storybook is used for developing and previewing components in isolation.
 
@@ -79,7 +79,7 @@ http://localhost:6006
 
 ---
 
-## 📦 Build Output
+## Build Output
 
 The library is built using Vite in library mode.
 
@@ -93,7 +93,7 @@ This contains the bundled components ready for consumption in other projects.
 
 ---
 
-## 🔗 Usage in Waymate (Local Development)
+## Usage in Waymate (Local Development)
 
 To use this library in the main Waymate project during development:
 
@@ -119,7 +119,7 @@ import { Button } from "waymate-ui";
 
 ---
 
-## 🧠 Notes
+## Notes
 
 - React is defined as a peer dependency to avoid duplication in consuming applications.
 - This repository is independent from the main Waymate Turborepo.
@@ -127,18 +127,18 @@ import { Button } from "waymate-ui";
 
 ---
 
-## 📌 Status
+## Status
 
 Initial setup complete:
 
-- ✅ Standalone repository
-- ✅ React + TypeScript
-- ✅ Storybook configured
-- ✅ Basic component structure
-- ✅ Library build setup
+- Standalone repository
+- React + TypeScript
+- Storybook configured
+- Basic component structure
+- Library build setup
 
 ---
 
-## 👩‍💻 Author
+## Author
 
-Waymate Team
+xbartel
