@@ -23,7 +23,7 @@
         "build-storybook": "storybook build",
         "format": "prettier . --write",
         "format:check": "prettier . --check",
-        "chromatic": "chromatic --exit-zero-on-changes"
+        "chromatic": "chromatic --exit-zero-on-changes --storybook-build-dir=storybook-static"
     },
     "peerDependencies": {
         "react": "^19.0.0",
