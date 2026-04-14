@@ -8,11 +8,11 @@
 .divider__line {
   flex: 1;
   height: 1px;
-  background: #e4e7ec;
+  background: var(--color-border);
 }
 
 .divider__text {
   font-size: 14px;
-  color: #6b6b6b;
+  color: var(--color-text-secondary);
   white-space: nowrap;
 }

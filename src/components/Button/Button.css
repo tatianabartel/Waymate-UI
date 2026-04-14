@@ -18,34 +18,35 @@
   width: 100%;
 }
 
-/* PRIMARY (zelený) */
+/* PRIMARY */
 .button--primary {
-  background: #11ad32;
-  color: #ffffff;
+  background: var(--color-primary);
+  color: var(--color-card);
 }
 
 .button--primary:hover {
-  background: #0e8f29;
+  background: var(--color-primary-hover);
 }
 
 /* SECONDARY */
 .button--secondary {
-  background: #f2f4f7;
-  color: #111827;
+  background: var(--color-secondary);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border); /* 🔥 pridaj */
 }
 
 .button--secondary:hover {
-  background: #e4e7ec;
+  background: var(--color-border);
 }
 
 /* GHOST */
 .button--ghost {
   background: transparent;
-  color: #344054;
+  color: var(--color-text-secondary);
 }
 
 .button--ghost:hover {
-  background: #f2f4f7;
+  background: var(--color-border);
 }
 
 /* DISABLED */
@@ -59,6 +60,7 @@
   transform: scale(0.97);
 }
 
+/* ICON */
 .google-icon {
   width: 18px;
   height: 18px;

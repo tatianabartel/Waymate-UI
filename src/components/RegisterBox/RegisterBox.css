@@ -24,7 +24,7 @@
   font-size: 28px;
   line-height: 34px;
   font-weight: 700;
-  color: #1d2433;
+  color: var(--color-text-primary);
 }
 
 .register-box__form {
@@ -37,7 +37,7 @@
   font-size: 14px;
   line-height: 20px;
   font-weight: 600;
-  color: #667085;
+  color: var(--color-text-secondary);
   text-align: center;
 }
 
@@ -52,5 +52,5 @@
 .register-box__footer-text {
   font-size: 14px;
   line-height: 20px;
-  color: #667085;
+  color: var(--color-text-secondary);
 }

@@ -24,7 +24,7 @@
   font-size: 30px;
   line-height: 38px;
   font-weight: 600;
-  color: #101828;
+  color: var(--color-text-primary);
 }
 
 .login-box__form {
@@ -36,7 +36,7 @@
 .login-box__forgot {
   display: flex;
   justify-content: flex-end;
-  color: #6b7280;
+  color: var(--color-text-secondary);
 }
 
 .login-box__footer {
@@ -50,5 +50,5 @@
 .login-box__footer-text {
   font-size: 14px;
   line-height: 20px;
-  color: #6b7280;
+  color: var(--color-text-secondary);
 }

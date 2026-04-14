@@ -9,22 +9,22 @@
   transition: color 0.2s ease;
 }
 
-/* GREEN (default) */
+/* PRIMARY (green) */
 .text-link--primary {
-  color: #11ad32;
+  color: var(--color-primary);
 }
 
 .text-link--primary:hover {
-  color: #0e8f29;
+  color: var(--color-primary-hover);
   text-decoration: underline;
 }
 
-/* GREY */
+/* MUTED (grey) */
 .text-link--muted {
-  color: #6b7280;
+  color: var(--color-text-secondary);
 }
 
 .text-link--muted:hover {
-  color: #6b7280;
+  color: var(--color-text-primary);
   text-decoration: underline;
 }

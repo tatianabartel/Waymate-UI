@@ -8,10 +8,9 @@
 
 .input-field__label {
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 700;
   font-family: "Inter", sans-serif;
-  font-weight: bold;
-  color: #111827;
+  color: var(--color-text-primary);
 }
 
 /* wrapper = border + layout */
@@ -19,10 +18,10 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  border: 1px solid #d0d5dd;
+  border: 1px solid var(--color-border);
   border-radius: 12px;
   padding: 0 12px;
-  background: #ffffff;
+  background: var(--color-input-bg);
   transition:
     border-color 0.2s ease,
     box-shadow 0.2s ease;
@@ -30,8 +29,8 @@
 
 /* focus */
 .input-field__wrapper:focus-within {
-  border-color: #12b76a;
-  box-shadow: 0 0 0 4px rgba(18, 183, 106, 0.12);
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 4px rgba(17, 173, 50, 0.12);
 }
 
 /* input */
@@ -42,18 +41,18 @@
   outline: none;
   font-size: 14px;
   background: transparent;
-  color: #6b6b6b;
+  color: var(--color-text-secondary);
 }
 
 .input-field__input::placeholder {
-  color: #6b6b6b;
+  color: var(--color-text-secondary);
 }
 
 /* icon */
 .input-field__icon {
   display: flex;
   align-items: center;
-  color: #6b6b6b;
+  color: var(--color-text-secondary);
 }
 
 .input-field__icon svg {
@@ -63,11 +62,11 @@
 
 /* icon zmena pri focus */
 .input-field__wrapper:focus-within .input-field__icon {
-  color: #12b76a;
+  color: var(--color-primary);
 }
 
 /* disabled */
 .input-field__wrapper:has(input:disabled) {
-  background: #f2f4f7;
+  background: var(--color-bg);
   cursor: not-allowed;
 }
