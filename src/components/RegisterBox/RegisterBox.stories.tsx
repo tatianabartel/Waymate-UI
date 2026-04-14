@@ -2,8 +2,8 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { RegisterBox } from "./RegisterBox";
 
 const meta: Meta<typeof RegisterBox> = {
-  title: "Components/RegisterBox",
-  component: RegisterBox,
+    title: "Components/RegisterBox",
+    component: RegisterBox,
 };
 
 export default meta;

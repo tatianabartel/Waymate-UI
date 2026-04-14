@@ -1,72 +1,72 @@
 .input-field {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  width: 100%;
-  font-family: "Inter", sans-serif;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    font-family: "Inter", sans-serif;
 }
 
 .input-field__label {
-  font-size: 14px;
-  font-weight: 700;
-  font-family: "Inter", sans-serif;
-  color: var(--color-text-primary);
+    font-size: 14px;
+    font-weight: 700;
+    font-family: "Inter", sans-serif;
+    color: var(--color-text-primary);
 }
 
 /* wrapper = border + layout */
 .input-field__wrapper {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  border: 1px solid var(--color-border);
-  border-radius: 12px;
-  padding: 0 12px;
-  background: var(--color-input-bg);
-  transition:
-    border-color 0.2s ease,
-    box-shadow 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    padding: 0 12px;
+    background: var(--color-input-bg);
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
 }
 
 /* focus */
 .input-field__wrapper:focus-within {
-  border-color: var(--color-primary);
-  box-shadow: 0 0 0 4px rgba(17, 173, 50, 0.12);
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 4px rgba(17, 173, 50, 0.12);
 }
 
 /* input */
 .input-field__input {
-  flex: 1;
-  padding: 12px 0;
-  border: none;
-  outline: none;
-  font-size: 14px;
-  background: transparent;
-  color: var(--color-text-secondary);
+    flex: 1;
+    padding: 12px 0;
+    border: none;
+    outline: none;
+    font-size: 14px;
+    background: transparent;
+    color: var(--color-text-secondary);
 }
 
 .input-field__input::placeholder {
-  color: var(--color-text-secondary);
+    color: var(--color-text-secondary);
 }
 
 /* icon */
 .input-field__icon {
-  display: flex;
-  align-items: center;
-  color: var(--color-text-secondary);
+    display: flex;
+    align-items: center;
+    color: var(--color-text-secondary);
 }
 
 .input-field__icon svg {
-  width: 18px;
-  height: 18px;
+    width: 18px;
+    height: 18px;
 }
 
 /* icon zmena pri focus */
 .input-field__wrapper:focus-within .input-field__icon {
-  color: var(--color-primary);
+    color: var(--color-primary);
 }
 
 /* disabled */
 .input-field__wrapper:has(input:disabled) {
-  background: var(--color-bg);
-  cursor: not-allowed;
+    background: var(--color-bg);
+    cursor: not-allowed;
 }
