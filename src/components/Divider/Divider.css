@@ -6,13 +6,13 @@
 }
 
 .divider__line {
-  flex: 1;
-  height: 1px;
-  background: var(--color-border);
+    flex: 1;
+    height: 1px;
+    background: var(--color-border);
 }
 
 .divider__text {
-  font-size: 14px;
-  color: var(--color-text-secondary);
-  white-space: nowrap;
+    font-size: 14px;
+    color: var(--color-text-secondary);
+    white-space: nowrap;
 }

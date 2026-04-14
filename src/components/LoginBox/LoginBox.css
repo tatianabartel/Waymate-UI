@@ -20,11 +20,11 @@
 }
 
 .login-box__title {
-  margin: 0;
-  font-size: 30px;
-  line-height: 38px;
-  font-weight: 600;
-  color: var(--color-text-primary);
+    margin: 0;
+    font-size: 30px;
+    line-height: 38px;
+    font-weight: 600;
+    color: var(--color-text-primary);
 }
 
 .login-box__form {
@@ -34,9 +34,9 @@
 }
 
 .login-box__forgot {
-  display: flex;
-  justify-content: flex-end;
-  color: var(--color-text-secondary);
+    display: flex;
+    justify-content: flex-end;
+    color: var(--color-text-secondary);
 }
 
 .login-box__footer {
@@ -48,7 +48,7 @@
 }
 
 .login-box__footer-text {
-  font-size: 14px;
-  line-height: 20px;
-  color: var(--color-text-secondary);
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--color-text-secondary);
 }

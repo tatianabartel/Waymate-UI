@@ -20,11 +20,11 @@
 }
 
 .register-box__title {
-  margin: 0;
-  font-size: 28px;
-  line-height: 34px;
-  font-weight: 700;
-  color: var(--color-text-primary);
+    margin: 0;
+    font-size: 28px;
+    line-height: 34px;
+    font-weight: 700;
+    color: var(--color-text-primary);
 }
 
 .register-box__form {
@@ -34,11 +34,11 @@
 }
 
 .register-box__or {
-  font-size: 14px;
-  line-height: 20px;
-  font-weight: 600;
-  color: var(--color-text-secondary);
-  text-align: center;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    text-align: center;
 }
 
 .register-box__footer {
@@ -50,7 +50,7 @@
 }
 
 .register-box__footer-text {
-  font-size: 14px;
-  line-height: 20px;
-  color: var(--color-text-secondary);
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--color-text-secondary);
 }

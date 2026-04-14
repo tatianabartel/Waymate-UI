@@ -1,5 +1,10 @@
 import { Sun } from "lucide-react";
 
 export function SunIcon() {
-  return <Sun size={20} color="var(--color-dark-yellow)" />;
+    return (
+        <Sun
+            size={20}
+            color="var(--color-dark-yellow)"
+        />
+    );
 }

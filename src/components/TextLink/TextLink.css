@@ -11,20 +11,20 @@
 
 /* PRIMARY (green) */
 .text-link--primary {
-  color: var(--color-primary);
+    color: var(--color-primary);
 }
 
 .text-link--primary:hover {
-  color: var(--color-primary-hover);
-  text-decoration: underline;
+    color: var(--color-primary-hover);
+    text-decoration: underline;
 }
 
 /* MUTED (grey) */
 .text-link--muted {
-  color: var(--color-text-secondary);
+    color: var(--color-text-secondary);
 }
 
 .text-link--muted:hover {
-  color: var(--color-text-primary);
-  text-decoration: underline;
+    color: var(--color-text-primary);
+    text-decoration: underline;
 }
