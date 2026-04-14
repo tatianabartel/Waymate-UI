@@ -1,0 +1,12 @@
+stages:
+  - check
+
+prettier:
+  stage: check
+  image: oven/bun:1
+  script:
+    - bun install --frozen-lockfile
+    - bun format:check
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH
