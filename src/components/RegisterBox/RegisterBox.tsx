@@ -11,64 +11,83 @@ import logo from "../../assets/logo_light_mode.png";
 import "./RegisterBox.css";
 
 export type RegisterBoxProps = {
-  onCreateAccountClick?: () => void;
-  onGoogleRegisterClick?: () => void;
-  onLoginClick?: () => void;
+    onCreateAccountClick?: () => void;
+    onGoogleRegisterClick?: () => void;
+    onLoginClick?: () => void;
 };
 
 export function RegisterBox({
-  onCreateAccountClick,
-  onGoogleRegisterClick,
-  onLoginClick,
+    onCreateAccountClick,
+    onGoogleRegisterClick,
+    onLoginClick,
 }: RegisterBoxProps) {
-  return (
-    <Card>
-      <div className="register-box">
-        <div className="register-box__header">
-          <img src={logo} alt="WayMate logo" className="register-box__logo" />
+    return (
+        <Card>
+            <div className="register-box">
+                <div className="register-box__header">
+                    <img
+                        src={logo}
+                        alt="WayMate logo"
+                        className="register-box__logo"
+                    />
 
-          <h2 className="register-box__title">Create account</h2>
-        </div>
+                    <h2 className="register-box__title">Create account</h2>
+                </div>
 
-        <div className="register-box__form">
-          <Input type="text" placeholder="Full name" leftIcon={<UserIcon />} />
+                <div className="register-box__form">
+                    <Input
+                        type="text"
+                        placeholder="Full name"
+                        leftIcon={<UserIcon />}
+                    />
 
-          <Input type="email" placeholder="Email" leftIcon={<MailIcon />} />
+                    <Input
+                        type="email"
+                        placeholder="Email"
+                        leftIcon={<MailIcon />}
+                    />
 
-          <Input
-            type="password"
-            placeholder="Password"
-            leftIcon={<LockIcon />}
-          />
+                    <Input
+                        type="password"
+                        placeholder="Password"
+                        leftIcon={<LockIcon />}
+                    />
 
-          <Input
-            type="password"
-            placeholder="Confirm password"
-            leftIcon={<LockIcon />}
-          />
+                    <Input
+                        type="password"
+                        placeholder="Confirm password"
+                        leftIcon={<LockIcon />}
+                    />
 
-          <Button fullWidth onClick={onCreateAccountClick}>
-            Create account
-          </Button>
-        </div>
+                    <Button
+                        fullWidth
+                        onClick={onCreateAccountClick}
+                    >
+                        Create account
+                    </Button>
+                </div>
 
-        <Divider label="or" />
+                <Divider label="or" />
 
-        <Button variant="secondary" fullWidth onClick={onGoogleRegisterClick}>
-          <>
-            <span>Continue with Google</span>
-            <GoogleIcon />
-          </>
-        </Button>
+                <Button
+                    variant="secondary"
+                    fullWidth
+                    onClick={onGoogleRegisterClick}
+                >
+                    <>
+                        <span>Continue with Google</span>
+                        <GoogleIcon />
+                    </>
+                </Button>
 
-        <div className="register-box__footer">
-          <span className="register-box__footer-text">
-            Already have an account?
-          </span>
+                <div className="register-box__footer">
+                    <span className="register-box__footer-text">
+                        Already have an account?
+                    </span>
 
-          <TextLink onClick={onLoginClick}>Login</TextLink>
-        </div>
-      </div>
-    </Card>
-  );
+                    <TextLink onClick={onLoginClick}>Login</TextLink>
+                </div>
+            </div>
+        </Card>
+    );
 }

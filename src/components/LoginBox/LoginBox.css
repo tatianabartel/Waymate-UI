@@ -1,22 +1,22 @@
 .login-box {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  font-family: "Inter", sans-serif;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    font-family: "Inter", sans-serif;
 }
 
 .login-box__header {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  align-items: center;
-  text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: center;
+    text-align: center;
 }
 
 .login-box__logo {
-  width: 150px;
-  height: 150px;
-  object-fit: contain;
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
 }
 
 .login-box__title {
@@ -28,9 +28,9 @@
 }
 
 .login-box__form {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
 }
 
 .login-box__forgot {
@@ -40,11 +40,11 @@
 }
 
 .login-box__footer {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
 }
 
 .login-box__footer-text {

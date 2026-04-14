@@ -1,9 +1,9 @@
 .input-field {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  width: 100%;
-  font-family: "Inter", sans-serif;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    font-family: "Inter", sans-serif;
 }
 
 .input-field__label {
@@ -56,8 +56,8 @@
 }
 
 .input-field__icon svg {
-  width: 18px;
-  height: 18px;
+    width: 18px;
+    height: 18px;
 }
 
 /* icon zmena pri focus */

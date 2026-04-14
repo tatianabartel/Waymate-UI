@@ -1,22 +1,22 @@
 .register-box {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  font-family: "Inter", sans-serif;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    font-family: "Inter", sans-serif;
 }
 
 .register-box__header {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    text-align: center;
 }
 
 .register-box__logo {
-  width: 150px;
-  height: 150px;
-  object-fit: contain;
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
 }
 
 .register-box__title {
@@ -28,9 +28,9 @@
 }
 
 .register-box__form {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
 }
 
 .register-box__or {
@@ -42,11 +42,11 @@
 }
 
 .register-box__footer {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    text-align: center;
 }
 
 .register-box__footer-text {

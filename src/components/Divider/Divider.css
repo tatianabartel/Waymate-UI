@@ -1,8 +1,8 @@
 .divider {
-  display: flex;
-  align-items: center;
-  width: 100%;
-  gap: 12px;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    gap: 12px;
 }
 
 .divider__line {
