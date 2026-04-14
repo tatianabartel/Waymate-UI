@@ -52,10 +52,3 @@ export const Small: Story = {
         label: "Button",
     },
 };
-
-export const Default: Story = {
-    args: {
-        primary: false,
-        label: "Button",
-    },
-};
