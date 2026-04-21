@@ -26,9 +26,15 @@
 
 /* SUN (dark button) */
 .icon-button--sun {
+<<<<<<< Updated upstream
     background: var(--color-card); /* bude tmavý v dark mode */
     color: var(--color-yellow);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+=======
+  background: var(--color-card);
+  color: var(--color-yellow);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+>>>>>>> Stashed changes
 }
 
 /* MOON (light button) */

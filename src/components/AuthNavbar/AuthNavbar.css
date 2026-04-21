@@ -1,0 +1,29 @@
+.auth-navbar {
+  width: 100%;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-bg);
+  font-family: "Inter", sans-serif;
+}
+
+.auth-navbar__inner {
+  width: 100%;
+  min-height: 72px;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+}
+
+.auth-navbar__logo {
+  width: 150px;
+  height: 100px;
+  object-fit: contain;
+  display: block;
+}
+
+.auth-navbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+}

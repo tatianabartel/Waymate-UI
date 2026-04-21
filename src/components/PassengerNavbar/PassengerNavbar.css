@@ -1,0 +1,89 @@
+.passenger-navbar {
+  width: 100%;
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  font-family: "Inter", sans-serif;
+}
+
+.passenger-navbar__inner {
+  min-height: 88px;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  box-sizing: border-box;
+}
+
+.passenger-navbar__left {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  min-width: 0;
+}
+
+.passenger-navbar__logo {
+  width: 96px;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+}
+
+.passenger-navbar__nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.passenger-navbar__right {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-shrink: 0;
+}
+
+.passenger-navbar__profile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.passenger-navbar__profile-trigger,
+.passenger-navbar__profile-menu {
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.passenger-navbar__profile-menu {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  background: var(--color-card);
+  color: var(--color-text-secondary);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.passenger-navbar__profile-menu:hover {
+  background: var(--color-border);
+}
+
+.passenger-navbar__profile-menu svg {
+  width: 16px;
+  height: 16px;
+}
+
+.passenger-navbar__dropdown {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  z-index: 20;
+}

@@ -13,12 +13,21 @@ export default meta;
 type Story = StoryObj<typeof Input>;
 
 export const Email: Story = {
+<<<<<<< Updated upstream
     args: {
         label: "Email",
         type: "email",
         placeholder: "Enter your email",
         leftIcon: <MailIcon />, // alebo MailIcon
     },
+=======
+  args: {
+    label: "Email",
+    type: "email",
+    placeholder: "Enter your email",
+    leftIcon: <MailIcon />,
+  },
+>>>>>>> Stashed changes
 };
 
 export const Password: Story = {
