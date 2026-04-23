@@ -10,16 +10,31 @@ import { UserIcon } from "../../icons/UserIcon";
 import logo from "../../../assets/logo_light_mode.png";
 import "./RegisterBox.css";
 
+export type RegisterBoxLabels = {
+    title?: string;
+    fullNamePlaceholder?: string;
+    emailPlaceholder?: string;
+    passwordPlaceholder?: string;
+    confirmPasswordPlaceholder?: string;
+    createAccountButton?: string;
+    continueWithGoogle?: string;
+    or?: string;
+    alreadyHaveAccount?: string;
+    login?: string;
+};
+
 export type RegisterBoxProps = {
     onCreateAccountClick?: () => void;
     onGoogleRegisterClick?: () => void;
     onLoginClick?: () => void;
+    labels?: RegisterBoxLabels;
 };
 
 export function RegisterBox({
     onCreateAccountClick,
     onGoogleRegisterClick,
     onLoginClick,
+    labels,
 }: RegisterBoxProps) {
     return (
         <Card>
@@ -30,62 +45,53 @@ export function RegisterBox({
                         alt="WayMate logo"
                         className="register-box__logo"
                     />
-
-                    <h2 className="register-box__title">Create account</h2>
+                    <h2 className="register-box__title">
+                        {labels?.title ?? "Create account"}
+                    </h2>
                 </div>
 
                 <div className="register-box__form">
                     <Input
                         type="text"
-                        placeholder="Full name"
+                        placeholder={labels?.fullNamePlaceholder ?? "Full name"}
                         leftIcon={<UserIcon />}
                     />
-
                     <Input
                         type="email"
-                        placeholder="Email"
+                        placeholder={labels?.emailPlaceholder ?? "Email"}
                         leftIcon={<MailIcon />}
                     />
-
                     <Input
                         type="password"
-                        placeholder="Password"
+                        placeholder={labels?.passwordPlaceholder ?? "Password"}
                         leftIcon={<LockIcon />}
                     />
-
                     <Input
                         type="password"
-                        placeholder="Confirm password"
+                        placeholder={labels?.confirmPasswordPlaceholder ?? "Confirm password"}
                         leftIcon={<LockIcon />}
                     />
-
-                    <Button
-                        fullWidth
-                        onClick={onCreateAccountClick}
-                    >
-                        Create account
+                    <Button fullWidth onClick={onCreateAccountClick}>
+                        {labels?.createAccountButton ?? "Create account"}
                     </Button>
                 </div>
 
-                <Divider label="or" />
+                <Divider label={labels?.or ?? "or"} />
 
-                <Button
-                    variant="secondary"
-                    fullWidth
-                    onClick={onGoogleRegisterClick}
-                >
+                <Button variant="secondary" fullWidth onClick={onGoogleRegisterClick}>
                     <>
-                        <span>Continue with Google</span>
+                        <span>{labels?.continueWithGoogle ?? "Continue with Google"}</span>
                         <GoogleIcon />
                     </>
                 </Button>
 
                 <div className="register-box__footer">
                     <span className="register-box__footer-text">
-                        Already have an account?
+                        {labels?.alreadyHaveAccount ?? "Already have an account?"}
                     </span>
-
-                    <TextLink onClick={onLoginClick}>Login</TextLink>
+                    <TextLink onClick={onLoginClick}>
+                        {labels?.login ?? "Login"}
+                    </TextLink>
                 </div>
             </div>
         </Card>

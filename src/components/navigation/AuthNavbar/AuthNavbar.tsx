@@ -22,6 +22,7 @@ export type AuthNavbarProps = {
     onThemeToggle?: () => void;
     onLogin?: () => void;
     onRegister?: () => void;
+    onLogoClick?: () => void;
     labels?: AuthNavbarLabels;
 };
 
@@ -32,6 +33,7 @@ export function AuthNavbar({
     onThemeToggle,
     onLogin,
     onRegister,
+    onLogoClick,
     labels,
 }: AuthNavbarProps) {
     const logoSrc = theme === "dark" ? logoDark : logoLight;
@@ -46,6 +48,8 @@ export function AuthNavbar({
                     src={logoSrc}
                     alt="WayMate logo"
                     className="auth-navbar__logo"
+                    onClick={onLogoClick}
+                    style={{ cursor: onLogoClick ? "pointer" : "default" }}
                 />
 
                 <div className="auth-navbar__actions">
@@ -61,10 +65,12 @@ export function AuthNavbar({
                         onClick={onThemeToggle}
                     />
 
-                    <div className="auth-navbar__auth-buttons">
-                        <NavButton onClick={onLogin}>{labels?.login ?? "Log in"}</NavButton>
-                        <NavButton active onClick={onRegister}>{labels?.register ?? "Register"}</NavButton>
-                    </div>
+                    {(onLogin !== undefined || onRegister !== undefined) && (
+                        <div className="auth-navbar__auth-buttons">
+                            <NavButton onClick={onLogin}>{labels?.login ?? "Log in"}</NavButton>
+                            <NavButton active onClick={onRegister}>{labels?.register ?? "Register"}</NavButton>
+                        </div>
+                    )}
                 </div>
             </div>
         </header>

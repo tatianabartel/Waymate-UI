@@ -1,7 +1,11 @@
 {
   "permissions": {
     "allow": [
-      "Bash(npx tsc *)"
+      "Bash(npx tsc *)",
+      "Bash(CI_JOB_TOKEN=\"glpat-EzD0Iak_tllCPLenIu1msW86MQp1OjV5Ngk.01.0z0tns9ou\" bun install)",
+      "Bash(CI_JOB_TOKEN=\"glpat-EzD0Iak_tllCPLenIu1msW86MQp1OjV5Ngk.01.0z0tns9ou\" bun update)",
+      "Bash(CI_JOB_TOKEN=\"glpat-EzD0Iak_tllCPLenIu1msW86MQp1OjV5Ngk.01.0z0tns9ou\" bun run typecheck)",
+      "Bash(CI_JOB_TOKEN=\"glpat-EzD0Iak_tllCPLenIu1msW86MQp1OjV5Ngk.01.0z0tns9ou\" bunx tsc -p tsconfig.app.json --noEmit)"
     ]
   }
 }

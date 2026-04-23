@@ -9,11 +9,26 @@ import { LockIcon } from "../../icons/LockIcon";
 import logo from "../../../assets/logo_light_mode.png";
 import "./LoginBox.css";
 
+export type LoginBoxLabels = {
+    title?: string;
+    emailLabel?: string;
+    emailPlaceholder?: string;
+    passwordLabel?: string;
+    passwordPlaceholder?: string;
+    forgotPassword?: string;
+    loginButton?: string;
+    loginWithGoogle?: string;
+    or?: string;
+    noAccount?: string;
+    createAccount?: string;
+};
+
 export type LoginBoxProps = {
     onLoginClick?: () => void;
     onGoogleLoginClick?: () => void;
     onForgotPasswordClick?: () => void;
     onCreateAccountClick?: () => void;
+    labels?: LoginBoxLabels;
 };
 
 export function LoginBox({
@@ -21,6 +36,7 @@ export function LoginBox({
     onGoogleLoginClick,
     onForgotPasswordClick,
     onCreateAccountClick,
+    labels,
 }: LoginBoxProps) {
     return (
         <Card>
@@ -31,67 +47,52 @@ export function LoginBox({
                         alt="WayMate logo"
                         className="login-box__logo"
                     />
-
-                    <h2
-                        font-family="Inter"
-                        className="login-box__title"
-                    >
-                        Login to your account
+                    <h2 className="login-box__title">
+                        {labels?.title ?? "Login to your account"}
                     </h2>
                 </div>
 
                 <div className="login-box__form">
                     <Input
-                        label="Email"
+                        label={labels?.emailLabel ?? "Email"}
                         type="email"
-                        placeholder="Enter your email"
+                        placeholder={labels?.emailPlaceholder ?? "Enter your email"}
                         leftIcon={<MailIcon />}
                     />
 
                     <Input
-                        label="Password"
+                        label={labels?.passwordLabel ?? "Password"}
                         type="password"
-                        placeholder="Enter your password"
+                        placeholder={labels?.passwordPlaceholder ?? "Enter your password"}
                         leftIcon={<LockIcon />}
                     />
 
                     <div className="login-box__forgot">
-                        <TextLink
-                            variant="muted"
-                            onClick={onForgotPasswordClick}
-                        >
-                            Forgot your password?
+                        <TextLink variant="muted" onClick={onForgotPasswordClick}>
+                            {labels?.forgotPassword ?? "Forgot your password?"}
                         </TextLink>
                     </div>
 
-                    <Button
-                        fullWidth
-                        onClick={onLoginClick}
-                    >
-                        Login
+                    <Button fullWidth onClick={onLoginClick}>
+                        {labels?.loginButton ?? "Login"}
                     </Button>
                 </div>
 
-                <Divider label="or" />
+                <Divider label={labels?.or ?? "or"} />
 
-                <Button
-                    variant="secondary"
-                    fullWidth
-                    onClick={onGoogleLoginClick}
-                >
+                <Button variant="secondary" fullWidth onClick={onGoogleLoginClick}>
                     <>
-                        <span>Login with Google</span>
+                        <span>{labels?.loginWithGoogle ?? "Login with Google"}</span>
                         <GoogleIcon />
                     </>
                 </Button>
 
                 <div className="login-box__footer">
                     <span className="login-box__footer-text">
-                        Don&apos;t have an account?
+                        {labels?.noAccount ?? "Don't have an account?"}
                     </span>
-
                     <TextLink onClick={onCreateAccountClick}>
-                        Create account
+                        {labels?.createAccount ?? "Create account"}
                     </TextLink>
                 </div>
             </div>
