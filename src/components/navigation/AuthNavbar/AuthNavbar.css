@@ -27,3 +27,9 @@
   align-items: center;
   gap: 48px;
 }
+
+.auth-navbar__auth-buttons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}

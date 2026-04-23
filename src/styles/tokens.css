@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap");
+
 :root {
     /* LIGHT MODE */
     --color-bg: #f5f5f5;
@@ -15,6 +17,9 @@
     --color-secondary-hover: #f2f4f7;
 
     --color-input-bg: #ffffff;
+
+    --color-button: #111827;
+    --color-button-hover: #1f2937;
 
     --color-dark-green: #16a34a;
     --color-light-green: #22c55e;
@@ -43,6 +48,9 @@
     --color-secondary-hover: #1f2937;
 
     --color-input-bg: #111827;
+
+    --color-button: #11ad32;
+    --color-button-hover: #0e8f29;
 
     --color-dark-green: #16a34a;
     --color-light-green: #22c55e;

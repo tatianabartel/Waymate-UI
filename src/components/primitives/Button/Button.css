@@ -50,12 +50,12 @@
 }
 
 .button--black {
-    background: #111827;
+    background: var(--color-button);
     color: white;
 }
 
 .button--black:hover {
-    background: #1f2937;
+    background: var(--color-button-hover);
 }
 
 .button--outline {

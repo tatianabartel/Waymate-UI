@@ -5,6 +5,11 @@ import { ClockIcon } from "../../icons/ClockIcon";
 import { UserIcon } from "../../icons/UserIcon";
 import "./AvailableRideCard.css";
 
+export type AvailableRideCardLabels = {
+    seatsLeft?: (count: number) => string;
+    book?: string;
+};
+
 export type AvailableRideCardProps = {
     from: string;
     to: string;
@@ -14,6 +19,7 @@ export type AvailableRideCardProps = {
     driverRating: number;
     price: number;
     onBook: () => void;
+    labels?: AvailableRideCardLabels;
 };
 
 export function AvailableRideCard({
@@ -25,6 +31,7 @@ export function AvailableRideCard({
     driverRating,
     price,
     onBook,
+    labels,
 }: AvailableRideCardProps) {
     return (
         <div className="available-ride-card">
@@ -39,7 +46,7 @@ export function AvailableRideCard({
                     </span>
                     <UserIcon />
                     <span className="available-ride-card__meta-text">
-                        {seatsLeft} seats left
+                        {labels?.seatsLeft ? labels.seatsLeft(seatsLeft) : `${seatsLeft} seats left`}
                     </span>
                 </div>
             </div>
@@ -68,7 +75,7 @@ export function AvailableRideCard({
                     variant="black"
                     onClick={onBook}
                 >
-                    Book
+                    {labels?.book ?? "Book"}
                 </Button>
             </div>
         </div>

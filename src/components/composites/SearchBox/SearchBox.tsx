@@ -5,9 +5,17 @@ import { MapPinIcon } from "../../icons/MapPinIcon";
 import { Button } from "../../primitives/Button";
 import "./SearchBox.css";
 
+export type SearchBoxLabels = {
+    from?: string;
+    to?: string;
+    search?: string;
+    datePlaceholder?: string;
+};
+
 export type SearchBoxProps = {
     onSearchCities: (query: string) => Promise<string[]>;
     onSearch: (from: string, to: string, date: Date | undefined) => void;
+    labels?: SearchBoxLabels;
 };
 
 type LocationInputProps = {
@@ -93,7 +101,7 @@ function LocationInput({
     );
 }
 
-export function SearchBox({ onSearchCities, onSearch }: SearchBoxProps) {
+export function SearchBox({ onSearchCities, onSearch, labels }: SearchBoxProps) {
     const [from, setFrom] = useState("");
     const [to, setTo] = useState("");
     const [date, setDate] = useState<Date | undefined>();
@@ -101,7 +109,7 @@ export function SearchBox({ onSearchCities, onSearch }: SearchBoxProps) {
     return (
         <div className="search-box">
             <LocationInput
-                placeholder="Pickup location"
+                placeholder={labels?.from ?? "Pickup location"}
                 value={from}
                 onChange={setFrom}
                 onSearchCities={onSearchCities}
@@ -109,7 +117,7 @@ export function SearchBox({ onSearchCities, onSearch }: SearchBoxProps) {
             />
             <div className="search-box__divider" />
             <LocationInput
-                placeholder="Dropoff location"
+                placeholder={labels?.to ?? "Dropoff location"}
                 value={to}
                 onChange={setTo}
                 onSearchCities={onSearchCities}
@@ -118,7 +126,7 @@ export function SearchBox({ onSearchCities, onSearch }: SearchBoxProps) {
             <div className="search-box__divider" />
             <div className="search-box__date">
                 <DatePicker
-                    placeholder="dd.mm.rr"
+                    placeholder={labels?.datePlaceholder ?? "dd.mm.rr"}
                     value={date}
                     onChange={setDate}
                 />
@@ -129,7 +137,7 @@ export function SearchBox({ onSearchCities, onSearch }: SearchBoxProps) {
                 onClick={() => onSearch(from, to, date)}
             >
                 <SearchIcon />
-                Search
+                {labels?.search ?? "Search"}
             </Button>
         </div>
     );

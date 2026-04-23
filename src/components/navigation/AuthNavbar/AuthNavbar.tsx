@@ -1,3 +1,4 @@
+import { NavButton } from "../../controls/NavButton";
 import { IconButton } from "../../primitives/IconButton";
 import {
     LanguageSwitcher,
@@ -9,11 +10,19 @@ import logoLight from "../../../assets/logo_light_mode.png";
 import logoDark from "../../../assets/logo_dark_mode.png";
 import "./AuthNavbar.css";
 
+export type AuthNavbarLabels = {
+    login?: string;
+    register?: string;
+};
+
 export type AuthNavbarProps = {
     language: Language;
     onLanguageChange: (value: Language) => void;
     theme?: "light" | "dark";
     onThemeToggle?: () => void;
+    onLogin?: () => void;
+    onRegister?: () => void;
+    labels?: AuthNavbarLabels;
 };
 
 export function AuthNavbar({
@@ -21,6 +30,9 @@ export function AuthNavbar({
     onLanguageChange,
     theme = "light",
     onThemeToggle,
+    onLogin,
+    onRegister,
+    labels,
 }: AuthNavbarProps) {
     const logoSrc = theme === "dark" ? logoDark : logoLight;
     const themeIcon = theme === "dark" ? <SunIcon /> : <MoonIcon />;
@@ -48,6 +60,11 @@ export function AuthNavbar({
                         variant="default"
                         onClick={onThemeToggle}
                     />
+
+                    <div className="auth-navbar__auth-buttons">
+                        <NavButton onClick={onLogin}>{labels?.login ?? "Log in"}</NavButton>
+                        <NavButton active onClick={onRegister}>{labels?.register ?? "Register"}</NavButton>
+                    </div>
                 </div>
             </div>
         </header>
