@@ -14,7 +14,15 @@ const dirname =
         : path.dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
-    plugins: [react(), tailwindcss(), dts({ include: ["src"] })],
+    plugins: [
+        react(),
+        tailwindcss(),
+        dts({
+            include: ["src"],
+            outDir: "dist",
+            tsconfigPath: "./tsconfig.build.json",
+        }),
+    ],
     build: {
         lib: {
             entry: path.resolve(__dirname, "src/index.ts"),

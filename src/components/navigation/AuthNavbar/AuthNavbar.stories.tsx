@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { AuthNavbar } from "./AuthNavbar";
-import type { Language } from "../LanguageSwitcher";
+import type { Language } from "../../controls/LanguageSwitcher";
 
 const meta: Meta<typeof AuthNavbar> = {
   title: "Components/AuthNavbar",

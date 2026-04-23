@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { DriverNavbar } from "./DriverNavbar";
-import type { Language } from "../LanguageSwitcher";
-import type { Role } from "../RoleSwitcher";
+import type { Language } from "../../controls/LanguageSwitcher";
+import type { Role } from "../../controls/RoleSwitcher";
 
 const meta: Meta<typeof DriverNavbar> = {
   title: "Components/DriverNavbar",

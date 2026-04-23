@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import "./SectionHeader.css";
 
-type SectionHeaderProps = {
+export type SectionHeaderProps = {
   title: string;
   action?: ReactNode;
   className?: string;
