@@ -16,8 +16,6 @@
 
     --color-input-bg: #ffffff;
 
-<<<<<<< Updated upstream
-    /* extra */
     --color-dark-green: #16a34a;
     --color-light-green: #22c55e;
     --color-yellow: #f5e535;
@@ -26,16 +24,6 @@
     --color-rose: #dc006a;
     --color-lila: #9176fa;
     --color-royal-blue: #2500b8;
-=======
-  --color-dark-green: #16a34a;
-  --color-light-green: #22c55e;
-  --color-yellow: #f5e535;
-  --color-dark-yellow: #ffbb00;
-  --color-red: #e70000;
-  --color-rose: #dc006a;
-  --color-lila: #9176fa;
-  --color-royal-blue: #2500b8;
->>>>>>> Stashed changes
 }
 
 [data-theme="dark"] {
@@ -56,8 +44,6 @@
 
     --color-input-bg: #111827;
 
-<<<<<<< Updated upstream
-    /* extra */
     --color-dark-green: #16a34a;
     --color-light-green: #22c55e;
     --color-yellow: #f5e535;
@@ -66,14 +52,4 @@
     --color-rose: #dc006a;
     --color-lila: #9176fa;
     --color-royal-blue: #2500b8;
-=======
-  --color-dark-green: #16a34a;
-  --color-light-green: #22c55e;
-  --color-yellow: #f5e535;
-  --color-dark-yellow: #ffbb00;
-  --color-red: #e70000;
-  --color-rose: #dc006a;
-  --color-lila: #9176fa;
-  --color-royal-blue: #2500b8;
->>>>>>> Stashed changes
 }

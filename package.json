@@ -30,24 +30,33 @@
         "react-dom": "^19.0.0"
     },
     "devDependencies": {
+        "@chromatic-com/storybook": "^5.1.2",
+        "@storybook/addon-a11y": "^10.3.5",
+        "@storybook/addon-docs": "^10.3.5",
+        "@storybook/addon-vitest": "^10.3.5",
         "@storybook/react-vite": "^10.3.5",
+        "@tailwindcss/vite": "^4.2.2",
         "@vitejs/plugin-react": "^6.0.1",
+        "@vitest/browser-playwright": "^4.1.4",
+        "@vitest/coverage-v8": "^4.1.4",
+        "esbuild": "^0.28.0",
+        "open": "^11.0.0",
+        "playwright": "^1.59.1",
         "prettier": "^3.8.2",
         "react": "^19.0.0",
         "react-dom": "^19.0.0",
+        "semver": "^7.7.4",
+        "shadcn": "^4.3.0",
         "storybook": "^10.3.5",
+        "tailwindcss": "^4.2.2",
         "vite": "^8.0.8",
         "vite-plugin-dts": "^4.5.4",
-        "@chromatic-com/storybook": "^5.1.2",
-        "@storybook/addon-vitest": "^10.3.5",
-        "@storybook/addon-a11y": "^10.3.5",
-        "@storybook/addon-docs": "^10.3.5",
-        "vitest": "^4.1.4",
-        "playwright": "^1.59.1",
-        "@vitest/browser-playwright": "^4.1.4",
-        "@vitest/coverage-v8": "^4.1.4"
+        "vitest": "^4.1.4"
     },
     "dependencies": {
-        "lucide-react": "^1.8.0"
+        "date-fns": "^4.1.0",
+        "fs-extra": "^11.3.4",
+        "lucide-react": "^1.8.0",
+        "react-day-picker": "^9.14.0"
     }
 }

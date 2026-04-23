@@ -4,7 +4,7 @@ export function LockIcon() {
     return (
         <LockKeyhole
             size={20}
-            color="var(--color-text-secondary)"
+            color="currentColor"
         />
     );
 }

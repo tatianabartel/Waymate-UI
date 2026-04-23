@@ -1,5 +1,10 @@
-import { Circle } from 'lucide-react';
+import { Circle } from "lucide-react";
 
 export const CircleIcon = () => {
-  return <Circle size={20} color="var(--color-text-secondary)" />;
-}
+    return (
+        <Circle
+            size={20}
+            color="currentColor"
+        />
+    );
+};

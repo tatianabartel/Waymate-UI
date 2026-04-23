@@ -1,0 +1,43 @@
+.rate-passenger-card {
+    padding: 1.25rem 1.5rem;
+    background-color: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: 1rem;
+    font-family: "Inter", sans-serif;
+}
+
+.rate-passenger-card__header {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.rate-passenger-card__header-right {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    flex: 1;
+}
+
+.rate-passenger-card__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.rate-passenger-card__name {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-text-primary);
+}
+
+.rate-passenger-card__bottom {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+}
+
+.rate-passenger-card__bottom .input-field {
+    flex: 1;
+}

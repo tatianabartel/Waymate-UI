@@ -1,5 +1,10 @@
 import { Plus } from "lucide-react";
 
 export function PlusIcon() {
-  return <Plus size={20} color="var(--color-text-secondary)" />;
+    return (
+        <Plus
+            size={20}
+            color="currentColor"
+        />
+    );
 }
