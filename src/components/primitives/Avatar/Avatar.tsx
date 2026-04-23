@@ -1,3 +1,4 @@
+import { useState } from "react";
 import "./Avatar.css";
 
 export type AvatarProps = {
@@ -16,12 +17,13 @@ function getInitials(name?: string) {
 }
 
 export function Avatar({ name, src, size = "md" }: AvatarProps) {
+  const [imgError, setImgError] = useState(false);
   const initials = getInitials(name);
 
   return (
     <div className={`avatar avatar--${size}`}>
-      {src ? (
-        <img src={src} alt={name} className="avatar__image" />
+      {src && !imgError ? (
+        <img src={src} alt={name} className="avatar__image" onError={() => setImgError(true)} />
       ) : (
         <span className="avatar__initials">{initials}</span>
       )}
