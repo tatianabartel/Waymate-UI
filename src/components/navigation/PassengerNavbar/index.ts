@@ -1,5 +1,5 @@
 export { PassengerNavbar } from "./PassengerNavbar";
 export type {
-  PassengerNavbarProps,
-  PassengerNavbarTab,
+    PassengerNavbarProps,
+    PassengerNavbarTab,
 } from "./PassengerNavbar";

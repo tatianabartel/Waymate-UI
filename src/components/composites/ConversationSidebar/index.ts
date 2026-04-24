@@ -1,5 +1,5 @@
 export { ConversationSidebar } from "./ConversationSidebar";
 export type {
-  ConversationSidebarProps,
-  ConversationSidebarItem,
+    ConversationSidebarProps,
+    ConversationSidebarItem,
 } from "./ConversationSidebar";

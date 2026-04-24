@@ -46,7 +46,9 @@ export function AvailableRideCard({
                     </span>
                     <UserIcon />
                     <span className="available-ride-card__meta-text">
-                        {labels?.seatsLeft ? labels.seatsLeft(seatsLeft) : `${seatsLeft} seats left`}
+                        {labels?.seatsLeft
+                            ? labels.seatsLeft(seatsLeft)
+                            : `${seatsLeft} seats left`}
                     </span>
                 </div>
             </div>

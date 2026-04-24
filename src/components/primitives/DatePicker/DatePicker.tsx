@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import { DayPicker } from "react-day-picker";
 import { format } from "date-fns";
+import type { Locale } from "date-fns";
 import { CalendarIcon } from "../../icons/CalendarIcon";
 import "react-day-picker/dist/style.css";
 import "./DatePicker.css";
@@ -11,6 +12,7 @@ export type DatePickerProps = {
     value?: Date;
     onChange?: (date: Date | undefined) => void;
     disabled?: boolean;
+    locale?: Locale;
 };
 
 export function DatePicker({
@@ -19,6 +21,7 @@ export function DatePicker({
     value,
     onChange,
     disabled = false,
+    locale,
 }: DatePickerProps) {
     const [open, setOpen] = useState(false);
     const ref = useRef<HTMLDivElement>(null);
@@ -58,6 +61,7 @@ export function DatePicker({
                     <DayPicker
                         mode="single"
                         selected={value}
+                        locale={locale}
                         onSelect={(date) => {
                             onChange?.(date);
                             setOpen(false);

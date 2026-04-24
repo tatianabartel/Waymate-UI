@@ -5,6 +5,12 @@ import { StarIcon } from "../../icons/StarIcon";
 import { PenIcon } from "../../icons/PenIcon";
 import "./ProfileHeroCard.css";
 
+export type ProfileHeroCardLabels = {
+    viewAllRatings?: string;
+    memberSince?: string;
+    editProfile?: string;
+};
+
 export type ProfileHeroCardProps = {
     name: string;
     email: string;
@@ -13,6 +19,7 @@ export type ProfileHeroCardProps = {
     avatarSrc?: string;
     onViewRatingsClick?: () => void;
     onEditProfileClick?: () => void;
+    labels?: ProfileHeroCardLabels;
 };
 
 export function ProfileHeroCard({
@@ -23,6 +30,7 @@ export function ProfileHeroCard({
     avatarSrc,
     onViewRatingsClick,
     onEditProfileClick,
+    labels,
 }: ProfileHeroCardProps) {
     return (
         <div className="profile-hero-card">
@@ -50,12 +58,12 @@ export function ProfileHeroCard({
                         </div>
 
                         <TextLink onClick={onViewRatingsClick}>
-                            view all ratings
+                            {labels?.viewAllRatings ?? "view all ratings"} →
                         </TextLink>
                     </div>
 
                     <p className="profile-hero-card__member-since">
-                        Member since {memberSince}
+                        {labels?.memberSince ?? "Member since"} {memberSince}
                     </p>
                 </div>
             </div>
@@ -63,7 +71,7 @@ export function ProfileHeroCard({
             <div className="profile-hero-card__right">
                 <Button onClick={onEditProfileClick}>
                     <span className="profile-hero-card__button-content">
-                        Edit profile
+                        {labels?.editProfile ?? "Edit profile"}
                         <PenIcon />
                     </span>
                 </Button>

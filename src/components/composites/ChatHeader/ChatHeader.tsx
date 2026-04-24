@@ -4,12 +4,19 @@ import { ConversationActionsDropdown } from "../ConversationActionsDropdown";
 import { ChevronDownIcon } from "../../icons/ChevronDownIcon";
 import "./ChatHeader.css";
 
+export type ChatHeaderLabels = {
+    viewProfile?: string;
+    blockUser?: string;
+    reportUser?: string;
+};
+
 export type ChatHeaderProps = {
     name: string;
     avatarSrc?: string;
     onViewProfileClick?: () => void;
     onBlockUserClick?: () => void;
     onReportUserClick?: () => void;
+    labels?: ChatHeaderLabels;
 };
 
 export function ChatHeader({
@@ -18,6 +25,7 @@ export function ChatHeader({
     onViewProfileClick,
     onBlockUserClick,
     onReportUserClick,
+    labels,
 }: ChatHeaderProps) {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const menuRef = useRef<HTMLDivElement | null>(null);
@@ -97,6 +105,7 @@ export function ChatHeader({
                             onViewProfileClick={handleViewProfileClick}
                             onBlockUserClick={handleBlockUserClick}
                             onReportUserClick={handleReportUserClick}
+                            labels={labels}
                         />
                     </div>
                 ) : null}

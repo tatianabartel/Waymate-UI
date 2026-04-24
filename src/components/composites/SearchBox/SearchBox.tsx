@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from "react";
+import type { Locale } from "date-fns";
 import { DatePicker } from "../../primitives/DatePicker";
 import { SearchIcon } from "../../icons/SearchIcon";
 import { MapPinIcon } from "../../icons/MapPinIcon";
@@ -16,6 +17,7 @@ export type SearchBoxProps = {
     onSearchCities: (query: string) => Promise<string[]>;
     onSearch: (from: string, to: string, date: Date | undefined) => void;
     labels?: SearchBoxLabels;
+    locale?: Locale;
 };
 
 type LocationInputProps = {
@@ -101,7 +103,12 @@ function LocationInput({
     );
 }
 
-export function SearchBox({ onSearchCities, onSearch, labels }: SearchBoxProps) {
+export function SearchBox({
+    onSearchCities,
+    onSearch,
+    labels,
+    locale,
+}: SearchBoxProps) {
     const [from, setFrom] = useState("");
     const [to, setTo] = useState("");
     const [date, setDate] = useState<Date | undefined>();
@@ -129,6 +136,7 @@ export function SearchBox({ onSearchCities, onSearch, labels }: SearchBoxProps) 
                     placeholder={labels?.datePlaceholder ?? "dd.mm.rr"}
                     value={date}
                     onChange={setDate}
+                    locale={locale}
                 />
             </div>
             <Button

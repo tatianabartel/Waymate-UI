@@ -4,11 +4,13 @@ import "./RatingSummaryCard.css";
 export type RatingSummaryCardProps = {
     rating: number;
     totalRatings: number;
+    totalRatingsLabel?: string;
 };
 
 export function RatingSummaryCard({
     rating,
     totalRatings,
+    totalRatingsLabel,
 }: RatingSummaryCardProps) {
     return (
         <div className="rating-summary-card">
@@ -18,7 +20,7 @@ export function RatingSummaryCard({
             </div>
             <div className="rating-summary-card__right">
                 <span className="rating-summary-card__label">
-                    Total Ratings
+                    {totalRatingsLabel ?? "Total Ratings"}
                 </span>
                 <span className="rating-summary-card__total">
                     {totalRatings}

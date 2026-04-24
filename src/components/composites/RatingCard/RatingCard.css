@@ -14,6 +14,8 @@
     display: flex;
     align-items: flex-start;
     gap: 1rem;
+    min-width: 0;
+    flex: 1;
 }
 
 .rating-card__info {
@@ -41,4 +43,21 @@
 
 .rating-card__right {
     flex-shrink: 0;
+}
+
+@media (max-width: 600px) {
+    .rating-card {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.75rem;
+        padding: 1rem;
+    }
+
+    .rating-card__left {
+        overflow: visible;
+    }
+
+    .rating-card__right {
+        align-self: flex-end;
+    }
 }

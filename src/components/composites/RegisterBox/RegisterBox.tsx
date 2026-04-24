@@ -68,26 +68,40 @@ export function RegisterBox({
                     />
                     <Input
                         type="password"
-                        placeholder={labels?.confirmPasswordPlaceholder ?? "Confirm password"}
+                        placeholder={
+                            labels?.confirmPasswordPlaceholder ??
+                            "Confirm password"
+                        }
                         leftIcon={<LockIcon />}
                     />
-                    <Button fullWidth onClick={onCreateAccountClick}>
+                    <Button
+                        fullWidth
+                        onClick={onCreateAccountClick}
+                    >
                         {labels?.createAccountButton ?? "Create account"}
                     </Button>
                 </div>
 
                 <Divider label={labels?.or ?? "or"} />
 
-                <Button variant="secondary" fullWidth onClick={onGoogleRegisterClick}>
+                <Button
+                    variant="secondary"
+                    fullWidth
+                    onClick={onGoogleRegisterClick}
+                >
                     <>
-                        <span>{labels?.continueWithGoogle ?? "Continue with Google"}</span>
+                        <span>
+                            {labels?.continueWithGoogle ??
+                                "Continue with Google"}
+                        </span>
                         <GoogleIcon />
                     </>
                 </Button>
 
                 <div className="register-box__footer">
                     <span className="register-box__footer-text">
-                        {labels?.alreadyHaveAccount ?? "Already have an account?"}
+                        {labels?.alreadyHaveAccount ??
+                            "Already have an account?"}
                     </span>
                     <TextLink onClick={onLoginClick}>
                         {labels?.login ?? "Login"}

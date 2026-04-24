@@ -96,3 +96,29 @@
     font-weight: 700;
     color: var(--color-text-primary);
 }
+
+@media (max-width: 600px) {
+    .available-ride-card {
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        padding: 0.875rem 1rem;
+    }
+
+    .available-ride-card__left {
+        width: 100%;
+    }
+
+    .available-ride-card__meta-text {
+        white-space: nowrap;
+    }
+
+    .available-ride-card__driver {
+        flex: 1;
+    }
+
+    .available-ride-card__right {
+        margin-left: auto;
+        gap: 0.75rem;
+        align-items: center;
+    }
+}

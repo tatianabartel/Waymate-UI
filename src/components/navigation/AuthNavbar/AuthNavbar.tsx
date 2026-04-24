@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import { NavButton } from "../../controls/NavButton";
 import { IconButton } from "../../primitives/IconButton";
 import {
@@ -36,14 +37,39 @@ export function AuthNavbar({
     onLogoClick,
     labels,
 }: AuthNavbarProps) {
+    const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+    const menuRef = useRef<HTMLDivElement>(null);
+
     const logoSrc = theme === "dark" ? logoDark : logoLight;
     const themeIcon = theme === "dark" ? <SunIcon /> : <MoonIcon />;
     const themeLabel =
         theme === "dark" ? "Switch to light mode" : "Switch to dark mode";
+    const hasAuthButtons = onLogin !== undefined || onRegister !== undefined;
+
+    useEffect(() => {
+        function handleClickOutside(e: MouseEvent) {
+            if (
+                menuRef.current &&
+                !menuRef.current.contains(e.target as Node)
+            ) {
+                setIsMobileMenuOpen(false);
+            }
+        }
+        function handleEscape(e: KeyboardEvent) {
+            if (e.key === "Escape") setIsMobileMenuOpen(false);
+        }
+        document.addEventListener("mousedown", handleClickOutside);
+        document.addEventListener("keydown", handleEscape);
+        return () => {
+            document.removeEventListener("mousedown", handleClickOutside);
+            document.removeEventListener("keydown", handleEscape);
+        };
+    }, []);
 
     return (
         <header className="auth-navbar">
-            <div className="auth-navbar__inner">
+            {/* Desktop */}
+            <div className="auth-navbar__inner auth-navbar__desktop">
                 <img
                     src={logoSrc}
                     alt="WayMate logo"
@@ -51,27 +77,89 @@ export function AuthNavbar({
                     onClick={onLogoClick}
                     style={{ cursor: onLogoClick ? "pointer" : "default" }}
                 />
-
                 <div className="auth-navbar__actions">
                     <LanguageSwitcher
                         value={language}
                         onChange={onLanguageChange}
                     />
-
                     <IconButton
                         ariaLabel={themeLabel}
                         icon={themeIcon}
                         variant="default"
                         onClick={onThemeToggle}
                     />
-
-                    {(onLogin !== undefined || onRegister !== undefined) && (
+                    {hasAuthButtons && (
                         <div className="auth-navbar__auth-buttons">
-                            <NavButton onClick={onLogin}>{labels?.login ?? "Log in"}</NavButton>
-                            <NavButton active onClick={onRegister}>{labels?.register ?? "Register"}</NavButton>
+                            <NavButton onClick={onLogin}>
+                                {labels?.login ?? "Log in"}
+                            </NavButton>
+                            <NavButton
+                                active
+                                onClick={onRegister}
+                            >
+                                {labels?.register ?? "Register"}
+                            </NavButton>
                         </div>
                     )}
                 </div>
+            </div>
+
+            {/* Mobile */}
+            <div
+                className="auth-navbar__mobile"
+                ref={menuRef}
+            >
+                <div className="auth-navbar__mobile-top">
+                    <img
+                        src={logoSrc}
+                        alt="WayMate logo"
+                        className="auth-navbar__logo"
+                        onClick={onLogoClick}
+                        style={{ cursor: onLogoClick ? "pointer" : "default" }}
+                    />
+                    <button
+                        type="button"
+                        className="auth-navbar__hamburger"
+                        onClick={() => setIsMobileMenuOpen((c) => !c)}
+                        aria-label="Open menu"
+                        aria-expanded={isMobileMenuOpen}
+                    >
+                        <span />
+                        <span />
+                        <span />
+                    </button>
+                </div>
+
+                {isMobileMenuOpen && (
+                    <div className="auth-navbar__mobile-panel">
+                        <div className="auth-navbar__mobile-row">
+                            <IconButton
+                                ariaLabel={themeLabel}
+                                icon={themeIcon}
+                                variant="default"
+                                onClick={onThemeToggle}
+                            />
+                            <LanguageSwitcher
+                                value={language}
+                                onChange={onLanguageChange}
+                            />
+                        </div>
+                    </div>
+                )}
+
+                {hasAuthButtons && (
+                    <div className="auth-navbar__mobile-auth-row">
+                        <NavButton onClick={onLogin}>
+                            {labels?.login ?? "Log in"}
+                        </NavButton>
+                        <NavButton
+                            active
+                            onClick={onRegister}
+                        >
+                            {labels?.register ?? "Register"}
+                        </NavButton>
+                    </div>
+                )}
             </div>
         </header>
     );

@@ -6,11 +6,23 @@ import { ClockIcon } from "../../icons/ClockIcon";
 import { UserIcon } from "../../icons/UserIcon";
 import "./RideCard.css";
 
+export type RideCardLabels = {
+    seatsLeft?: (count: number) => string;
+    full?: string;
+    pendingConfirmation?: string;
+    cancelBooking?: string;
+    rateDriver?: string;
+    viewPassengers?: string;
+    cancelRide?: string;
+    ratePassengers?: string;
+};
+
 type RideCardBaseProps = {
     from: string;
     to: string;
     datetime: string;
     price: number;
+    labels?: RideCardLabels;
 };
 
 type DriverPastProps = RideCardBaseProps & {
@@ -48,7 +60,13 @@ export type RideCardProps =
     | PassengerPastProps;
 
 export function RideCard(props: RideCardProps) {
-    const { from, to, datetime, price } = props;
+    const { from, to, datetime, price, labels } = props;
+
+    function seatsText(count: number) {
+        return labels?.seatsLeft
+            ? labels.seatsLeft(count)
+            : `${count} seats left`;
+    }
 
     return (
         <div className="ride-card">
@@ -74,8 +92,8 @@ export function RideCard(props: RideCardProps) {
                             <UserIcon />
                             <span className="ride-card__meta-text">
                                 {props.seatsLeft === "full"
-                                    ? "Full"
-                                    : `${props.seatsLeft} seats left`}
+                                    ? (labels?.full ?? "Full")
+                                    : seatsText(props.seatsLeft)}
                             </span>
                         </>
                     )}
@@ -85,7 +103,7 @@ export function RideCard(props: RideCardProps) {
                             <>
                                 <UserIcon />
                                 <span className="ride-card__meta-text">
-                                    {props.seatsLeft} seats left
+                                    {seatsText(props.seatsLeft)}
                                 </span>
                             </>
                         )}
@@ -124,19 +142,20 @@ export function RideCard(props: RideCardProps) {
                                     variant="secondary"
                                     onClick={props.onViewPassengers}
                                 >
-                                    View passengers
+                                    {labels?.viewPassengers ??
+                                        "View passengers"}
                                 </Button>
                                 <Button
                                     variant="red"
                                     onClick={props.onCancelRide}
                                 >
-                                    Cancel ride
+                                    {labels?.cancelRide ?? "Cancel ride"}
                                 </Button>
                             </div>
                             <span className="ride-card__seats-bottom">
                                 {props.seatsLeft === "full"
-                                    ? "Full"
-                                    : `${props.seatsLeft} seats left`}
+                                    ? (labels?.full ?? "Full")
+                                    : seatsText(props.seatsLeft)}
                             </span>
                         </>
                     )}
@@ -146,7 +165,7 @@ export function RideCard(props: RideCardProps) {
                             variant="black"
                             onClick={props.onRatePassengers}
                         >
-                            Rate passengers
+                            {labels?.ratePassengers ?? "Rate passengers"}
                         </Button>
                     )}
 
@@ -154,14 +173,15 @@ export function RideCard(props: RideCardProps) {
                         <div className="ride-card__actions">
                             {props.status === "pending" ? (
                                 <Button variant="secondary">
-                                    Pending confirmation
+                                    {labels?.pendingConfirmation ??
+                                        "Pending confirmation"}
                                 </Button>
                             ) : (
                                 <Button
                                     variant="red"
                                     onClick={props.onCancelBooking}
                                 >
-                                    Cancel booking
+                                    {labels?.cancelBooking ?? "Cancel booking"}
                                 </Button>
                             )}
                         </div>
@@ -172,7 +192,7 @@ export function RideCard(props: RideCardProps) {
                             variant="black"
                             onClick={props.onRateDriver}
                         >
-                            Rate driver
+                            {labels?.rateDriver ?? "Rate driver"}
                         </Button>
                     )}
                 </div>

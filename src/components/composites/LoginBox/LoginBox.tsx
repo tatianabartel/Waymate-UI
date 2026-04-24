@@ -56,33 +56,49 @@ export function LoginBox({
                     <Input
                         label={labels?.emailLabel ?? "Email"}
                         type="email"
-                        placeholder={labels?.emailPlaceholder ?? "Enter your email"}
+                        placeholder={
+                            labels?.emailPlaceholder ?? "Enter your email"
+                        }
                         leftIcon={<MailIcon />}
                     />
 
                     <Input
                         label={labels?.passwordLabel ?? "Password"}
                         type="password"
-                        placeholder={labels?.passwordPlaceholder ?? "Enter your password"}
+                        placeholder={
+                            labels?.passwordPlaceholder ?? "Enter your password"
+                        }
                         leftIcon={<LockIcon />}
                     />
 
                     <div className="login-box__forgot">
-                        <TextLink variant="muted" onClick={onForgotPasswordClick}>
+                        <TextLink
+                            variant="muted"
+                            onClick={onForgotPasswordClick}
+                        >
                             {labels?.forgotPassword ?? "Forgot your password?"}
                         </TextLink>
                     </div>
 
-                    <Button fullWidth onClick={onLoginClick}>
+                    <Button
+                        fullWidth
+                        onClick={onLoginClick}
+                    >
                         {labels?.loginButton ?? "Login"}
                     </Button>
                 </div>
 
                 <Divider label={labels?.or ?? "or"} />
 
-                <Button variant="secondary" fullWidth onClick={onGoogleLoginClick}>
+                <Button
+                    variant="secondary"
+                    fullWidth
+                    onClick={onGoogleLoginClick}
+                >
                     <>
-                        <span>{labels?.loginWithGoogle ?? "Login with Google"}</span>
+                        <span>
+                            {labels?.loginWithGoogle ?? "Login with Google"}
+                        </span>
                         <GoogleIcon />
                     </>
                 </Button>

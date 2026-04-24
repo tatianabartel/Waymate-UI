@@ -34,6 +34,15 @@ function ProfileDropdownItem({
     );
 }
 
+export type ProfileDropdownLabels = {
+    profile?: string;
+    myRides?: string;
+    messages?: string;
+    ratings?: string;
+    settings?: string;
+    logout?: string;
+};
+
 export type ProfileDropdownProps = {
     name: string;
     email: string;
@@ -43,6 +52,7 @@ export type ProfileDropdownProps = {
     onRatingsClick?: () => void;
     onSettingsClick?: () => void;
     onLogoutClick?: () => void;
+    labels?: ProfileDropdownLabels;
 };
 
 export function ProfileDropdown({
@@ -54,6 +64,7 @@ export function ProfileDropdown({
     onRatingsClick,
     onSettingsClick,
     onLogoutClick,
+    labels,
 }: ProfileDropdownProps) {
     return (
         <div className="profile-dropdown">
@@ -65,37 +76,32 @@ export function ProfileDropdown({
             <div className="profile-dropdown__menu">
                 <ProfileDropdownItem
                     icon={<UserIcon />}
-                    label="My profile"
+                    label={labels?.profile ?? "My profile"}
                     onClick={onProfileClick}
                 />
-
                 <ProfileDropdownItem
                     icon={<ListIcon />}
-                    label="My rides"
+                    label={labels?.myRides ?? "My rides"}
                     onClick={onMyRidesClick}
                 />
-
                 <ProfileDropdownItem
                     icon={<MessageCircleIcon />}
-                    label="Messages"
+                    label={labels?.messages ?? "Messages"}
                     onClick={onMessagesClick}
                 />
-
                 <ProfileDropdownItem
                     icon={<StarIcon />}
-                    label="Ratings"
+                    label={labels?.ratings ?? "Ratings"}
                     onClick={onRatingsClick}
                 />
-
                 <ProfileDropdownItem
                     icon={<SettingsIcon />}
-                    label="Settings"
+                    label={labels?.settings ?? "Settings"}
                     onClick={onSettingsClick}
                 />
-
                 <ProfileDropdownItem
                     icon={<LogOutIcon />}
-                    label="Logout"
+                    label={labels?.logout ?? "Logout"}
                     onClick={onLogoutClick}
                     danger
                 />

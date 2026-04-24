@@ -5,6 +5,12 @@ import { MapPinIcon } from "../../icons/MapPinIcon";
 import { ClockIcon } from "../../icons/ClockIcon";
 import "./RideRequestCard.css";
 
+export type RideRequestCardLabels = {
+    seatsRequired?: (count: number) => string;
+    accept?: string;
+    decline?: string;
+};
+
 export type RideRequestCardProps = {
     name: string;
     rating: number;
@@ -14,6 +20,7 @@ export type RideRequestCardProps = {
     datetime: string;
     onAccept: () => void;
     onDecline: () => void;
+    labels?: RideRequestCardLabels;
 };
 
 export function RideRequestCard({
@@ -25,6 +32,7 @@ export function RideRequestCard({
     datetime,
     onAccept,
     onDecline,
+    labels,
 }: RideRequestCardProps) {
     return (
         <div className="ride-request-card">
