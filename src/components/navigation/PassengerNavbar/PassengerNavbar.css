@@ -89,6 +89,33 @@
     z-index: 20;
 }
 
+/* ── Tablet ── */
+.passenger-navbar__tablet {
+    min-height: 72px;
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    box-sizing: border-box;
+}
+
+.passenger-navbar__tablet-right {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.passenger-navbar__tablet-panel {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    min-width: 280px;
+    border-radius: 16px;
+    border: 1px solid var(--color-border);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    z-index: 30;
+}
+
 /* ── Mobile (hidden on desktop) ── */
 .passenger-navbar__mobile {
     display: none;
@@ -97,11 +124,11 @@
 /* ── Breakpoint ── */
 @media (max-width: 1024px) {
     .passenger-navbar__desktop {
-        display: none;
+        display: none !important;
     }
 
     .passenger-navbar__mobile {
-        display: flex;
+        display: flex !important;
         flex-direction: column;
     }
 
@@ -117,10 +144,16 @@
     .passenger-navbar__mobile-nav {
         display: flex;
         align-items: center;
-        gap: 8px;
-        padding: 6px 16px 10px;
+        flex-wrap: wrap;
+        gap: 6px;
+        padding: 8px 16px 10px;
         border-top: 1px solid var(--color-border);
-        overflow-x: auto;
+    }
+
+    .passenger-navbar__mobile-nav .nav-button {
+        padding: 8px 10px;
+        font-size: 13px;
+        gap: 6px;
     }
 
     /* Hamburger button */

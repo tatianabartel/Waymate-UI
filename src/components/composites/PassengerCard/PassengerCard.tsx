@@ -3,12 +3,19 @@ import { Button } from "../../primitives/Button";
 import { StarIcon } from "../../icons/StarIcon";
 import "./PassengerCard.css";
 
+export type PassengerCardLabels = {
+    seatsReserved?: (count: number) => string;
+    sendMessage?: string;
+    cancelBooking?: string;
+};
+
 export type PassengerCardProps = {
     name: string;
     rating: number;
     seatsReserved: number;
     onSendMessage: () => void;
     onCancelBooking: () => void;
+    labels?: PassengerCardLabels;
 };
 
 export function PassengerCard({
@@ -17,6 +24,7 @@ export function PassengerCard({
     seatsReserved,
     onSendMessage,
     onCancelBooking,
+    labels,
 }: PassengerCardProps) {
     return (
         <div className="passenger-card">
@@ -34,7 +42,9 @@ export function PassengerCard({
                         </span>
                     </div>
                     <span className="passenger-card__seats">
-                        {seatsReserved} seat(s) reserved
+                        {labels?.seatsReserved
+                            ? labels.seatsReserved(seatsReserved)
+                            : `${seatsReserved} seat(s) reserved`}
                     </span>
                 </div>
             </div>
@@ -44,13 +54,13 @@ export function PassengerCard({
                     variant="black"
                     onClick={onSendMessage}
                 >
-                    Send message
+                    {labels?.sendMessage ?? "Send message"}
                 </Button>
                 <Button
                     variant="red"
                     onClick={onCancelBooking}
                 >
-                    Cancel booking
+                    {labels?.cancelBooking ?? "Cancel booking"}
                 </Button>
             </div>
         </div>

@@ -11,30 +11,50 @@ import logo from "../../../assets/logo_light_mode.png";
 import "./RegisterBox.css";
 
 export type RegisterBoxLabels = {
-    title?: string;
-    fullNamePlaceholder?: string;
-    emailPlaceholder?: string;
-    passwordPlaceholder?: string;
-    confirmPasswordPlaceholder?: string;
-    createAccountButton?: string;
-    continueWithGoogle?: string;
-    or?: string;
-    alreadyHaveAccount?: string;
-    login?: string;
+    title: string;
+    fullName: string;
+    email: string;
+    password: string;
+    confirmPassword: string;
+    createAccountButton: string;
+    continueWithGoogle: string;
+    or: string;
+    alreadyHaveAccount: string;
+    login: string;
 };
 
 export type RegisterBoxProps = {
+    fullName?: string;
+    email?: string;
+    password?: string;
+    confirmPassword?: string;
+    message?: string;
+    isSubmitting?: boolean;
+    labels?: RegisterBoxLabels;
+    onFullNameChange?: (value: string) => void;
+    onEmailChange?: (value: string) => void;
+    onPasswordChange?: (value: string) => void;
+    onConfirmPasswordChange?: (value: string) => void;
     onCreateAccountClick?: () => void;
     onGoogleRegisterClick?: () => void;
     onLoginClick?: () => void;
-    labels?: RegisterBoxLabels;
 };
 
 export function RegisterBox({
+    fullName,
+    email,
+    password,
+    confirmPassword,
+    message,
+    isSubmitting,
+    labels,
+    onFullNameChange,
+    onEmailChange,
+    onPasswordChange,
+    onConfirmPasswordChange,
     onCreateAccountClick,
     onGoogleRegisterClick,
     onLoginClick,
-    labels,
 }: RegisterBoxProps) {
     return (
         <Card>
@@ -45,6 +65,7 @@ export function RegisterBox({
                         alt="WayMate logo"
                         className="register-box__logo"
                     />
+
                     <h2 className="register-box__title">
                         {labels?.title ?? "Create account"}
                     </h2>
@@ -53,30 +74,54 @@ export function RegisterBox({
                 <div className="register-box__form">
                     <Input
                         type="text"
-                        placeholder={labels?.fullNamePlaceholder ?? "Full name"}
+                        value={fullName}
+                        onChange={(event) =>
+                            onFullNameChange?.(event.target.value)
+                        }
+                        placeholder={labels?.fullName ?? "Full name"}
                         leftIcon={<UserIcon />}
                     />
+
                     <Input
                         type="email"
-                        placeholder={labels?.emailPlaceholder ?? "Email"}
+                        value={email}
+                        onChange={(event) =>
+                            onEmailChange?.(event.target.value)
+                        }
+                        placeholder={labels?.email ?? "Email"}
                         leftIcon={<MailIcon />}
                     />
+
                     <Input
                         type="password"
-                        placeholder={labels?.passwordPlaceholder ?? "Password"}
+                        value={password}
+                        onChange={(event) =>
+                            onPasswordChange?.(event.target.value)
+                        }
+                        placeholder={labels?.password ?? "Password"}
                         leftIcon={<LockIcon />}
                     />
+
                     <Input
                         type="password"
+                        value={confirmPassword}
+                        onChange={(event) =>
+                            onConfirmPasswordChange?.(event.target.value)
+                        }
                         placeholder={
-                            labels?.confirmPasswordPlaceholder ??
-                            "Confirm password"
+                            labels?.confirmPassword ?? "Confirm password"
                         }
                         leftIcon={<LockIcon />}
                     />
+
+                    {message && (
+                        <p className="register-box__message">{message}</p>
+                    )}
+
                     <Button
                         fullWidth
                         onClick={onCreateAccountClick}
+                        disabled={isSubmitting}
                     >
                         {labels?.createAccountButton ?? "Create account"}
                     </Button>
@@ -88,6 +133,7 @@ export function RegisterBox({
                     variant="secondary"
                     fullWidth
                     onClick={onGoogleRegisterClick}
+                    disabled={isSubmitting}
                 >
                     <>
                         <span>
@@ -103,6 +149,7 @@ export function RegisterBox({
                         {labels?.alreadyHaveAccount ??
                             "Already have an account?"}
                     </span>
+
                     <TextLink onClick={onLoginClick}>
                         {labels?.login ?? "Login"}
                     </TextLink>

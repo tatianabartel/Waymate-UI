@@ -5,12 +5,22 @@ import { RatingStars } from "../../primitives/RatingStars";
 import { Input } from "../../primitives/Input";
 import "./RatePassengerCard.css";
 
+export type RatePassengerCardLabels = {
+    placeholder?: string;
+    submitRating?: string;
+};
+
 export type RatePassengerCardProps = {
     name: string;
     onSubmit: (rating: number, review: string) => void;
+    labels?: RatePassengerCardLabels;
 };
 
-export function RatePassengerCard({ name, onSubmit }: RatePassengerCardProps) {
+export function RatePassengerCard({
+    name,
+    onSubmit,
+    labels,
+}: RatePassengerCardProps) {
     const [rating, setRating] = useState(0);
     const [review, setReview] = useState("");
 
@@ -35,7 +45,9 @@ export function RatePassengerCard({ name, onSubmit }: RatePassengerCardProps) {
                     </div>
                     <div className="rate-passenger-card__bottom">
                         <Input
-                            placeholder="Write a review..."
+                            placeholder={
+                                labels?.placeholder ?? "Write a review..."
+                            }
                             value={review}
                             onChange={(e) => setReview(e.target.value)}
                         />
@@ -43,7 +55,7 @@ export function RatePassengerCard({ name, onSubmit }: RatePassengerCardProps) {
                             variant="black"
                             onClick={() => onSubmit(rating, review)}
                         >
-                            Submit rating
+                            {labels?.submitRating ?? "Submit rating"}
                         </Button>
                     </div>
                 </div>

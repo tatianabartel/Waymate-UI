@@ -10,6 +10,17 @@
     font-family: "Inter", sans-serif;
 }
 
+.form-section-card__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.form-section-card__header-right {
+    flex-shrink: 0;
+}
+
 .form-section-card__title {
     margin: 0;
     font-size: 22px;

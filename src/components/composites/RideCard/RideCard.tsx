@@ -138,13 +138,15 @@ export function RideCard(props: RideCardProps) {
                     {props.variant === "driver-upcoming" && (
                         <>
                             <div className="ride-card__actions">
-                                <Button
-                                    variant="secondary"
-                                    onClick={props.onViewPassengers}
-                                >
-                                    {labels?.viewPassengers ??
-                                        "View passengers"}
-                                </Button>
+                                {labels?.viewPassengers !== "" && (
+                                    <Button
+                                        variant="secondary"
+                                        onClick={props.onViewPassengers}
+                                    >
+                                        {labels?.viewPassengers ??
+                                            "View passengers"}
+                                    </Button>
+                                )}
                                 <Button
                                     variant="red"
                                     onClick={props.onCancelRide}

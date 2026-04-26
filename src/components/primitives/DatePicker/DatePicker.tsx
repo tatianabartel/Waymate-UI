@@ -13,7 +13,17 @@ export type DatePickerProps = {
     onChange?: (date: Date | undefined) => void;
     disabled?: boolean;
     locale?: Locale;
+    today?: Date;
+    disablePastDates?: boolean;
 };
+
+function startOfDay(date: Date) {
+    return new Date(date.getFullYear(), date.getMonth(), date.getDate());
+}
+
+function startOfMonth(date: Date) {
+    return new Date(date.getFullYear(), date.getMonth(), 1);
+}
 
 export function DatePicker({
     label,
@@ -22,8 +32,13 @@ export function DatePicker({
     onChange,
     disabled = false,
     locale,
+    today = new Date(),
+    disablePastDates = false,
 }: DatePickerProps) {
+    const currentDay = startOfDay(today);
+    const currentMonth = startOfMonth(currentDay);
     const [open, setOpen] = useState(false);
+    const [visibleMonth, setVisibleMonth] = useState(() => currentMonth);
     const ref = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
@@ -46,7 +61,11 @@ export function DatePicker({
 
             <div
                 className={`datepicker__input ${disabled ? "datepicker__input--disabled" : ""}`}
-                onClick={() => !disabled && setOpen((o) => !o)}
+                onClick={() => {
+                    if (disabled) return;
+                    setVisibleMonth(currentMonth);
+                    setOpen((o) => !o);
+                }}
             >
                 <span
                     className={`datepicker__value ${!value ? "datepicker__value--placeholder" : ""}`}
@@ -60,9 +79,28 @@ export function DatePicker({
                 <div className="datepicker__popup">
                     <DayPicker
                         mode="single"
+                        today={currentDay}
+                        startMonth={disablePastDates ? currentMonth : undefined}
+                        month={visibleMonth}
+                        onMonthChange={setVisibleMonth}
                         selected={value}
                         locale={locale}
+                        disabled={
+                            disablePastDates
+                                ? { before: currentDay }
+                                : undefined
+                        }
+                        modifiersClassNames={{
+                            disabled: "datepicker__day--disabled",
+                        }}
                         onSelect={(date) => {
+                            if (
+                                disablePastDates &&
+                                date &&
+                                startOfDay(date) < currentDay
+                            ) {
+                                return;
+                            }
                             onChange?.(date);
                             setOpen(false);
                         }}

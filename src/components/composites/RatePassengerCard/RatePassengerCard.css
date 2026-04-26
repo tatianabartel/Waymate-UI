@@ -41,3 +41,23 @@
 .rate-passenger-card__bottom .input-field {
     flex: 1;
 }
+
+@media (max-width: 600px) {
+    .rate-passenger-card {
+        padding: 1rem;
+    }
+    .rate-passenger-card__header {
+        flex-direction: column;
+    }
+    .rate-passenger-card__top {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+    .rate-passenger-card__bottom {
+        flex-wrap: wrap;
+    }
+    .rate-passenger-card__bottom .input-field {
+        min-width: 0;
+        width: 100%;
+    }
+}

@@ -1,6 +1,9 @@
-import type { SVGProps } from "react";
+type VerticalLineIconProps = {
+    className?: string;
+    "aria-hidden"?: boolean;
+};
 
-export function VerticalLineIcon(props: SVGProps<SVGSVGElement>) {
+export function VerticalLineIcon(props: VerticalLineIconProps) {
     return (
         <svg
             width="2"

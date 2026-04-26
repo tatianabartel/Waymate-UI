@@ -33,6 +33,14 @@
     gap: 12px;
 }
 
+.register-box__message {
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--color-red);
+    text-align: center;
+    margin: 0;
+}
+
 .register-box__or {
     font-size: 14px;
     line-height: 20px;

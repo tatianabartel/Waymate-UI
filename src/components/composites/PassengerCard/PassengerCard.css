@@ -54,4 +54,21 @@
 .passenger-card__actions {
     display: flex;
     gap: 0.5rem;
+    flex-shrink: 0;
+}
+
+@media (max-width: 600px) {
+    .passenger-card {
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        padding: 1rem;
+    }
+    .passenger-card__left {
+        flex: 1;
+        min-width: 0;
+    }
+    .passenger-card__actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
 }

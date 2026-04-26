@@ -10,6 +10,8 @@ export * from "./components/primitives/TextLink";
 export * from "./components/composites/LoginBox";
 export * from "./components/composites/RegisterBox";
 export * from "./components/navigation/AuthNavbar";
+export * from "./components/navigation/AdminNavbar";
+export * from "./components/composites/AdminProfileDropdown";
 export * from "./components/primitives/Avatar";
 export * from "./components/primitives/RatingStars";
 export * from "./components/composites/RatingCard";

@@ -56,6 +56,8 @@ export function LoginBox({
                     <Input
                         label={labels?.emailLabel ?? "Email"}
                         type="email"
+                        name="waymate-login-email"
+                        autoComplete="off"
                         placeholder={
                             labels?.emailPlaceholder ?? "Enter your email"
                         }
@@ -65,6 +67,8 @@ export function LoginBox({
                     <Input
                         label={labels?.passwordLabel ?? "Password"}
                         type="password"
+                        name="waymate-login-password"
+                        autoComplete="new-password"
                         placeholder={
                             labels?.passwordPlaceholder ?? "Enter your password"
                         }

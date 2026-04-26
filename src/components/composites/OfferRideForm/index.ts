@@ -1,2 +1,6 @@
 export { OfferRideForm } from "./OfferRideForm";
-export type { OfferRideFormProps } from "./OfferRideForm";
+export type {
+    OfferRideFormProps,
+    OfferRideFormLabels,
+    OfferRideCar,
+} from "./OfferRideForm";

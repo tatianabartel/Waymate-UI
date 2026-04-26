@@ -82,6 +82,16 @@
     border-radius: 50%;
 }
 
+.datepicker__popup .datepicker__day--disabled {
+    color: var(--color-text-secondary);
+    cursor: not-allowed;
+    opacity: 0.35;
+}
+
+.datepicker__popup .datepicker__day--disabled:hover {
+    background-color: transparent;
+}
+
 .datepicker__popup .rdp-caption_label {
     font-size: 0.9375rem;
     font-weight: 600;

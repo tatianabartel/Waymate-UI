@@ -50,7 +50,9 @@ export function RideRequestCard({
                         </span>
                     </div>
                     <span className="ride-request-card__seats">
-                        {seatsRequired} seat(s) required
+                        {labels?.seatsRequired
+                            ? labels.seatsRequired(seatsRequired)
+                            : `${seatsRequired} seat(s) required`}
                     </span>
                 </div>
             </div>
@@ -80,13 +82,13 @@ export function RideRequestCard({
                     variant="black"
                     onClick={onAccept}
                 >
-                    ✓ Accept
+                    ✓ {labels?.accept ?? "Accept"}
                 </Button>
                 <Button
                     variant="red"
                     onClick={onDecline}
                 >
-                    ✕ Decline
+                    ✕ {labels?.decline ?? "Decline"}
                 </Button>
             </div>
         </div>

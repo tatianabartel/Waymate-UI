@@ -1,12 +1,18 @@
-import type { ChangeEvent, ReactNode } from "react";
+import type {
+    ChangeEvent,
+    HTMLInputAutoCompleteAttribute,
+    ReactNode,
+} from "react";
 import "./Input.css";
 
 export type InputProps = {
     label?: string;
-    type?: "text" | "email" | "password";
+    type?: "text" | "email" | "password" | "number";
     placeholder?: string;
     value?: string;
     disabled?: boolean;
+    name?: string;
+    autoComplete?: HTMLInputAutoCompleteAttribute;
     onChange?: (event: ChangeEvent<HTMLInputElement>) => void;
     leftIcon?: ReactNode;
     rightIcon?: ReactNode;
@@ -18,6 +24,8 @@ export function Input({
     placeholder,
     value,
     disabled = false,
+    name,
+    autoComplete,
     onChange,
     leftIcon,
     rightIcon,
@@ -34,9 +42,11 @@ export function Input({
                 <input
                     className="input-field__input"
                     type={type}
+                    name={name}
                     placeholder={placeholder}
                     value={value}
                     disabled={disabled}
+                    autoComplete={autoComplete}
                     onChange={onChange}
                 />
 

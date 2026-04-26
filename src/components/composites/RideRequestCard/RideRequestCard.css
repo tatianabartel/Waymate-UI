@@ -123,3 +123,30 @@
     gap: 0.5rem;
     flex-shrink: 0;
 }
+
+@media (max-width: 640px) {
+    .ride-request-card {
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        padding: 1rem;
+    }
+
+    .ride-request-card__passenger {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .ride-request-card__route {
+        width: 100%;
+        flex: unset;
+    }
+
+    .ride-request-card__meta-text {
+        white-space: nowrap;
+    }
+
+    .ride-request-card__actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+}
