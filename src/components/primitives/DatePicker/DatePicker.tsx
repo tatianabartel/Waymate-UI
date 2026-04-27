@@ -33,13 +33,20 @@ export function DatePicker({
     disabled = false,
     locale,
     today = new Date(),
-    disablePastDates = false,
+    disablePastDates = true,
 }: DatePickerProps) {
     const currentDay = startOfDay(today);
+    const currentDayTime = currentDay.getTime();
     const currentMonth = startOfMonth(currentDay);
     const [open, setOpen] = useState(false);
     const [visibleMonth, setVisibleMonth] = useState(() => currentMonth);
     const ref = useRef<HTMLDivElement>(null);
+    const isPastDate = (date: Date) =>
+        disablePastDates && startOfDay(date).getTime() < currentDayTime;
+    const selectedDate = value && !isPastDate(value) ? value : undefined;
+    const pastDateMatcher = disablePastDates
+        ? { before: currentDay }
+        : undefined;
 
     useEffect(() => {
         function handleClickOutside(e: MouseEvent) {
@@ -51,6 +58,12 @@ export function DatePicker({
         return () =>
             document.removeEventListener("mousedown", handleClickOutside);
     }, []);
+
+    useEffect(() => {
+        if (value && isPastDate(value)) {
+            onChange?.(undefined);
+        }
+    }, [value, disablePastDates, currentDayTime, onChange]);
 
     return (
         <div
@@ -68,9 +81,11 @@ export function DatePicker({
                 }}
             >
                 <span
-                    className={`datepicker__value ${!value ? "datepicker__value--placeholder" : ""}`}
+                    className={`datepicker__value ${!selectedDate ? "datepicker__value--placeholder" : ""}`}
                 >
-                    {value ? format(value, "dd.MM.yyyy") : placeholder}
+                    {selectedDate
+                        ? format(selectedDate, "dd.MM.yyyy")
+                        : placeholder}
                 </span>
                 <CalendarIcon />
             </div>
@@ -83,23 +98,26 @@ export function DatePicker({
                         startMonth={disablePastDates ? currentMonth : undefined}
                         month={visibleMonth}
                         onMonthChange={setVisibleMonth}
-                        selected={value}
+                        selected={selectedDate}
                         locale={locale}
-                        disabled={
-                            disablePastDates
-                                ? { before: currentDay }
+                        disabled={pastDateMatcher}
+                        modifiers={
+                            pastDateMatcher
+                                ? { past: pastDateMatcher }
                                 : undefined
                         }
                         modifiersClassNames={{
                             disabled: "datepicker__day--disabled",
+                            past: "datepicker__day--past",
                             today: "datepicker__day--today",
                         }}
+                        onDayClick={(day, _modifiers, event) => {
+                            if (!isPastDate(day)) return;
+                            event.preventDefault();
+                            event.stopPropagation();
+                        }}
                         onSelect={(date) => {
-                            if (
-                                disablePastDates &&
-                                date &&
-                                startOfDay(date) < currentDay
-                            ) {
+                            if (date && isPastDate(date)) {
                                 return;
                             }
                             onChange?.(date);

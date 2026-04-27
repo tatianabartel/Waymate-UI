@@ -61,44 +61,58 @@
     padding: 0.5rem;
 }
 
-/* react-day-picker overrides */
-.datepicker__popup .rdp {
+/* react-day-picker v9 overrides */
+.datepicker__popup .rdp-root {
     --rdp-accent-color: var(--color-primary);
-    --rdp-background-color: var(--color-primary-hover);
-    --rdp-accent-color-dark: var(--color-primary);
-    --rdp-background-color-dark: var(--color-primary-hover);
+    --rdp-accent-background-color: var(--color-primary-hover);
+    --rdp-today-color: var(--color-primary);
+    --rdp-disabled-opacity: 0.35;
+}
+
+.datepicker__popup .rdp-months {
     margin: 0;
 }
 
-.datepicker__popup .rdp-day_selected,
-.datepicker__popup .rdp-day_selected:hover {
+/* Selected day */
+.datepicker__popup .rdp-selected .rdp-day_button,
+.datepicker__popup .rdp-selected .rdp-day_button:hover {
     background-color: var(--color-primary);
     color: #fff;
-    border-radius: 50%;
+    border-color: var(--color-primary);
 }
 
-.datepicker__popup .rdp-day:hover:not(.rdp-day_selected) {
+/* Hover on non-selected days */
+.datepicker__popup
+    .rdp-day:not(.rdp-selected):not(.datepicker__day--past)
+    .rdp-day_button:hover {
     background-color: var(--color-secondary-hover);
-    border-radius: 50%;
 }
 
-.datepicker__popup .datepicker__day--disabled {
+/* Disabled (past) days - non-interactive, visually faded */
+.datepicker__popup .datepicker__day--disabled,
+.datepicker__popup .datepicker__day--disabled .rdp-day_button,
+.datepicker__popup .datepicker__day--past,
+.datepicker__popup .datepicker__day--past .rdp-day_button,
+.datepicker__popup .rdp-disabled,
+.datepicker__popup .rdp-disabled .rdp-day_button {
     color: var(--color-text-secondary);
+    opacity: 0.4;
     cursor: not-allowed;
-    opacity: 0.35;
+    pointer-events: none;
 }
 
-.datepicker__popup .datepicker__day--disabled:hover {
+.datepicker__popup .datepicker__day--disabled .rdp-day_button,
+.datepicker__popup .datepicker__day--past .rdp-day_button,
+.datepicker__popup .rdp-disabled .rdp-day_button {
     background-color: transparent;
+    border-color: transparent;
 }
 
-.datepicker__popup .datepicker__day--today button,
-.datepicker__popup .datepicker__day--today {
+/* Today highlight */
+.datepicker__popup .datepicker__day--today .rdp-day_button {
     font-weight: 700;
-    color: var(--color-primary);
     outline: 2px solid var(--color-primary);
     outline-offset: -2px;
-    border-radius: 50%;
 }
 
 .datepicker__popup .rdp-caption_label {
@@ -107,20 +121,24 @@
     color: var(--color-text-primary);
 }
 
-.datepicker__popup .rdp-head_cell {
+.datepicker__popup .rdp-weekday {
     font-size: 0.8125rem;
     color: var(--color-text-secondary);
+    opacity: 1;
 }
 
-.datepicker__popup .rdp-day {
+.datepicker__popup .rdp-day_button {
     font-size: 0.875rem;
     color: var(--color-text-primary);
 }
 
-.datepicker__popup .rdp-nav_button {
+.datepicker__popup .rdp-button_next,
+.datepicker__popup .rdp-button_previous {
     color: var(--color-text-primary);
 }
 
-.datepicker__popup .rdp-nav_button:hover {
+.datepicker__popup .rdp-button_next:hover,
+.datepicker__popup .rdp-button_previous:hover {
     background-color: var(--color-secondary-hover);
+    border-radius: 50%;
 }
