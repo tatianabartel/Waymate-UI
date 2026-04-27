@@ -5,7 +5,6 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { storybookTest } from "@storybook/addon-vitest/vitest-plugin";
 import { playwright } from "@vitest/browser-playwright";
-import tailwindcss from "@tailwindcss/vite";
 import dts from "vite-plugin-dts";
 
 const dirname =
@@ -16,7 +15,6 @@ const dirname =
 export default defineConfig({
     plugins: [
         react(),
-        tailwindcss(),
         dts({
             include: ["src"],
             outDir: "dist",
