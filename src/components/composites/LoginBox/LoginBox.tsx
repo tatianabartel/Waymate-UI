@@ -24,6 +24,15 @@ export type LoginBoxLabels = {
 };
 
 export type LoginBoxProps = {
+    email?: string;
+    password?: string;
+    emailError?: string;
+    passwordError?: string;
+    message?: string;
+    isSubmitting?: boolean;
+    onEmailChange?: (value: string) => void;
+    onPasswordChange?: (value: string) => void;
+    onSubmit?: () => void;
     onLoginClick?: () => void;
     onGoogleLoginClick?: () => void;
     onForgotPasswordClick?: () => void;
@@ -32,12 +41,27 @@ export type LoginBoxProps = {
 };
 
 export function LoginBox({
+    email,
+    password,
+    emailError,
+    passwordError,
+    message,
+    isSubmitting,
+    onEmailChange,
+    onPasswordChange,
+    onSubmit,
     onLoginClick,
     onGoogleLoginClick,
     onForgotPasswordClick,
     onCreateAccountClick,
     labels,
 }: LoginBoxProps) {
+    const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+        event.preventDefault();
+        onSubmit?.();
+        onLoginClick?.();
+    };
+
     return (
         <Card>
             <div className="login-box">
@@ -52,28 +76,54 @@ export function LoginBox({
                     </h2>
                 </div>
 
-                <div className="login-box__form">
-                    <Input
-                        label={labels?.emailLabel ?? "Email"}
-                        type="email"
-                        name="waymate-login-email"
-                        autoComplete="off"
-                        placeholder={
-                            labels?.emailPlaceholder ?? "Enter your email"
-                        }
-                        leftIcon={<MailIcon />}
-                    />
+                <form
+                    className="login-box__form"
+                    onSubmit={handleSubmit}
+                >
+                    <div className="login-box__field">
+                        <Input
+                            label={labels?.emailLabel ?? "Email"}
+                            type="email"
+                            name="waymate-login-email"
+                            autoComplete="email"
+                            placeholder={
+                                labels?.emailPlaceholder ?? "Enter your email"
+                            }
+                            value={email}
+                            disabled={isSubmitting}
+                            onChange={(event) =>
+                                onEmailChange?.(event.target.value)
+                            }
+                            leftIcon={<MailIcon />}
+                        />
+                        {emailError && (
+                            <p className="login-box__message">{emailError}</p>
+                        )}
+                    </div>
 
-                    <Input
-                        label={labels?.passwordLabel ?? "Password"}
-                        type="password"
-                        name="waymate-login-password"
-                        autoComplete="new-password"
-                        placeholder={
-                            labels?.passwordPlaceholder ?? "Enter your password"
-                        }
-                        leftIcon={<LockIcon />}
-                    />
+                    <div className="login-box__field">
+                        <Input
+                            label={labels?.passwordLabel ?? "Password"}
+                            type="password"
+                            name="waymate-login-password"
+                            autoComplete="current-password"
+                            placeholder={
+                                labels?.passwordPlaceholder ??
+                                "Enter your password"
+                            }
+                            value={password}
+                            disabled={isSubmitting}
+                            onChange={(event) =>
+                                onPasswordChange?.(event.target.value)
+                            }
+                            leftIcon={<LockIcon />}
+                        />
+                        {passwordError && (
+                            <p className="login-box__message">
+                                {passwordError}
+                            </p>
+                        )}
+                    </div>
 
                     <div className="login-box__forgot">
                         <TextLink
@@ -84,13 +134,20 @@ export function LoginBox({
                         </TextLink>
                     </div>
 
+                    {message && (
+                        <p className="login-box__message login-box__message--center">
+                            {message}
+                        </p>
+                    )}
+
                     <Button
                         fullWidth
-                        onClick={onLoginClick}
+                        type="submit"
+                        disabled={isSubmitting}
                     >
                         {labels?.loginButton ?? "Login"}
                     </Button>
-                </div>
+                </form>
 
                 <Divider label={labels?.or ?? "or"} />
 
@@ -98,6 +155,7 @@ export function LoginBox({
                     variant="secondary"
                     fullWidth
                     onClick={onGoogleLoginClick}
+                    disabled={isSubmitting}
                 >
                     <>
                         <span>

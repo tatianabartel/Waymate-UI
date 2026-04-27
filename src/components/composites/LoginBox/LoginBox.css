@@ -33,6 +33,23 @@
     gap: 16px;
 }
 
+.login-box__field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.login-box__message {
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--color-red);
+    margin: 0;
+}
+
+.login-box__message--center {
+    text-align: center;
+}
+
 .login-box__forgot {
     display: flex;
     justify-content: flex-end;

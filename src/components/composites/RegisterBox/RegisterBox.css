@@ -33,12 +33,21 @@
     gap: 12px;
 }
 
+.register-box__field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
 .register-box__message {
     font-size: 14px;
     line-height: 20px;
     color: var(--color-red);
-    text-align: center;
     margin: 0;
+}
+
+.register-box__message--center {
+    text-align: center;
 }
 
 .register-box__or {

@@ -28,6 +28,10 @@ export type RegisterBoxProps = {
     email?: string;
     password?: string;
     confirmPassword?: string;
+    fullNameError?: string;
+    emailError?: string;
+    passwordError?: string;
+    confirmPasswordError?: string;
     message?: string;
     isSubmitting?: boolean;
     labels?: RegisterBoxLabels;
@@ -35,6 +39,7 @@ export type RegisterBoxProps = {
     onEmailChange?: (value: string) => void;
     onPasswordChange?: (value: string) => void;
     onConfirmPasswordChange?: (value: string) => void;
+    onSubmit?: () => void;
     onCreateAccountClick?: () => void;
     onGoogleRegisterClick?: () => void;
     onLoginClick?: () => void;
@@ -45,6 +50,10 @@ export function RegisterBox({
     email,
     password,
     confirmPassword,
+    fullNameError,
+    emailError,
+    passwordError,
+    confirmPasswordError,
     message,
     isSubmitting,
     labels,
@@ -52,10 +61,17 @@ export function RegisterBox({
     onEmailChange,
     onPasswordChange,
     onConfirmPasswordChange,
+    onSubmit,
     onCreateAccountClick,
     onGoogleRegisterClick,
     onLoginClick,
 }: RegisterBoxProps) {
+    const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+        event.preventDefault();
+        onSubmit?.();
+        onCreateAccountClick?.();
+    };
+
     return (
         <Card>
             <div className="register-box">
@@ -71,61 +87,106 @@ export function RegisterBox({
                     </h2>
                 </div>
 
-                <div className="register-box__form">
-                    <Input
-                        type="text"
-                        value={fullName}
-                        onChange={(event) =>
-                            onFullNameChange?.(event.target.value)
-                        }
-                        placeholder={labels?.fullName ?? "Full name"}
-                        leftIcon={<UserIcon />}
-                    />
+                <form
+                    className="register-box__form"
+                    onSubmit={handleSubmit}
+                >
+                    <div className="register-box__field">
+                        <Input
+                            type="text"
+                            name="waymate-register-name"
+                            autoComplete="name"
+                            value={fullName}
+                            disabled={isSubmitting}
+                            onChange={(event) =>
+                                onFullNameChange?.(event.target.value)
+                            }
+                            placeholder={labels?.fullName ?? "Full name"}
+                            leftIcon={<UserIcon />}
+                        />
+                        {fullNameError && (
+                            <p className="register-box__message">
+                                {fullNameError}
+                            </p>
+                        )}
+                    </div>
 
-                    <Input
-                        type="email"
-                        value={email}
-                        onChange={(event) =>
-                            onEmailChange?.(event.target.value)
-                        }
-                        placeholder={labels?.email ?? "Email"}
-                        leftIcon={<MailIcon />}
-                    />
+                    <div className="register-box__field">
+                        <Input
+                            type="email"
+                            name="waymate-register-email"
+                            autoComplete="email"
+                            value={email}
+                            disabled={isSubmitting}
+                            onChange={(event) =>
+                                onEmailChange?.(event.target.value)
+                            }
+                            placeholder={labels?.email ?? "Email"}
+                            leftIcon={<MailIcon />}
+                        />
+                        {emailError && (
+                            <p className="register-box__message">
+                                {emailError}
+                            </p>
+                        )}
+                    </div>
 
-                    <Input
-                        type="password"
-                        value={password}
-                        onChange={(event) =>
-                            onPasswordChange?.(event.target.value)
-                        }
-                        placeholder={labels?.password ?? "Password"}
-                        leftIcon={<LockIcon />}
-                    />
+                    <div className="register-box__field">
+                        <Input
+                            type="password"
+                            name="waymate-register-password"
+                            autoComplete="new-password"
+                            value={password}
+                            disabled={isSubmitting}
+                            onChange={(event) =>
+                                onPasswordChange?.(event.target.value)
+                            }
+                            placeholder={labels?.password ?? "Password"}
+                            leftIcon={<LockIcon />}
+                        />
+                        {passwordError && (
+                            <p className="register-box__message">
+                                {passwordError}
+                            </p>
+                        )}
+                    </div>
 
-                    <Input
-                        type="password"
-                        value={confirmPassword}
-                        onChange={(event) =>
-                            onConfirmPasswordChange?.(event.target.value)
-                        }
-                        placeholder={
-                            labels?.confirmPassword ?? "Confirm password"
-                        }
-                        leftIcon={<LockIcon />}
-                    />
+                    <div className="register-box__field">
+                        <Input
+                            type="password"
+                            name="waymate-register-confirm-password"
+                            autoComplete="new-password"
+                            value={confirmPassword}
+                            disabled={isSubmitting}
+                            onChange={(event) =>
+                                onConfirmPasswordChange?.(event.target.value)
+                            }
+                            placeholder={
+                                labels?.confirmPassword ?? "Confirm password"
+                            }
+                            leftIcon={<LockIcon />}
+                        />
+                        {confirmPasswordError && (
+                            <p className="register-box__message">
+                                {confirmPasswordError}
+                            </p>
+                        )}
+                    </div>
 
                     {message && (
-                        <p className="register-box__message">{message}</p>
+                        <p className="register-box__message register-box__message--center">
+                            {message}
+                        </p>
                     )}
 
                     <Button
                         fullWidth
-                        onClick={onCreateAccountClick}
+                        type="submit"
                         disabled={isSubmitting}
                     >
                         {labels?.createAccountButton ?? "Create account"}
                     </Button>
-                </div>
+                </form>
 
                 <Divider label={labels?.or ?? "or"} />
 
