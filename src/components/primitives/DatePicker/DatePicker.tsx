@@ -92,6 +92,7 @@ export function DatePicker({
                         }
                         modifiersClassNames={{
                             disabled: "datepicker__day--disabled",
+                            today: "datepicker__day--today",
                         }}
                         onSelect={(date) => {
                             if (

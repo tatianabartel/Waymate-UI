@@ -137,6 +137,7 @@ export function SearchBox({
                     value={date}
                     onChange={setDate}
                     locale={locale}
+                    disablePastDates
                 />
             </div>
             <Button
