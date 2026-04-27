@@ -46,8 +46,13 @@ export type OfferRideFormLabels = {
     carBrandPlaceholder?: string;
     carModel?: string;
     carModelPlaceholder?: string;
+    selectCarBrand?: string;
+    selectCarModel?: string;
+    loadingCarBrands?: string;
+    loadingCarModels?: string;
     licensePlate?: string;
     platePlaceholder?: string;
+    plateError?: string;
     noCars?: string;
     publishLabel?: string;
 };
@@ -80,10 +85,16 @@ export type OfferRideFormProps = {
     onSelectedCarChange?: (id: string) => void;
     manualBrand?: string;
     onManualBrandChange?: (value: string) => void;
+    manualBrandOptions?: string[];
+    manualBrandLoading?: boolean;
     manualModel?: string;
     onManualModelChange?: (value: string) => void;
+    manualModelOptions?: string[];
+    manualModelLoading?: boolean;
+    manualModelDisabled?: boolean;
     manualPlate?: string;
     onManualPlateChange?: (value: string) => void;
+    manualPlateError?: string;
 
     publishedMessage?: string;
     onPublishClick?: () => void;
@@ -119,10 +130,16 @@ export function OfferRideForm({
     onSelectedCarChange,
     manualBrand = "",
     onManualBrandChange,
+    manualBrandOptions,
+    manualBrandLoading = false,
     manualModel = "",
     onManualModelChange,
+    manualModelOptions,
+    manualModelLoading = false,
+    manualModelDisabled = false,
     manualPlate = "",
     onManualPlateChange,
+    manualPlateError,
     publishedMessage,
     onPublishClick,
 }: OfferRideFormProps) {
@@ -145,6 +162,8 @@ export function OfferRideForm({
 
     const selectedCar = savedCars.find((c) => c.id === selectedCarId);
     const hasSavedCars = savedCars.length > 0;
+    const useBrandSelect = Boolean(manualBrandOptions);
+    const useModelSelect = Boolean(manualModelOptions);
 
     const carModeOptions = [
         { label: labels?.myCars ?? "My cars", value: "saved" },
@@ -379,35 +398,102 @@ export function OfferRideForm({
                                         label={labels?.carBrand ?? "Brand"}
                                         icon={<CarIcon />}
                                     />
-                                    <Input
-                                        value={manualBrand}
-                                        onChange={(e) =>
-                                            onManualBrandChange?.(
-                                                e.target.value
-                                            )
-                                        }
-                                        placeholder={
-                                            labels?.carBrandPlaceholder ??
-                                            "e.g., Škoda"
-                                        }
-                                    />
+                                    {useBrandSelect ? (
+                                        <select
+                                            className="offer-ride-form__select"
+                                            value={manualBrand}
+                                            disabled={manualBrandLoading}
+                                            onChange={(e) =>
+                                                onManualBrandChange?.(
+                                                    e.target.value
+                                                )
+                                            }
+                                        >
+                                            <option value="">
+                                                {manualBrandLoading
+                                                    ? (labels?.loadingCarBrands ??
+                                                      "Loading brands...")
+                                                    : (labels?.selectCarBrand ??
+                                                      labels?.carBrandPlaceholder ??
+                                                      "Select brand")}
+                                            </option>
+                                            {manualBrandOptions?.map(
+                                                (brand) => (
+                                                    <option
+                                                        key={brand}
+                                                        value={brand}
+                                                    >
+                                                        {brand}
+                                                    </option>
+                                                )
+                                            )}
+                                        </select>
+                                    ) : (
+                                        <Input
+                                            value={manualBrand}
+                                            onChange={(e) =>
+                                                onManualBrandChange?.(
+                                                    e.target.value
+                                                )
+                                            }
+                                            placeholder={
+                                                labels?.carBrandPlaceholder ??
+                                                "e.g., Škoda"
+                                            }
+                                        />
+                                    )}
                                 </div>
                                 <div className="offer-ride-form__field">
                                     <FieldLabel
                                         label={labels?.carModel ?? "Model"}
                                     />
-                                    <Input
-                                        value={manualModel}
-                                        onChange={(e) =>
-                                            onManualModelChange?.(
-                                                e.target.value
-                                            )
-                                        }
-                                        placeholder={
-                                            labels?.carModelPlaceholder ??
-                                            "e.g., Fabia"
-                                        }
-                                    />
+                                    {useModelSelect ? (
+                                        <select
+                                            className="offer-ride-form__select"
+                                            value={manualModel}
+                                            disabled={
+                                                manualModelLoading ||
+                                                manualModelDisabled
+                                            }
+                                            onChange={(e) =>
+                                                onManualModelChange?.(
+                                                    e.target.value
+                                                )
+                                            }
+                                        >
+                                            <option value="">
+                                                {manualModelLoading
+                                                    ? (labels?.loadingCarModels ??
+                                                      "Loading models...")
+                                                    : (labels?.selectCarModel ??
+                                                      labels?.carModelPlaceholder ??
+                                                      "Select model")}
+                                            </option>
+                                            {manualModelOptions?.map(
+                                                (model) => (
+                                                    <option
+                                                        key={model}
+                                                        value={model}
+                                                    >
+                                                        {model}
+                                                    </option>
+                                                )
+                                            )}
+                                        </select>
+                                    ) : (
+                                        <Input
+                                            value={manualModel}
+                                            onChange={(e) =>
+                                                onManualModelChange?.(
+                                                    e.target.value
+                                                )
+                                            }
+                                            placeholder={
+                                                labels?.carModelPlaceholder ??
+                                                "e.g., Fabia"
+                                            }
+                                        />
+                                    )}
                                 </div>
                                 <div className="offer-ride-form__field offer-ride-form__field--full">
                                     <FieldLabel
@@ -428,6 +514,13 @@ export function OfferRideForm({
                                             "e.g., BA-123AB"
                                         }
                                     />
+                                    {(manualPlateError ||
+                                        labels?.plateError) && (
+                                        <p className="offer-ride-form__field-error">
+                                            {manualPlateError ??
+                                                labels?.plateError}
+                                        </p>
+                                    )}
                                 </div>
                             </div>
                         </div>

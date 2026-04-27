@@ -13,3 +13,18 @@ type Story = StoryObj<typeof OfferRideForm>;
 export const Default: Story = {
     args: {},
 };
+
+export const WithCarModelSelects: Story = {
+    args: {
+        carMode: "manual",
+        manualBrand: "Škoda",
+        manualModel: "Fabia",
+        manualPlate: "BA-123AB",
+        manualBrandOptions: ["Škoda", "Volkswagen", "Audi"],
+        manualModelOptions: ["Fabia", "Octavia", "Superb"],
+        labels: {
+            selectCarBrand: "Select brand",
+            selectCarModel: "Select model",
+        },
+    },
+};
