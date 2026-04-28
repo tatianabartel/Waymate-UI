@@ -1,20 +1,20 @@
 {
     "name": "@waymate/ui",
-    "version": "0.1.8",
+    "version": "0.1.10",
     "private": false,
     "type": "module",
     "files": [
         "dist"
     ],
-    "main": "./dist/index.js",
+    "main": "./dist/index.cjs",
     "module": "./dist/index.js",
     "types": "./dist/index.d.ts",
     "exports": {
         ".": {
-            "browser": "./dist/index.js",
-            "types": "./dist/index.d.ts",
             "import": "./dist/index.js",
-            "require": "./dist/index.cjs"
+            "require": "./dist/index.cjs",
+            "default": "./dist/index.js",
+            "types": "./dist/index.d.ts"
         },
         "./dist/index.css": "./dist/index.css"
     },
