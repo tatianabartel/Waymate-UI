@@ -5,14 +5,22 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { storybookTest } from "@storybook/addon-vitest/vitest-plugin";
 import { playwright } from "@vitest/browser-playwright";
+import dts from "vite-plugin-dts";
+
 const dirname =
     typeof __dirname !== "undefined"
         ? __dirname
         : path.dirname(fileURLToPath(import.meta.url));
 
-// More info at: https://storybook.js.org/docs/next/writing-tests/integrations/vitest-addon
 export default defineConfig({
-    plugins: [react()],
+    plugins: [
+        react(),
+        dts({
+            include: ["src"],
+            outDir: "dist",
+            tsconfigPath: "./tsconfig.build.json",
+        }),
+    ],
     build: {
         lib: {
             entry: path.resolve(__dirname, "src/index.ts"),
@@ -21,7 +29,12 @@ export default defineConfig({
             formats: ["es", "cjs"],
         },
         rollupOptions: {
-            external: ["react", "react-dom"],
+            external: [
+                "react",
+                "react-dom",
+                "react/jsx-runtime",
+                "react/jsx-dev-runtime",
+            ],
         },
     },
     test: {

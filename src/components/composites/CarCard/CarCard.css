@@ -1,0 +1,53 @@
+.car-card {
+    width: 100%;
+    min-height: 100px;
+    padding: 16px 18px;
+    border: none;
+    border-radius: 16px;
+    background: var(--color-card);
+    box-shadow: 0 6px 18px rgba(16, 24, 40, 0.12);
+
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    cursor: pointer;
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+
+    font-family: "Inter", sans-serif;
+    box-sizing: border-box;
+}
+
+.car-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(16, 24, 40, 0.16);
+}
+
+/* ICON BOX */
+.car-card__icon-box {
+    width: 56px;
+    height: 56px;
+    border-radius: 12px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(22, 163, 74, 0.3);
+    color: var(--color-dark-green);
+}
+
+.car-card__icon-box svg {
+    width: 26px;
+    height: 26px;
+}
+
+/* TEXT */
+.car-card__model {
+    font-size: 20px;
+    line-height: 28px;
+    font-weight: 700;
+    color: var(--color-text-primary);
+}

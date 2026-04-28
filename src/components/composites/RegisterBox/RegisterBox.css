@@ -1,0 +1,73 @@
+.register-box {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    font-family: "Inter", sans-serif;
+}
+
+.register-box__header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    text-align: center;
+}
+
+.register-box__logo {
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+}
+
+.register-box__title {
+    margin: 0;
+    font-size: 28px;
+    line-height: 34px;
+    font-weight: 700;
+    color: var(--color-text-primary);
+}
+
+.register-box__form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.register-box__field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.register-box__message {
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--color-red);
+    margin: 0;
+}
+
+.register-box__message--center {
+    text-align: center;
+}
+
+.register-box__or {
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    text-align: center;
+}
+
+.register-box__footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    text-align: center;
+}
+
+.register-box__footer-text {
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--color-text-secondary);
+}

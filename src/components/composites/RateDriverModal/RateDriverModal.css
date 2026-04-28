@@ -1,0 +1,121 @@
+.rate-driver-modal {
+    width: min(580px, calc(100vw - 32px));
+    padding: 40px 48px 36px;
+    border: 1px solid var(--color-border);
+    border-radius: 24px;
+    background-color: var(--color-card);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+    font-family: "Inter", sans-serif;
+}
+
+.rate-driver-modal__header {
+    margin-bottom: 24px;
+    text-align: center;
+}
+
+.rate-driver-modal__title {
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--color-text-primary);
+}
+
+.rate-driver-modal__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+}
+
+.rate-driver-modal__stars {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+}
+
+.rate-driver-modal__star-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+.rate-driver-modal__star-button:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 6px;
+    border-radius: 12px;
+}
+
+.rate-driver-modal__star {
+    width: 48px;
+    height: 48px;
+    color: #6b7280;
+    transition:
+        transform 0.15s ease,
+        color 0.15s ease;
+}
+
+.rate-driver-modal__star-button:hover .rate-driver-modal__star {
+    transform: scale(1.06);
+}
+
+.rate-driver-modal__star--active {
+    color: var(--color-yellow);
+}
+
+.rate-driver-modal__textarea {
+    width: 100%;
+    min-height: 112px;
+    padding: 18px 20px;
+    border: 1px solid var(--color-border);
+    border-radius: 18px;
+    background-color: var(--color-input-bg);
+    color: var(--color-text-primary);
+    font-size: 1rem;
+    line-height: 1.5;
+    resize: none;
+    box-sizing: border-box;
+}
+
+.rate-driver-modal__textarea::placeholder {
+    color: var(--color-text-secondary);
+}
+
+.rate-driver-modal__textarea:focus {
+    outline: none;
+    border-color: var(--color-primary);
+}
+
+.rate-driver-modal__actions {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.rate-driver-modal__actions .button {
+    min-width: 260px;
+}
+
+@media (max-width: 640px) {
+    .rate-driver-modal {
+        padding: 28px 20px 24px;
+        border-radius: 20px;
+    }
+
+    .rate-driver-modal__title {
+        font-size: 1.6rem;
+    }
+
+    .rate-driver-modal__stars {
+        gap: 10px;
+    }
+
+    .rate-driver-modal__star {
+        width: 40px;
+        height: 40px;
+    }
+}

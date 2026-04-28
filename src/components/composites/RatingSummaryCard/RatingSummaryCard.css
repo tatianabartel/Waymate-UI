@@ -1,0 +1,47 @@
+.rating-summary-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem 1.5rem;
+    background-color: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: 1rem;
+    font-family: "Inter", sans-serif;
+}
+
+.rating-summary-card__left {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.rating-summary-card__rating {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--color-text-primary);
+}
+
+.rating-summary-card__left svg {
+    width: 2rem;
+    height: 2rem;
+    color: var(--color-dark-yellow);
+    fill: var(--color-dark-yellow);
+}
+
+.rating-summary-card__right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.125rem;
+}
+
+.rating-summary-card__label {
+    font-size: 0.875rem;
+    color: var(--color-text-secondary);
+}
+
+.rating-summary-card__total {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--color-text-primary);
+}
