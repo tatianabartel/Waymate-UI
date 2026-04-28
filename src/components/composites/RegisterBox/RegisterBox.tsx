@@ -6,13 +6,11 @@ import { TextLink } from "../../primitives/TextLink";
 import { GoogleIcon } from "../../icons/GoogleIcon";
 import { MailIcon } from "../../icons/MailIcon";
 import { LockIcon } from "../../icons/LockIcon";
-import { UserIcon } from "../../icons/UserIcon";
 import logo from "../../../assets/logo_light_mode.png";
 import "./RegisterBox.css";
 
 export type RegisterBoxLabels = {
     title: string;
-    fullName: string;
     email: string;
     password: string;
     confirmPassword: string;
@@ -24,18 +22,15 @@ export type RegisterBoxLabels = {
 };
 
 export type RegisterBoxProps = {
-    fullName?: string;
     email?: string;
     password?: string;
     confirmPassword?: string;
-    fullNameError?: string;
     emailError?: string;
     passwordError?: string;
     confirmPasswordError?: string;
     message?: string;
     isSubmitting?: boolean;
     labels?: RegisterBoxLabels;
-    onFullNameChange?: (value: string) => void;
     onEmailChange?: (value: string) => void;
     onPasswordChange?: (value: string) => void;
     onConfirmPasswordChange?: (value: string) => void;
@@ -46,18 +41,15 @@ export type RegisterBoxProps = {
 };
 
 export function RegisterBox({
-    fullName,
     email,
     password,
     confirmPassword,
-    fullNameError,
     emailError,
     passwordError,
     confirmPasswordError,
     message,
     isSubmitting,
     labels,
-    onFullNameChange,
     onEmailChange,
     onPasswordChange,
     onConfirmPasswordChange,
@@ -91,26 +83,6 @@ export function RegisterBox({
                     className="register-box__form"
                     onSubmit={handleSubmit}
                 >
-                    <div className="register-box__field">
-                        <Input
-                            type="text"
-                            name="waymate-register-name"
-                            autoComplete="name"
-                            value={fullName}
-                            disabled={isSubmitting}
-                            onChange={(event) =>
-                                onFullNameChange?.(event.target.value)
-                            }
-                            placeholder={labels?.fullName ?? "Full name"}
-                            leftIcon={<UserIcon />}
-                        />
-                        {fullNameError && (
-                            <p className="register-box__message">
-                                {fullNameError}
-                            </p>
-                        )}
-                    </div>
-
                     <div className="register-box__field">
                         <Input
                             type="email"
