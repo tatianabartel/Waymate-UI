@@ -18,6 +18,14 @@ const config: StorybookConfig = {
             build: {
                 chunkSizeWarningLimit: 1200,
             },
+            optimizeDeps: {
+                include: [
+                    "@radix-ui/react-dialog",
+                    "@radix-ui/react-dropdown-menu",
+                    "@radix-ui/react-select",
+                    "@radix-ui/react-popover",
+                ],
+            },
         });
     },
 };

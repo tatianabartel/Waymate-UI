@@ -1,4 +1,4 @@
-import { useRef, useState, useEffect } from "react";
+import * as Select from "@radix-ui/react-select";
 import type { Locale } from "date-fns";
 import { Button } from "../../primitives/Button";
 import { DatePicker } from "../../primitives/DatePicker";
@@ -8,6 +8,7 @@ import { Input } from "../../primitives/Input";
 import { SegmentedControl } from "../../controls/SegmentedControl";
 import { CalendarIcon } from "../../icons/CalendarIcon";
 import { CarIcon } from "../../icons/CarIcon";
+import { ChevronDownIcon } from "../../icons/ChevronDownIcon";
 import { CircleIcon } from "../../icons/CircleIcon";
 import { ClockIcon } from "../../icons/ClockIcon";
 import { CoinsIcon } from "../../icons/CoinsIcon";
@@ -143,23 +144,6 @@ export function OfferRideForm({
     publishedMessage,
     onPublishClick,
 }: OfferRideFormProps) {
-    const [timeOpen, setTimeOpen] = useState(false);
-    const timeRef = useRef<HTMLDivElement>(null);
-
-    useEffect(() => {
-        function handleClickOutside(e: MouseEvent) {
-            if (
-                timeRef.current &&
-                !timeRef.current.contains(e.target as Node)
-            ) {
-                setTimeOpen(false);
-            }
-        }
-        document.addEventListener("mousedown", handleClickOutside);
-        return () =>
-            document.removeEventListener("mousedown", handleClickOutside);
-    }, []);
-
     const selectedCar = savedCars.find((c) => c.id === selectedCarId);
     const hasSavedCars = savedCars.length > 0;
     const useBrandSelect = Boolean(manualBrandOptions);
@@ -237,36 +221,40 @@ export function OfferRideForm({
                                 label={labels?.time ?? "Time"}
                                 icon={<ClockIcon />}
                             />
-                            <div
-                                className="offer-ride-form__time-picker"
-                                ref={timeRef}
+                            <Select.Root
+                                value={time || undefined}
+                                onValueChange={onTimeChange}
                             >
-                                <button
-                                    type="button"
-                                    className={`offer-ride-form__time-trigger${time ? "" : " offer-ride-form__time-trigger--placeholder"}`}
-                                    onClick={() => setTimeOpen((o) => !o)}
+                                <Select.Trigger
+                                    className={`offer-ride-form__time-trigger${!time ? " offer-ride-form__time-trigger--placeholder" : ""}`}
                                 >
-                                    <span>{time || "--:--"}</span>
-                                    <ClockIcon />
-                                </button>
-                                {timeOpen && (
-                                    <div className="offer-ride-form__time-dropdown">
-                                        {timeOptions.map((t) => (
-                                            <button
-                                                key={t}
-                                                type="button"
-                                                className={`offer-ride-form__time-option${time === t ? " offer-ride-form__time-option--active" : ""}`}
-                                                onClick={() => {
-                                                    onTimeChange?.(t);
-                                                    setTimeOpen(false);
-                                                }}
-                                            >
-                                                {t}
-                                            </button>
-                                        ))}
-                                    </div>
-                                )}
-                            </div>
+                                    <Select.Value placeholder="--:--" />
+                                    <Select.Icon className="offer-ride-form__select-icon">
+                                        <ClockIcon />
+                                    </Select.Icon>
+                                </Select.Trigger>
+                                <Select.Portal>
+                                    <Select.Content
+                                        className="offer-ride-form__time-dropdown"
+                                        position="popper"
+                                        sideOffset={8}
+                                    >
+                                        <Select.Viewport>
+                                            {timeOptions.map((t) => (
+                                                <Select.Item
+                                                    key={t}
+                                                    value={t}
+                                                    className={`offer-ride-form__time-option${time === t ? " offer-ride-form__time-option--active" : ""}`}
+                                                >
+                                                    <Select.ItemText>
+                                                        {t}
+                                                    </Select.ItemText>
+                                                </Select.Item>
+                                            ))}
+                                        </Select.Viewport>
+                                    </Select.Content>
+                                </Select.Portal>
+                            </Select.Root>
                         </div>
                     </div>
                 </FormSectionCard>
@@ -337,23 +325,45 @@ export function OfferRideForm({
                                     label={labels?.chooseCar ?? "Choose car"}
                                     icon={<CarIcon />}
                                 />
-                                <select
-                                    className="offer-ride-form__select"
-                                    value={selectedCarId}
-                                    onChange={(e) =>
-                                        onSelectedCarChange?.(e.target.value)
-                                    }
+                                <Select.Root
+                                    value={selectedCarId || undefined}
+                                    onValueChange={onSelectedCarChange}
                                 >
-                                    {savedCars.map((car) => (
-                                        <option
-                                            key={car.id}
-                                            value={car.id}
+                                    <Select.Trigger className="offer-ride-form__select-trigger">
+                                        <Select.Value
+                                            placeholder={
+                                                labels?.chooseCar ??
+                                                "Choose car"
+                                            }
+                                        />
+                                        <Select.Icon className="offer-ride-form__select-icon">
+                                            <ChevronDownIcon />
+                                        </Select.Icon>
+                                    </Select.Trigger>
+                                    <Select.Portal>
+                                        <Select.Content
+                                            className="offer-ride-form__select-content"
+                                            position="popper"
+                                            sideOffset={8}
                                         >
-                                            {car.brand} {car.model} –{" "}
-                                            {car.plate}
-                                        </option>
-                                    ))}
-                                </select>
+                                            <Select.Viewport>
+                                                {savedCars.map((car) => (
+                                                    <Select.Item
+                                                        key={car.id}
+                                                        value={car.id}
+                                                        className="offer-ride-form__select-item"
+                                                    >
+                                                        <Select.ItemText>
+                                                            {car.brand}{" "}
+                                                            {car.model} –{" "}
+                                                            {car.plate}
+                                                        </Select.ItemText>
+                                                    </Select.Item>
+                                                ))}
+                                            </Select.Viewport>
+                                        </Select.Content>
+                                    </Select.Portal>
+                                </Select.Root>
                             </div>
 
                             <div className="offer-ride-form__grid offer-ride-form__grid--two-columns">
@@ -399,35 +409,52 @@ export function OfferRideForm({
                                         icon={<CarIcon />}
                                     />
                                     {useBrandSelect ? (
-                                        <select
-                                            className="offer-ride-form__select"
-                                            value={manualBrand}
+                                        <Select.Root
+                                            value={manualBrand || undefined}
+                                            onValueChange={onManualBrandChange}
                                             disabled={manualBrandLoading}
-                                            onChange={(e) =>
-                                                onManualBrandChange?.(
-                                                    e.target.value
-                                                )
-                                            }
                                         >
-                                            <option value="">
-                                                {manualBrandLoading
-                                                    ? (labels?.loadingCarBrands ??
-                                                      "Loading brands...")
-                                                    : (labels?.selectCarBrand ??
-                                                      labels?.carBrandPlaceholder ??
-                                                      "Select brand")}
-                                            </option>
-                                            {manualBrandOptions?.map(
-                                                (brand) => (
-                                                    <option
-                                                        key={brand}
-                                                        value={brand}
-                                                    >
-                                                        {brand}
-                                                    </option>
-                                                )
-                                            )}
-                                        </select>
+                                            <Select.Trigger className="offer-ride-form__select-trigger">
+                                                <Select.Value
+                                                    placeholder={
+                                                        manualBrandLoading
+                                                            ? (labels?.loadingCarBrands ??
+                                                              "Loading brands...")
+                                                            : (labels?.selectCarBrand ??
+                                                              labels?.carBrandPlaceholder ??
+                                                              "Select brand")
+                                                    }
+                                                />
+                                                <Select.Icon className="offer-ride-form__select-icon">
+                                                    <ChevronDownIcon />
+                                                </Select.Icon>
+                                            </Select.Trigger>
+                                            <Select.Portal>
+                                                <Select.Content
+                                                    className="offer-ride-form__select-content"
+                                                    position="popper"
+                                                    sideOffset={8}
+                                                >
+                                                    <Select.Viewport>
+                                                        {manualBrandOptions?.map(
+                                                            (brand) => (
+                                                                <Select.Item
+                                                                    key={brand}
+                                                                    value={
+                                                                        brand
+                                                                    }
+                                                                    className="offer-ride-form__select-item"
+                                                                >
+                                                                    <Select.ItemText>
+                                                                        {brand}
+                                                                    </Select.ItemText>
+                                                                </Select.Item>
+                                                            )
+                                                        )}
+                                                    </Select.Viewport>
+                                                </Select.Content>
+                                            </Select.Portal>
+                                        </Select.Root>
                                     ) : (
                                         <Input
                                             value={manualBrand}
@@ -448,38 +475,55 @@ export function OfferRideForm({
                                         label={labels?.carModel ?? "Model"}
                                     />
                                     {useModelSelect ? (
-                                        <select
-                                            className="offer-ride-form__select"
-                                            value={manualModel}
+                                        <Select.Root
+                                            value={manualModel || undefined}
+                                            onValueChange={onManualModelChange}
                                             disabled={
                                                 manualModelLoading ||
                                                 manualModelDisabled
                                             }
-                                            onChange={(e) =>
-                                                onManualModelChange?.(
-                                                    e.target.value
-                                                )
-                                            }
                                         >
-                                            <option value="">
-                                                {manualModelLoading
-                                                    ? (labels?.loadingCarModels ??
-                                                      "Loading models...")
-                                                    : (labels?.selectCarModel ??
-                                                      labels?.carModelPlaceholder ??
-                                                      "Select model")}
-                                            </option>
-                                            {manualModelOptions?.map(
-                                                (model) => (
-                                                    <option
-                                                        key={model}
-                                                        value={model}
-                                                    >
-                                                        {model}
-                                                    </option>
-                                                )
-                                            )}
-                                        </select>
+                                            <Select.Trigger className="offer-ride-form__select-trigger">
+                                                <Select.Value
+                                                    placeholder={
+                                                        manualModelLoading
+                                                            ? (labels?.loadingCarModels ??
+                                                              "Loading models...")
+                                                            : (labels?.selectCarModel ??
+                                                              labels?.carModelPlaceholder ??
+                                                              "Select model")
+                                                    }
+                                                />
+                                                <Select.Icon className="offer-ride-form__select-icon">
+                                                    <ChevronDownIcon />
+                                                </Select.Icon>
+                                            </Select.Trigger>
+                                            <Select.Portal>
+                                                <Select.Content
+                                                    className="offer-ride-form__select-content"
+                                                    position="popper"
+                                                    sideOffset={8}
+                                                >
+                                                    <Select.Viewport>
+                                                        {manualModelOptions?.map(
+                                                            (model) => (
+                                                                <Select.Item
+                                                                    key={model}
+                                                                    value={
+                                                                        model
+                                                                    }
+                                                                    className="offer-ride-form__select-item"
+                                                                >
+                                                                    <Select.ItemText>
+                                                                        {model}
+                                                                    </Select.ItemText>
+                                                                </Select.Item>
+                                                            )
+                                                        )}
+                                                    </Select.Viewport>
+                                                </Select.Content>
+                                            </Select.Portal>
+                                        </Select.Root>
                                     ) : (
                                         <Input
                                             value={manualModel}

@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import * as Dialog from "@radix-ui/react-dialog";
 import type { ReactNode } from "react";
 import "./Modal.css";
 
@@ -9,41 +9,20 @@ interface ModalProps {
 }
 
 export function Modal({ open, onClose, children }: ModalProps) {
-    useEffect(() => {
-        if (!open) return;
-
-        // disable scroll
-        document.body.style.overflow = "hidden";
-
-        const handleKeyDown = (e: KeyboardEvent) => {
-            if (e.key === "Escape") {
-                onClose();
-            }
-        };
-
-        window.addEventListener("keydown", handleKeyDown);
-
-        return () => {
-            document.body.style.overflow = "";
-            window.removeEventListener("keydown", handleKeyDown);
-        };
-    }, [open, onClose]);
-
-    if (!open) return null;
-
     return (
-        <div className="modal">
-            <div
-                className="modal__overlay"
-                onClick={onClose}
-            />
-
-            <div
-                className="modal__content"
-                onClick={(e) => e.stopPropagation()}
-            >
-                {children}
-            </div>
-        </div>
+        <Dialog.Root
+            open={open}
+            onOpenChange={(isOpen) => !isOpen && onClose()}
+        >
+            <Dialog.Portal>
+                <Dialog.Overlay className="modal__overlay" />
+                <Dialog.Content
+                    className="modal__content"
+                    aria-describedby={undefined}
+                >
+                    {children}
+                </Dialog.Content>
+            </Dialog.Portal>
+        </Dialog.Root>
     );
 }

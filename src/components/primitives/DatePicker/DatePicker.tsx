@@ -1,4 +1,5 @@
-import { useState, useRef, useEffect } from "react";
+import { useState, useEffect } from "react";
+import * as Popover from "@radix-ui/react-popover";
 import { DayPicker } from "react-day-picker";
 import { format } from "date-fns";
 import type { Locale } from "date-fns";
@@ -40,92 +41,95 @@ export function DatePicker({
     const currentMonth = startOfMonth(currentDay);
     const [open, setOpen] = useState(false);
     const [visibleMonth, setVisibleMonth] = useState(() => currentMonth);
-    const ref = useRef<HTMLDivElement>(null);
+
     const isPastDate = (date: Date) =>
         disablePastDates && startOfDay(date).getTime() < currentDayTime;
+
     const selectedDate = value && !isPastDate(value) ? value : undefined;
     const pastDateMatcher = disablePastDates
         ? { before: currentDay }
         : undefined;
 
     useEffect(() => {
-        function handleClickOutside(e: MouseEvent) {
-            if (ref.current && !ref.current.contains(e.target as Node)) {
-                setOpen(false);
-            }
-        }
-        document.addEventListener("mousedown", handleClickOutside);
-        return () =>
-            document.removeEventListener("mousedown", handleClickOutside);
-    }, []);
-
-    useEffect(() => {
         if (value && isPastDate(value)) {
             onChange?.(undefined);
         }
-    }, [value, disablePastDates, currentDayTime, onChange]);
+    }, [value, disablePastDates, currentDayTime]);
+
+    function handleOpenChange(isOpen: boolean) {
+        if (isOpen) setVisibleMonth(currentMonth);
+        setOpen(isOpen);
+    }
 
     return (
-        <div
-            className="datepicker"
-            ref={ref}
-        >
+        <div className="datepicker">
             {label && <label className="datepicker__label">{label}</label>}
 
-            <div
-                className={`datepicker__input ${disabled ? "datepicker__input--disabled" : ""}`}
-                onClick={() => {
-                    if (disabled) return;
-                    setVisibleMonth(currentMonth);
-                    setOpen((o) => !o);
-                }}
+            <Popover.Root
+                open={open}
+                onOpenChange={handleOpenChange}
             >
-                <span
-                    className={`datepicker__value ${!selectedDate ? "datepicker__value--placeholder" : ""}`}
+                <Popover.Trigger
+                    asChild
+                    disabled={disabled}
                 >
-                    {selectedDate
-                        ? format(selectedDate, "dd.MM.yyyy")
-                        : placeholder}
-                </span>
-                <CalendarIcon />
-            </div>
+                    <button
+                        type="button"
+                        className={`datepicker__input ${disabled ? "datepicker__input--disabled" : ""}`}
+                    >
+                        <span
+                            className={`datepicker__value ${!selectedDate ? "datepicker__value--placeholder" : ""}`}
+                        >
+                            {selectedDate
+                                ? format(selectedDate, "dd.MM.yyyy")
+                                : placeholder}
+                        </span>
+                        <CalendarIcon />
+                    </button>
+                </Popover.Trigger>
 
-            {open && (
-                <div className="datepicker__popup">
-                    <DayPicker
-                        mode="single"
-                        today={currentDay}
-                        startMonth={disablePastDates ? currentMonth : undefined}
-                        month={visibleMonth}
-                        onMonthChange={setVisibleMonth}
-                        selected={selectedDate}
-                        locale={locale}
-                        disabled={pastDateMatcher}
-                        modifiers={
-                            pastDateMatcher
-                                ? { past: pastDateMatcher }
-                                : undefined
-                        }
-                        modifiersClassNames={{
-                            disabled: "datepicker__day--disabled",
-                            past: "datepicker__day--past",
-                            today: "datepicker__day--today",
-                        }}
-                        onDayClick={(day, _modifiers, event) => {
-                            if (!isPastDate(day)) return;
-                            event.preventDefault();
-                            event.stopPropagation();
-                        }}
-                        onSelect={(date) => {
-                            if (date && isPastDate(date)) {
-                                return;
+                <Popover.Portal>
+                    <Popover.Content
+                        className="datepicker__popup"
+                        sideOffset={8}
+                        align="start"
+                        avoidCollisions
+                    >
+                        <DayPicker
+                            mode="single"
+                            today={currentDay}
+                            startMonth={
+                                disablePastDates ? currentMonth : undefined
                             }
-                            onChange?.(date);
-                            setOpen(false);
-                        }}
-                    />
-                </div>
-            )}
+                            month={visibleMonth}
+                            onMonthChange={setVisibleMonth}
+                            selected={selectedDate}
+                            locale={locale}
+                            disabled={pastDateMatcher}
+                            modifiers={
+                                pastDateMatcher
+                                    ? { past: pastDateMatcher }
+                                    : undefined
+                            }
+                            modifiersClassNames={{
+                                disabled: "datepicker__day--disabled",
+                                past: "datepicker__day--past",
+                                today: "datepicker__day--today",
+                            }}
+                            onDayClick={(day, _modifiers, event) => {
+                                if (!isPastDate(day)) return;
+                                event.preventDefault();
+                                event.stopPropagation();
+                            }}
+                            onSelect={(date) => {
+                                if (date && isPastDate(date)) return;
+                                onChange?.(date);
+                                setOpen(false);
+                            }}
+                        />
+                    </Popover.Content>
+                </Popover.Portal>
+            </Popover.Root>
         </div>
     );
 }
