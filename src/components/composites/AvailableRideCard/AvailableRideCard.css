@@ -13,8 +13,10 @@
 .available-ride-card__left {
     display: flex;
     flex-direction: column;
+    justify-content: center;
     gap: 0.375rem;
     flex: 1;
+    align-self: center;
 }
 
 .available-ride-card__route {
@@ -50,6 +52,7 @@
     align-items: center;
     gap: 0.625rem;
     flex-shrink: 0;
+    align-self: center;
 }
 
 .available-ride-card__driver-info {
@@ -89,6 +92,7 @@
     align-items: center;
     gap: 1rem;
     flex-shrink: 0;
+    align-self: center;
 }
 
 .available-ride-card__price {
