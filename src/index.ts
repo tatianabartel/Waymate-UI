@@ -47,3 +47,5 @@ export * from "./components/composites/StatCard";
 export * from "./components/composites/FeatureCard";
 export * from "./components/composites/RideRequestCard";
 export * from "./components/controls/PopularRouteChip";
+export * from "./components/primitives/Modal";
+export * from "./components/icons";

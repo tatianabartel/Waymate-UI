@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { useState, useEffect, useRef } from "react";
+import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 import { Avatar } from "../../primitives/Avatar";
 import { IconButton } from "../../primitives/IconButton";
 import {
@@ -137,22 +138,15 @@ export function AdminNavbar({
     onLogoutClick,
     labels,
 }: AdminNavbarProps) {
-    const [isProfileOpen, setIsProfileOpen] = useState(false);
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
     const [windowWidth, setWindowWidth] = useState(() =>
         typeof window !== "undefined" ? window.innerWidth : 1280
     );
-    const profileRef = useRef<HTMLDivElement | null>(null);
-    const mobileMenuRef = useRef<HTMLDivElement | null>(null);
+    const navbarRef = useRef<HTMLElement>(null);
 
     const isDesktop = windowWidth > 1024;
     const isTablet = windowWidth > 560 && windowWidth <= 1024;
     const isMobile = windowWidth <= 560;
-
-    const logoSrc = theme === "dark" ? logoDark : logoLight;
-    const themeIcon = theme === "dark" ? <SunIcon /> : <MoonIcon />;
-    const themeLabel =
-        theme === "dark" ? "Switch to light mode" : "Switch to dark mode";
 
     useEffect(() => {
         function handleResize() {
@@ -160,21 +154,14 @@ export function AdminNavbar({
         }
         function handleClickOutside(e: MouseEvent) {
             if (
-                profileRef.current &&
-                !profileRef.current.contains(e.target as Node)
-            )
-                setIsProfileOpen(false);
-            if (
-                mobileMenuRef.current &&
-                !mobileMenuRef.current.contains(e.target as Node)
-            )
-                setIsMobileMenuOpen(false);
-        }
-        function handleEscape(e: KeyboardEvent) {
-            if (e.key === "Escape") {
-                setIsProfileOpen(false);
+                navbarRef.current &&
+                !navbarRef.current.contains(e.target as Node)
+            ) {
                 setIsMobileMenuOpen(false);
             }
+        }
+        function handleEscape(e: KeyboardEvent) {
+            if (e.key === "Escape") setIsMobileMenuOpen(false);
         }
         window.addEventListener("resize", handleResize);
         document.addEventListener("mousedown", handleClickOutside);
@@ -186,14 +173,10 @@ export function AdminNavbar({
         };
     }, []);
 
-    function handleProfileClick() {
-        onProfileClick?.();
-        setIsProfileOpen(false);
-    }
-    function handleLogoutClick() {
-        onLogoutClick?.();
-        setIsProfileOpen(false);
-    }
+    const logoSrc = theme === "dark" ? logoDark : logoLight;
+    const themeIcon = theme === "dark" ? <SunIcon /> : <MoonIcon />;
+    const themeLabel =
+        theme === "dark" ? "Switch to light mode" : "Switch to dark mode";
 
     const dropdownLabels = {
         account: labels?.account,
@@ -244,43 +227,37 @@ export function AdminNavbar({
         </>
     );
 
-    const profileBlock = (ref: React.RefObject<HTMLDivElement | null>) => (
-        <div
-            className="admin-navbar__profile"
-            ref={ref}
-        >
-            <button
-                type="button"
-                className="admin-navbar__profile-trigger"
-                onClick={() => setIsProfileOpen((c) => !c)}
-                aria-label="Open profile"
+    const profileMenu = (
+        <DropdownMenu.Root>
+            <DropdownMenu.Trigger
+                className="admin-navbar__profile-trigger-btn"
+                aria-label="Open profile menu"
             >
                 <Avatar
                     name={userName}
                     size="sm"
                 />
-            </button>
-            <button
-                type="button"
-                className="admin-navbar__profile-menu"
-                onClick={() => setIsProfileOpen((c) => !c)}
-                aria-label="Open profile menu"
-            >
-                <ChevronDownIcon />
-            </button>
-            {isProfileOpen && (
-                <div className="admin-navbar__dropdown">
+                <span className="admin-navbar__profile-chevron">
+                    <ChevronDownIcon />
+                </span>
+            </DropdownMenu.Trigger>
+            <DropdownMenu.Portal>
+                <DropdownMenu.Content
+                    className="admin-navbar__dropdown"
+                    sideOffset={12}
+                    align="end"
+                >
                     <AdminProfileDropdown
                         name={userName}
                         email={userEmail}
-                        onAccountClick={handleProfileClick}
+                        onAccountClick={onProfileClick}
                         onSettingsClick={onSettingsClick}
-                        onLogoutClick={handleLogoutClick}
+                        onLogoutClick={onLogoutClick}
                         labels={dropdownLabels}
                     />
-                </div>
-            )}
-        </div>
+                </DropdownMenu.Content>
+            </DropdownMenu.Portal>
+        </DropdownMenu.Root>
     );
 
     const secondaryControls = (
@@ -298,12 +275,15 @@ export function AdminNavbar({
                 variant="default"
                 onClick={onThemeToggle}
             />
-            {profileBlock(profileRef)}
+            {profileMenu}
         </>
     );
 
     return (
-        <header className="admin-navbar">
+        <header
+            className="admin-navbar"
+            ref={navbarRef}
+        >
             {isDesktop && (
                 <div className="admin-navbar__desktop">
                     <div className="admin-navbar__left">
@@ -317,10 +297,7 @@ export function AdminNavbar({
             )}
 
             {isTablet && (
-                <div
-                    className="admin-navbar__tablet"
-                    ref={mobileMenuRef}
-                >
+                <div className="admin-navbar__tablet">
                     {logoImg}
                     <nav className="admin-navbar__nav">{navTabs}</nav>
                     <button
@@ -351,7 +328,7 @@ export function AdminNavbar({
                                     value={language}
                                     onChange={onLanguageChange}
                                 />
-                                {profileBlock(profileRef)}
+                                {profileMenu}
                             </div>
                         </div>
                     )}
@@ -361,7 +338,6 @@ export function AdminNavbar({
             {isMobile && (
                 <div
                     className="admin-navbar__mobile"
-                    ref={mobileMenuRef}
                     style={{ display: "flex", flexDirection: "column" }}
                 >
                     <div className="admin-navbar__mobile-top">
@@ -395,7 +371,7 @@ export function AdminNavbar({
                                     value={language}
                                     onChange={onLanguageChange}
                                 />
-                                {profileBlock(profileRef)}
+                                {profileMenu}
                             </div>
                         </div>
                     )}

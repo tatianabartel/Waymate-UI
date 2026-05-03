@@ -25,10 +25,6 @@
     color: var(--color-text-primary);
 }
 
-.chat-header__menu {
-    position: relative;
-}
-
 .chat-header__menu-button {
     width: 40px;
     height: 40px;
@@ -55,9 +51,8 @@
     height: 18px;
 }
 
+/* Radix DropdownMenu.Content — positioned by Radix, only visual styles here */
 .chat-header__dropdown {
-    position: absolute;
-    top: calc(100% + 12px);
-    right: 0;
-    z-index: 20;
+    z-index: 200;
+    font-family: "Inter", sans-serif;
 }

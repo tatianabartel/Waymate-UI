@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { useState, useEffect, useRef } from "react";
+import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 import { Avatar } from "../../primitives/Avatar";
 import { IconButton } from "../../primitives/IconButton";
 import {
@@ -77,45 +78,30 @@ export function PassengerNavbar({
     onLogoutClick,
     labels,
 }: PassengerNavbarProps) {
-    const [isProfileOpen, setIsProfileOpen] = useState(false);
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
     const [windowWidth, setWindowWidth] = useState(() =>
         typeof window !== "undefined" ? window.innerWidth : 1280
     );
+    const navbarRef = useRef<HTMLElement>(null);
+
     const isDesktop = windowWidth > 1024;
     const isTablet = windowWidth > 560 && windowWidth <= 1024;
     const isMobile = windowWidth <= 560;
-    const profileRef = useRef<HTMLDivElement | null>(null);
-    const mobileMenuRef = useRef<HTMLDivElement | null>(null);
-
-    const logoSrc = theme === "dark" ? logoDark : logoLight;
-    const themeIcon = theme === "dark" ? <SunIcon /> : <MoonIcon />;
-    const themeLabel =
-        theme === "dark" ? "Switch to light mode" : "Switch to dark mode";
 
     useEffect(() => {
-        function handleClickOutside(event: MouseEvent) {
-            if (
-                profileRef.current &&
-                !profileRef.current.contains(event.target as Node)
-            ) {
-                setIsProfileOpen(false);
-            }
-            if (
-                mobileMenuRef.current &&
-                !mobileMenuRef.current.contains(event.target as Node)
-            ) {
-                setIsMobileMenuOpen(false);
-            }
-        }
-        function handleEscape(event: KeyboardEvent) {
-            if (event.key === "Escape") {
-                setIsProfileOpen(false);
-                setIsMobileMenuOpen(false);
-            }
-        }
         function handleResize() {
             setWindowWidth(window.innerWidth);
+        }
+        function handleClickOutside(e: MouseEvent) {
+            if (
+                navbarRef.current &&
+                !navbarRef.current.contains(e.target as Node)
+            ) {
+                setIsMobileMenuOpen(false);
+            }
+        }
+        function handleEscape(e: KeyboardEvent) {
+            if (e.key === "Escape") setIsMobileMenuOpen(false);
         }
         window.addEventListener("resize", handleResize);
         document.addEventListener("mousedown", handleClickOutside);
@@ -127,26 +113,10 @@ export function PassengerNavbar({
         };
     }, []);
 
-    function handleProfileClick() {
-        onProfileClick?.();
-        setIsProfileOpen(false);
-    }
-    function handleMessagesClick() {
-        onMessagesClick?.();
-        setIsProfileOpen(false);
-    }
-    function handleRatingsClick() {
-        onRatingsClick?.();
-        setIsProfileOpen(false);
-    }
-    function handleSettingsClick() {
-        onSettingsClick?.();
-        setIsProfileOpen(false);
-    }
-    function handleLogoutClick() {
-        onLogoutClick?.();
-        setIsProfileOpen(false);
-    }
+    const logoSrc = theme === "dark" ? logoDark : logoLight;
+    const themeIcon = theme === "dark" ? <SunIcon /> : <MoonIcon />;
+    const themeLabel =
+        theme === "dark" ? "Switch to light mode" : "Switch to dark mode";
 
     const profileDropdownLabels = {
         profile: labels?.profile,
@@ -157,8 +127,47 @@ export function PassengerNavbar({
         logout: labels?.logout,
     };
 
+    const profileMenu = (
+        <DropdownMenu.Root>
+            <DropdownMenu.Trigger
+                className="passenger-navbar__profile-trigger-btn"
+                aria-label="Open profile menu"
+            >
+                <Avatar
+                    name={userName}
+                    size="sm"
+                />
+                <span className="passenger-navbar__profile-chevron">
+                    <ChevronDownIcon />
+                </span>
+            </DropdownMenu.Trigger>
+            <DropdownMenu.Portal>
+                <DropdownMenu.Content
+                    className="passenger-navbar__dropdown"
+                    sideOffset={12}
+                    align="end"
+                >
+                    <ProfileDropdown
+                        name={userName}
+                        email={userEmail}
+                        onProfileClick={onProfileClick}
+                        onMyRidesClick={onMyRidesClick}
+                        onMessagesClick={onMessagesClick}
+                        onRatingsClick={onRatingsClick}
+                        onSettingsClick={onSettingsClick}
+                        onLogoutClick={onLogoutClick}
+                        labels={profileDropdownLabels}
+                    />
+                </DropdownMenu.Content>
+            </DropdownMenu.Portal>
+        </DropdownMenu.Root>
+    );
+
     return (
-        <header className="passenger-navbar">
+        <header
+            className="passenger-navbar"
+            ref={navbarRef}
+        >
             {/* Desktop layout */}
             {isDesktop && (
                 <div className="passenger-navbar__desktop">
@@ -218,57 +227,14 @@ export function PassengerNavbar({
                             variant="default"
                             onClick={onThemeToggle}
                         />
-                        <div
-                            className="passenger-navbar__profile"
-                            ref={profileRef}
-                        >
-                            <button
-                                type="button"
-                                className="passenger-navbar__profile-trigger"
-                                onClick={() => setIsProfileOpen((c) => !c)}
-                                aria-label="Open profile"
-                                aria-expanded={isProfileOpen}
-                            >
-                                <Avatar
-                                    name={userName}
-                                    size="sm"
-                                />
-                            </button>
-                            <button
-                                type="button"
-                                className="passenger-navbar__profile-menu"
-                                onClick={() => setIsProfileOpen((c) => !c)}
-                                aria-label="Open profile menu"
-                                aria-expanded={isProfileOpen}
-                            >
-                                <ChevronDownIcon />
-                            </button>
-                            {isProfileOpen && (
-                                <div className="passenger-navbar__dropdown">
-                                    <ProfileDropdown
-                                        name={userName}
-                                        email={userEmail}
-                                        onProfileClick={handleProfileClick}
-                                        onMyRidesClick={onMyRidesClick}
-                                        onMessagesClick={handleMessagesClick}
-                                        onRatingsClick={handleRatingsClick}
-                                        onSettingsClick={handleSettingsClick}
-                                        onLogoutClick={handleLogoutClick}
-                                        labels={profileDropdownLabels}
-                                    />
-                                </div>
-                            )}
-                        </div>
+                        {profileMenu}
                     </div>
                 </div>
             )}
 
-            {/* Tablet layout: logo + nav tabs + hamburger */}
+            {/* Tablet layout */}
             {isTablet && (
-                <div
-                    className="passenger-navbar__tablet"
-                    ref={mobileMenuRef}
-                >
+                <div className="passenger-navbar__tablet">
                     <img
                         src={logoSrc}
                         alt="WayMate logo"
@@ -335,63 +301,7 @@ export function PassengerNavbar({
                                         value={language}
                                         onChange={onLanguageChange}
                                     />
-                                    <div
-                                        className="passenger-navbar__profile"
-                                        ref={profileRef}
-                                    >
-                                        <button
-                                            type="button"
-                                            className="passenger-navbar__profile-trigger"
-                                            onClick={() =>
-                                                setIsProfileOpen((c) => !c)
-                                            }
-                                            aria-label="Open profile"
-                                        >
-                                            <Avatar
-                                                name={userName}
-                                                size="sm"
-                                            />
-                                        </button>
-                                        <button
-                                            type="button"
-                                            className="passenger-navbar__profile-menu"
-                                            onClick={() =>
-                                                setIsProfileOpen((c) => !c)
-                                            }
-                                            aria-label="Open profile menu"
-                                        >
-                                            <ChevronDownIcon />
-                                        </button>
-                                        {isProfileOpen && (
-                                            <div className="passenger-navbar__dropdown">
-                                                <ProfileDropdown
-                                                    name={userName}
-                                                    email={userEmail}
-                                                    onProfileClick={
-                                                        handleProfileClick
-                                                    }
-                                                    onMyRidesClick={
-                                                        onMyRidesClick
-                                                    }
-                                                    onMessagesClick={
-                                                        handleMessagesClick
-                                                    }
-                                                    onRatingsClick={
-                                                        handleRatingsClick
-                                                    }
-                                                    onSettingsClick={
-                                                        handleSettingsClick
-                                                    }
-                                                    onLogoutClick={
-                                                        handleLogoutClick
-                                                    }
-                                                    labels={
-                                                        profileDropdownLabels
-                                                    }
-                                                />
-                                            </div>
-                                        )}
-                                    </div>
+                                    {profileMenu}
                                 </div>
                             </div>
                         )}
@@ -401,11 +311,7 @@ export function PassengerNavbar({
 
             {/* Mobile layout */}
             {isMobile && (
-                <div
-                    className="passenger-navbar__mobile"
-                    ref={mobileMenuRef}
-                >
-                    {/* Row 1: Logo + hamburger */}
+                <div className="passenger-navbar__mobile">
                     <div className="passenger-navbar__mobile-top">
                         <img
                             src={logoSrc}
@@ -429,7 +335,6 @@ export function PassengerNavbar({
                         </button>
                     </div>
 
-                    {/* Expandable panel (full width) */}
                     {isMobileMenuOpen && (
                         <div className="passenger-navbar__mobile-panel">
                             <RoleSwitcher
@@ -451,64 +356,11 @@ export function PassengerNavbar({
                                     value={language}
                                     onChange={onLanguageChange}
                                 />
-                                <div
-                                    className="passenger-navbar__profile"
-                                    ref={profileRef}
-                                >
-                                    <button
-                                        type="button"
-                                        className="passenger-navbar__profile-trigger"
-                                        onClick={() =>
-                                            setIsProfileOpen((c) => !c)
-                                        }
-                                        aria-label="Open profile"
-                                    >
-                                        <Avatar
-                                            name={userName}
-                                            size="sm"
-                                        />
-                                    </button>
-                                    <button
-                                        type="button"
-                                        className="passenger-navbar__profile-menu"
-                                        onClick={() =>
-                                            setIsProfileOpen((c) => !c)
-                                        }
-                                        aria-label="Open profile menu"
-                                    >
-                                        <ChevronDownIcon />
-                                    </button>
-                                    {isProfileOpen && (
-                                        <div className="passenger-navbar__dropdown">
-                                            <ProfileDropdown
-                                                name={userName}
-                                                email={userEmail}
-                                                onProfileClick={
-                                                    handleProfileClick
-                                                }
-                                                onMyRidesClick={onMyRidesClick}
-                                                onMessagesClick={
-                                                    handleMessagesClick
-                                                }
-                                                onRatingsClick={
-                                                    handleRatingsClick
-                                                }
-                                                onSettingsClick={
-                                                    handleSettingsClick
-                                                }
-                                                onLogoutClick={
-                                                    handleLogoutClick
-                                                }
-                                                labels={profileDropdownLabels}
-                                            />
-                                        </div>
-                                    )}
-                                </div>
+                                {profileMenu}
                             </div>
                         </div>
                     )}
 
-                    {/* Row 2: Nav tabs */}
                     <nav
                         className="passenger-navbar__mobile-nav"
                         aria-label="Primary navigation"

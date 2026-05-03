@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { useState, useEffect, useRef } from "react";
+import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 import { Avatar } from "../../primitives/Avatar";
 import { IconButton } from "../../primitives/IconButton";
 import {
@@ -84,48 +85,32 @@ export function DriverNavbar({
     onLogoutClick,
     labels,
 }: DriverNavbarProps) {
-    const [isProfileOpen, setIsProfileOpen] = useState(false);
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
     const [windowWidth, setWindowWidth] = useState(() =>
         typeof window !== "undefined" ? window.innerWidth : 1280
     );
+    const navbarRef = useRef<HTMLElement>(null);
+
     const isDesktop = windowWidth > 1024;
     const isTablet = windowWidth > 560 && windowWidth <= 1024;
     const isMobile = windowWidth <= 560;
-    const profileRef = useRef<HTMLDivElement | null>(null);
-    const mobileMenuRef = useRef<HTMLDivElement | null>(null);
-
-    const logoSrc = theme === "dark" ? logoDark : logoLight;
-    const themeIcon = theme === "dark" ? <SunIcon /> : <MoonIcon />;
-    const themeLabel =
-        theme === "dark" ? "Switch to light mode" : "Switch to dark mode";
 
     useEffect(() => {
         function handleResize() {
             setWindowWidth(window.innerWidth);
         }
+        function handleClickOutside(e: MouseEvent) {
+            if (
+                navbarRef.current &&
+                !navbarRef.current.contains(e.target as Node)
+            ) {
+                setIsMobileMenuOpen(false);
+            }
+        }
+        function handleEscape(e: KeyboardEvent) {
+            if (e.key === "Escape") setIsMobileMenuOpen(false);
+        }
         window.addEventListener("resize", handleResize);
-
-        function handleClickOutside(event: MouseEvent) {
-            if (
-                profileRef.current &&
-                !profileRef.current.contains(event.target as Node)
-            ) {
-                setIsProfileOpen(false);
-            }
-            if (
-                mobileMenuRef.current &&
-                !mobileMenuRef.current.contains(event.target as Node)
-            ) {
-                setIsMobileMenuOpen(false);
-            }
-        }
-        function handleEscape(event: KeyboardEvent) {
-            if (event.key === "Escape") {
-                setIsProfileOpen(false);
-                setIsMobileMenuOpen(false);
-            }
-        }
         document.addEventListener("mousedown", handleClickOutside);
         document.addEventListener("keydown", handleEscape);
         return () => {
@@ -135,26 +120,10 @@ export function DriverNavbar({
         };
     }, []);
 
-    function handleProfileClick() {
-        onProfileClick?.();
-        setIsProfileOpen(false);
-    }
-    function handleMessagesClick() {
-        onMessagesClick?.();
-        setIsProfileOpen(false);
-    }
-    function handleRatingsClick() {
-        onRatingsClick?.();
-        setIsProfileOpen(false);
-    }
-    function handleSettingsClick() {
-        onSettingsClick?.();
-        setIsProfileOpen(false);
-    }
-    function handleLogoutClick() {
-        onLogoutClick?.();
-        setIsProfileOpen(false);
-    }
+    const logoSrc = theme === "dark" ? logoDark : logoLight;
+    const themeIcon = theme === "dark" ? <SunIcon /> : <MoonIcon />;
+    const themeLabel =
+        theme === "dark" ? "Switch to light mode" : "Switch to dark mode";
 
     const profileDropdownLabels = {
         profile: labels?.profile,
@@ -175,50 +144,47 @@ export function DriverNavbar({
         />
     );
 
-    const profileBlock = (ref: React.RefObject<HTMLDivElement | null>) => (
-        <div
-            className="driver-navbar__profile"
-            ref={ref}
-        >
-            <button
-                type="button"
-                className="driver-navbar__profile-trigger"
-                onClick={() => setIsProfileOpen((c) => !c)}
-                aria-label="Open profile"
+    const profileMenu = (
+        <DropdownMenu.Root>
+            <DropdownMenu.Trigger
+                className="driver-navbar__profile-trigger-btn"
+                aria-label="Open profile menu"
             >
                 <Avatar
                     name={userName}
                     size="sm"
                 />
-            </button>
-            <button
-                type="button"
-                className="driver-navbar__profile-menu"
-                onClick={() => setIsProfileOpen((c) => !c)}
-                aria-label="Open profile menu"
-            >
-                <ChevronDownIcon />
-            </button>
-            {isProfileOpen && (
-                <div className="driver-navbar__dropdown">
+                <span className="driver-navbar__profile-chevron">
+                    <ChevronDownIcon />
+                </span>
+            </DropdownMenu.Trigger>
+            <DropdownMenu.Portal>
+                <DropdownMenu.Content
+                    className="driver-navbar__dropdown"
+                    sideOffset={12}
+                    align="end"
+                >
                     <ProfileDropdown
                         name={userName}
                         email={userEmail}
-                        onProfileClick={handleProfileClick}
+                        onProfileClick={onProfileClick}
                         onMyRidesClick={onMyRidesClick}
-                        onMessagesClick={handleMessagesClick}
-                        onRatingsClick={handleRatingsClick}
-                        onSettingsClick={handleSettingsClick}
-                        onLogoutClick={handleLogoutClick}
+                        onMessagesClick={onMessagesClick}
+                        onRatingsClick={onRatingsClick}
+                        onSettingsClick={onSettingsClick}
+                        onLogoutClick={onLogoutClick}
                         labels={profileDropdownLabels}
                     />
-                </div>
-            )}
-        </div>
+                </DropdownMenu.Content>
+            </DropdownMenu.Portal>
+        </DropdownMenu.Root>
     );
 
     return (
-        <header className="driver-navbar">
+        <header
+            className="driver-navbar"
+            ref={navbarRef}
+        >
             {/* Desktop */}
             {isDesktop && (
                 <div className="driver-navbar__desktop">
@@ -277,17 +243,14 @@ export function DriverNavbar({
                             variant="default"
                             onClick={onThemeToggle}
                         />
-                        {profileBlock(profileRef)}
+                        {profileMenu}
                     </div>
                 </div>
             )}
 
-            {/* Tablet: logo + nav tabs + hamburger */}
+            {/* Tablet */}
             {isTablet && (
-                <div
-                    className="driver-navbar__tablet"
-                    ref={mobileMenuRef}
-                >
+                <div className="driver-navbar__tablet">
                     {logoImg}
                     <nav
                         className="driver-navbar__nav"
@@ -355,7 +318,7 @@ export function DriverNavbar({
                                         value={language}
                                         onChange={onLanguageChange}
                                     />
-                                    {profileBlock(profileRef)}
+                                    {profileMenu}
                                 </div>
                             </div>
                         )}
@@ -363,12 +326,9 @@ export function DriverNavbar({
                 </div>
             )}
 
-            {/* Mobile: logo + hamburger / nav tabs on row 2 */}
+            {/* Mobile */}
             {isMobile && (
-                <div
-                    className="driver-navbar__mobile"
-                    ref={mobileMenuRef}
-                >
+                <div className="driver-navbar__mobile">
                     <div className="driver-navbar__mobile-top">
                         {logoImg}
                         <button
@@ -405,7 +365,7 @@ export function DriverNavbar({
                                     value={language}
                                     onChange={onLanguageChange}
                                 />
-                                {profileBlock(profileRef)}
+                                {profileMenu}
                             </div>
                         </div>
                     )}

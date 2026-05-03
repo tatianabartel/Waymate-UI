@@ -64,40 +64,41 @@
     gap: 8px;
 }
 
-.admin-navbar__profile-trigger,
-.admin-navbar__profile-menu {
+.admin-navbar__profile-trigger-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
     border: none;
     background: transparent;
     padding: 0;
     cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
 }
 
-.admin-navbar__profile-menu {
+.admin-navbar__profile-chevron {
     width: 32px;
     height: 32px;
     border-radius: 999px;
     background: var(--color-card);
     color: var(--color-text-secondary);
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 }
 
-.admin-navbar__profile-menu:hover {
+.admin-navbar__profile-trigger-btn:hover .admin-navbar__profile-chevron {
     background: var(--color-border);
 }
 
-.admin-navbar__profile-menu svg {
+.admin-navbar__profile-chevron svg {
     width: 16px;
     height: 16px;
 }
 
+/* Radix DropdownMenu.Content — positioned by Radix, only visual styles here */
 .admin-navbar__dropdown {
-    position: absolute;
-    top: calc(100% + 12px);
-    right: 0;
-    z-index: 20;
+    z-index: 200;
+    font-family: "Inter", sans-serif;
 }
 
 /* ── Mobile ── */

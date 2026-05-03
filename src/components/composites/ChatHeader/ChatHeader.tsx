@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 import { Avatar } from "../../primitives/Avatar";
 import { ConversationActionsDropdown } from "../ConversationActionsDropdown";
 import { ChevronDownIcon } from "../../icons/ChevronDownIcon";
@@ -27,53 +27,6 @@ export function ChatHeader({
     onReportUserClick,
     labels,
 }: ChatHeaderProps) {
-    const [isMenuOpen, setIsMenuOpen] = useState(false);
-    const menuRef = useRef<HTMLDivElement | null>(null);
-
-    useEffect(() => {
-        function handleClickOutside(event: MouseEvent) {
-            if (
-                menuRef.current &&
-                !menuRef.current.contains(event.target as Node)
-            ) {
-                setIsMenuOpen(false);
-            }
-        }
-
-        function handleEscape(event: KeyboardEvent) {
-            if (event.key === "Escape") {
-                setIsMenuOpen(false);
-            }
-        }
-
-        document.addEventListener("mousedown", handleClickOutside);
-        document.addEventListener("keydown", handleEscape);
-
-        return () => {
-            document.removeEventListener("mousedown", handleClickOutside);
-            document.removeEventListener("keydown", handleEscape);
-        };
-    }, []);
-
-    function toggleMenu() {
-        setIsMenuOpen((current) => !current);
-    }
-
-    function handleViewProfileClick() {
-        onViewProfileClick?.();
-        setIsMenuOpen(false);
-    }
-
-    function handleBlockUserClick() {
-        onBlockUserClick?.();
-        setIsMenuOpen(false);
-    }
-
-    function handleReportUserClick() {
-        onReportUserClick?.();
-        setIsMenuOpen(false);
-    }
-
     return (
         <header className="chat-header">
             <div className="chat-header__left">
@@ -85,31 +38,28 @@ export function ChatHeader({
                 <h2 className="chat-header__name">{name}</h2>
             </div>
 
-            <div
-                className="chat-header__menu"
-                ref={menuRef}
-            >
-                <button
-                    type="button"
+            <DropdownMenu.Root>
+                <DropdownMenu.Trigger
                     className="chat-header__menu-button"
-                    onClick={toggleMenu}
                     aria-label="Open conversation menu"
-                    aria-expanded={isMenuOpen}
                 >
                     <ChevronDownIcon />
-                </button>
-
-                {isMenuOpen ? (
-                    <div className="chat-header__dropdown">
+                </DropdownMenu.Trigger>
+                <DropdownMenu.Portal>
+                    <DropdownMenu.Content
+                        className="chat-header__dropdown"
+                        sideOffset={8}
+                        align="end"
+                    >
                         <ConversationActionsDropdown
-                            onViewProfileClick={handleViewProfileClick}
-                            onBlockUserClick={handleBlockUserClick}
-                            onReportUserClick={handleReportUserClick}
+                            onViewProfileClick={onViewProfileClick}
+                            onBlockUserClick={onBlockUserClick}
+                            onReportUserClick={onReportUserClick}
                             labels={labels}
                         />
-                    </div>
-                ) : null}
-            </div>
+                    </DropdownMenu.Content>
+                </DropdownMenu.Portal>
+            </DropdownMenu.Root>
         </header>
     );
 }
