@@ -92,7 +92,7 @@ export function DatePicker({
                     <Popover.Content
                         className="datepicker__popup"
                         sideOffset={8}
-                        align="start"
+                        align="end"
                         avoidCollisions
                     >
                         <DayPicker
