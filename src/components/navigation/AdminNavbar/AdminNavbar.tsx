@@ -25,7 +25,6 @@ export type AdminNavbarLabels = {
     rides?: string;
     users?: string;
     reports?: string;
-    account?: string;
     settings?: string;
     logout?: string;
 };
@@ -43,7 +42,6 @@ export type AdminNavbarProps = {
     onRidesClick?: () => void;
     onUsersClick?: () => void;
     onReportsClick?: () => void;
-    onProfileClick?: () => void;
     onMessagesClick?: () => void;
     onRatingsClick?: () => void;
     onSettingsClick?: () => void;
@@ -133,7 +131,6 @@ export function AdminNavbar({
     onRidesClick,
     onUsersClick,
     onReportsClick,
-    onProfileClick,
     onSettingsClick,
     onLogoutClick,
     labels,
@@ -179,7 +176,6 @@ export function AdminNavbar({
         theme === "dark" ? "Switch to light mode" : "Switch to dark mode";
 
     const dropdownLabels = {
-        account: labels?.account,
         settings: labels?.settings,
         logout: labels?.logout,
     };
@@ -250,7 +246,6 @@ export function AdminNavbar({
                     <AdminProfileDropdown
                         name={userName}
                         email={userEmail}
-                        onAccountClick={onProfileClick}
                         onSettingsClick={onSettingsClick}
                         onLogoutClick={onLogoutClick}
                         labels={dropdownLabels}

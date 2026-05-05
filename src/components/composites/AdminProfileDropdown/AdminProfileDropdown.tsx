@@ -1,10 +1,8 @@
-import { UserIcon } from "../../icons/UserIcon";
 import { SettingsIcon } from "../../icons/SettingsIcon";
 import { LogOutIcon } from "../../icons/LogOutIcon";
 import "./AdminProfileDropdown.css";
 
 export type AdminProfileDropdownLabels = {
-    account?: string;
     settings?: string;
     logout?: string;
 };
@@ -12,7 +10,6 @@ export type AdminProfileDropdownLabels = {
 export type AdminProfileDropdownProps = {
     name: string;
     email: string;
-    onAccountClick?: () => void;
     onSettingsClick?: () => void;
     onLogoutClick?: () => void;
     labels?: AdminProfileDropdownLabels;
@@ -44,7 +41,6 @@ function Item({
 export function AdminProfileDropdown({
     name,
     email,
-    onAccountClick,
     onSettingsClick,
     onLogoutClick,
     labels,
@@ -56,11 +52,6 @@ export function AdminProfileDropdown({
                 <p className="admin-profile-dropdown__email">{email}</p>
             </div>
             <div className="admin-profile-dropdown__menu">
-                <Item
-                    icon={<UserIcon />}
-                    label={labels?.account ?? "My account"}
-                    onClick={onAccountClick}
-                />
                 <Item
                     icon={<SettingsIcon />}
                     label={labels?.settings ?? "Settings"}
