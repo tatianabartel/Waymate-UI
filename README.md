@@ -1,8 +1,40 @@
 # Waymate UI
 
-Shared UI component library for the Waymate application.
+Shared UI component library for the Waymate application — **reusable primitives only**.
 
-This repository contains reusable React components, Storybook setup for isolated development, and a build configuration for packaging the library.
+App-specific composite components (navbars, ride cards, OfferRideForm, etc.) live in the main app repo at `apps/web/src/components/`.
+
+---
+
+## What belongs here
+
+A component belongs in `@waymate/ui` if it is **truly reusable**: generic, contains no Waymate-specific i18n keys, routes, or domain types, and could be used in a different project without modification.
+
+A component belongs in `apps/web/src/components/` if it is **app-specific**: references Waymate routes (`"offer-ride"`, `"my-rides"`, …), hardcoded domain types (`OfferRideCar`, role tabs, …), or is not consumed by any other project.
+
+---
+
+## Exported components
+
+### Primitives
+
+`Button` · `Avatar` · `Card` · `Input` · `Modal` · `DatePicker` · `FieldLabel` · `SectionHeader` · `RatingStars` · `Divider` · `TextLink` · `IconButton`
+
+### Controls
+
+`SegmentedControl` · `NavButton` · `PopularRouteChip`
+
+### Navigation
+
+`AuthNavbar`
+
+### Composites
+
+`LoginBox` · `RegisterBox` · `AdminProfileDropdown` · `ProfileDropdown` · `FormSectionCard` · `CarCard` · `ProfileHeroCard` · `RateDriverModal` · `RatePassengerCard` · `RatingSummaryCard` · `RatingCard` · `SearchBox` · `StatCard` · `FeatureCard` · `ChatHeader` · `MessageBubble` · `MessageComposer` · `ConversationListItem` · `ConversationSidebar` · `ConversationActionsDropdown`
+
+### Icons
+
+All 23 icons: `CalendarIcon` · `CarIcon` · `ChevronDownIcon` · `CircleIcon` · `ClockIcon` · `CoinsIcon` · `GoogleIcon` · `ListIcon` · `LockIcon` · `LogOutIcon` · `MailIcon` · `MapPinIcon` · `MessageCircleIcon` · `MoonIcon` · `PenIcon` · `PlusIcon` · `SearchIcon` · `SendIcon` · `SettingsIcon` · `StarIcon` · `SunIcon` · `UserIcon` · `VerticalLineIcon`
 
 ---
 
@@ -15,127 +47,44 @@ This repository contains reusable React components, Storybook setup for isolated
 
 ---
 
-## Project Structure
-
-```
-src/
-├─ components/
-│  └─ Button/
-│     ├─ Button.tsx
-│     ├─ Button.stories.tsx
-│     └─ index.ts
-├─ index.ts
-```
-
-- `components/` – reusable UI components
-- `*.stories.tsx` – Storybook stories for development and testing
-- `src/index.ts` – entry point for library exports
-
----
-
 ## Getting Started
 
-### Install dependencies
-
 ```bash
-bun install
-```
-
-### Run development server
-
-```bash
-bun run dev
-```
-
-### Run Storybook
-
-```bash
-bun run storybook
-```
-
-### Build the library
-
-```bash
-bun run build
-```
-
----
-
-## Storybook
-
-Storybook is used for developing and previewing components in isolation.
-
-After running:
-
-```bash
-bun run storybook
-```
-
-open:
-
-```
-http://localhost:6006
+bun install       # install dependencies
+bun run dev       # Vite dev server
+bun run storybook # Storybook at http://localhost:6006
+bun run build     # build to dist/
 ```
 
 ---
 
 ## Build Output
 
-The library is built using Vite in library mode.
-
-Output directory:
-
 ```
 dist/
+├── index.js       # ESM bundle
+├── index.cjs      # CJS bundle
+├── index.d.ts     # TypeScript declarations
+└── index.css      # design tokens + component styles
 ```
-
-This contains the bundled components ready for consumption in other projects.
 
 ---
 
 ## Usage in Waymate (Local Development)
 
-To use this library in the main Waymate project during development:
-
-### 1. Link the package
-
-In this repository:
-
-```bash
-bun link
-```
-
-In the main Waymate project:
-
-```bash
-bun link waymate-ui
-```
-
-### 2. Import components
+The library is published to the GitLab Package Registry and consumed via `bun add @waymate/ui@latest`. No manual `bun link` step is needed.
 
 ```tsx
-import { Button } from "waymate-ui";
+import { Button, Avatar, Modal } from "@waymate/ui";
 ```
 
 ---
 
 ## Notes
 
-- React is defined as a peer dependency to avoid duplication in consuming applications.
+- React is a peer dependency — do not bundle it.
+- `LanguageSwitcher` is an internal component used by `AuthNavbar`; it is not exported.
 - This repository is independent from the main Waymate Turborepo.
-- The setup is prepared for future publishing (e.g. GitLab Package Registry).
-
----
-
-## Status
-
-Initial setup complete:
-
-- Standalone repository
-- React + TypeScript
-- Storybook configured
-- Basic component structure
-- Library build setup
 
 ---
 
