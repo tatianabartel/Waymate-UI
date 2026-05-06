@@ -36,4 +36,6 @@ export * from "./components/composites/StatCard";
 export * from "./components/composites/FeatureCard";
 export * from "./components/controls/PopularRouteChip";
 export * from "./components/primitives/Modal";
+export * from "./components/primitives/Textarea";
+export * from "./components/primitives/SearchInput";
 export * from "./components/icons";
