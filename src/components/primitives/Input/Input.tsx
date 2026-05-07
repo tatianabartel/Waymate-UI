@@ -1,35 +1,24 @@
-import type {
-    ChangeEvent,
-    HTMLInputAutoCompleteAttribute,
-    ReactNode,
-} from "react";
+import { forwardRef } from "react";
+import type { InputHTMLAttributes, ReactNode } from "react";
 import "./Input.css";
 
-export type InputProps = {
+export type InputProps = InputHTMLAttributes<HTMLInputElement> & {
     label?: string;
-    type?: "text" | "email" | "password" | "number";
-    placeholder?: string;
-    value?: string;
-    disabled?: boolean;
-    name?: string;
-    autoComplete?: HTMLInputAutoCompleteAttribute;
-    onChange?: (event: ChangeEvent<HTMLInputElement>) => void;
     leftIcon?: ReactNode;
     rightIcon?: ReactNode;
 };
 
-export function Input({
-    label,
-    type = "text",
-    placeholder,
-    value,
-    disabled = false,
-    name,
-    autoComplete,
-    onChange,
-    leftIcon,
-    rightIcon,
-}: InputProps) {
+export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
+    {
+        label,
+        leftIcon,
+        rightIcon,
+        className: _className,
+        type = "text",
+        ...props
+    },
+    ref
+) {
     return (
         <div className="input-field">
             {label && <label className="input-field__label">{label}</label>}
@@ -40,14 +29,10 @@ export function Input({
                 )}
 
                 <input
+                    ref={ref}
                     className="input-field__input"
                     type={type}
-                    name={name}
-                    placeholder={placeholder}
-                    value={value}
-                    disabled={disabled}
-                    autoComplete={autoComplete}
-                    onChange={onChange}
+                    {...props}
                 />
 
                 {rightIcon && (
@@ -56,4 +41,4 @@ export function Input({
             </div>
         </div>
     );
-}
+});
