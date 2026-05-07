@@ -1,7 +1,14 @@
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 import "./Button.css";
 
-type Variant = "primary" | "secondary" | "outline" | "black" | "red" | "ghost";
+type Variant =
+    | "primary"
+    | "secondary"
+    | "outline"
+    | "black"
+    | "red"
+    | "ghost"
+    | "unstyled";
 
 export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
     children: ReactNode;
@@ -20,9 +27,11 @@ export function Button({
     return (
         <button
             type={type}
-            className={`button button--${variant} ${
-                fullWidth ? "button--full" : ""
-            } ${className}`}
+            className={
+                variant === "unstyled"
+                    ? className
+                    : `button button--${variant} ${fullWidth ? "button--full" : ""} ${className}`
+            }
             {...props}
         >
             {children}
