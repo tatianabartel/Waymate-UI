@@ -6,6 +6,7 @@ export type TextLinkProps = {
     href?: string;
     onClick?: () => void;
     variant?: "primary" | "muted";
+    className?: string;
 };
 
 export function TextLink({
@@ -13,8 +14,11 @@ export function TextLink({
     href,
     onClick,
     variant = "primary",
+    className: extraClass,
 }: TextLinkProps) {
-    const className = `text-link text-link--${variant}`;
+    const className = [`text-link text-link--${variant}`, extraClass]
+        .filter(Boolean)
+        .join(" ");
 
     if (href) {
         return (
