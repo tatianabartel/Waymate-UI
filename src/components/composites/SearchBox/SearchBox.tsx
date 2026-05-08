@@ -28,6 +28,9 @@ type LocationInputProps = {
     icon: "dot" | "pin";
 };
 
+const DEBOUNCE_MS = 500;
+const MIN_QUERY_LENGTH = 3;
+
 function LocationInput({
     placeholder,
     value,
@@ -37,7 +40,12 @@ function LocationInput({
 }: LocationInputProps) {
     const [suggestions, setSuggestions] = useState<string[]>([]);
     const [open, setOpen] = useState(false);
+    const [isLoading, setIsLoading] = useState(false);
     const ref = useRef<HTMLDivElement>(null);
+    const requestIdRef = useRef(0);
+    // Keep a stable ref to the callback so the effect doesn't re-run on every render
+    const onSearchCitiesRef = useRef(onSearchCities);
+    onSearchCitiesRef.current = onSearchCities;
 
     useEffect(() => {
         function handleClickOutside(e: MouseEvent) {
@@ -50,20 +58,38 @@ function LocationInput({
             document.removeEventListener("mousedown", handleClickOutside);
     }, []);
 
-    async function handleChange(val: string) {
-        onChange(val);
-        if (val.length >= 3) {
-            const results = await onSearchCities(val);
-            setSuggestions(results);
-            setOpen(results.length > 0);
-        } else {
+    useEffect(() => {
+        if (value.length < MIN_QUERY_LENGTH) {
             setSuggestions([]);
             setOpen(false);
+            setIsLoading(false);
+            return;
         }
-    }
+
+        setIsLoading(true);
+        const id = ++requestIdRef.current;
+
+        const timer = setTimeout(async () => {
+            try {
+                const results = await onSearchCitiesRef.current(value);
+                if (id !== requestIdRef.current) return;
+                setSuggestions(results);
+                setOpen(results.length > 0);
+            } catch {
+                if (id !== requestIdRef.current) return;
+                setSuggestions([]);
+                setOpen(false);
+            } finally {
+                if (id === requestIdRef.current) setIsLoading(false);
+            }
+        }, DEBOUNCE_MS);
+
+        return () => clearTimeout(timer);
+    }, [value]);
 
     function handleSelect(city: string) {
         onChange(city);
+        setSuggestions([]);
         setOpen(false);
     }
 
@@ -82,8 +108,9 @@ function LocationInput({
                     className="search-box__input"
                     placeholder={placeholder}
                     value={value}
-                    onChange={(e) => handleChange(e.target.value)}
+                    onChange={(e) => onChange(e.target.value)}
                 />
+                {isLoading && <span className="search-box__spinner" />}
             </div>
             {open && (
                 <ul className="search-box__suggestions">
