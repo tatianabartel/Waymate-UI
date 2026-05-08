@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Button } from "./Button";
 import { GoogleIcon } from "../../icons/GoogleIcon";
+import { PlusIcon } from "../../icons/PlusIcon";
 
 const meta: Meta<typeof Button> = {
     title: "Components/Button",
@@ -36,6 +37,23 @@ export const Ghost: Story = {
     args: {
         children: "Forgot password?",
         variant: "ghost",
+    },
+};
+
+export const OutlineSuccess: Story = {
+    args: {
+        children: "Create new ride",
+        variant: "outlineSuccess",
+        rightIcon: <PlusIcon />,
+    },
+};
+
+export const OutlineSuccessDisabled: Story = {
+    args: {
+        children: "Create new ride",
+        variant: "outlineSuccess",
+        rightIcon: <PlusIcon />,
+        disabled: true,
     },
 };
 

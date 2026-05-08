@@ -89,7 +89,31 @@
     transform: scale(0.97);
 }
 
+/* OUTLINE SUCCESS (pill shape, green border + text) */
+.button--outlineSuccess {
+    background: transparent;
+    color: var(--color-primary);
+    border: 1.5px solid var(--color-primary);
+    border-radius: 9999px;
+    padding: 10px 20px;
+}
+
+.button--outlineSuccess:hover {
+    background: color-mix(in srgb, var(--color-primary) 8%, transparent);
+}
+
+.button--outlineSuccess:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
 /* ICON */
+.button__icon {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
 .google-icon {
     width: 18px;
     height: 18px;
