@@ -1,6 +1,6 @@
 .car-card {
     width: 100%;
-    min-height: 100px;
+    min-height: 80px;
     padding: 16px 18px;
     border: none;
     border-radius: 16px;
@@ -11,7 +11,7 @@
     align-items: center;
     gap: 16px;
 
-    cursor: pointer;
+    cursor: default;
     transition:
         transform 0.2s ease,
         box-shadow 0.2s ease;
@@ -20,7 +20,11 @@
     box-sizing: border-box;
 }
 
-.car-card:hover {
+.car-card--clickable {
+    cursor: pointer;
+}
+
+.car-card--clickable:hover {
     transform: translateY(-2px);
     box-shadow: 0 10px 22px rgba(16, 24, 40, 0.16);
 }
@@ -46,8 +50,32 @@
 
 /* TEXT */
 .car-card__model {
+    flex: 1;
     font-size: 20px;
     line-height: 28px;
     font-weight: 700;
     color: var(--color-text-primary);
+}
+
+/* DELETE BUTTON */
+.car-card__delete {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    border: none;
+    background: transparent;
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    transition:
+        background 0.15s,
+        color 0.15s;
+    flex-shrink: 0;
+}
+
+.car-card__delete:hover {
+    background: var(--color-danger-bg);
+    color: var(--color-red);
 }
