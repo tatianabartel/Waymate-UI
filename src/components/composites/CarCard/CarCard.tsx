@@ -1,9 +1,11 @@
 import { CarIcon } from "../../icons/CarIcon";
+import { TrashIcon } from "../../icons/TrashIcon";
 import "./CarCard.css";
 
 export type CarCardProps = {
     model: string;
     onClick?: () => void;
+    onDelete?: () => void;
 };
 
 function formatModel(model: string) {
@@ -26,18 +28,32 @@ function formatModel(model: string) {
     return `${brand} ${rest}`;
 }
 
-export function CarCard({ model, onClick }: CarCardProps) {
+export function CarCard({ model, onClick, onDelete }: CarCardProps) {
     return (
-        <button
-            type="button"
-            className="car-card"
+        <div
+            className={`car-card${onClick ? " car-card--clickable" : ""}`}
             onClick={onClick}
+            role={onClick ? "button" : undefined}
+            tabIndex={onClick ? 0 : undefined}
         >
             <div className="car-card__icon-box">
                 <CarIcon />
             </div>
 
             <span className="car-card__model">{formatModel(model)}</span>
-        </button>
+
+            {onDelete && (
+                <button
+                    type="button"
+                    className="car-card__delete"
+                    onClick={(e) => {
+                        e.stopPropagation();
+                        onDelete();
+                    }}
+                >
+                    <TrashIcon />
+                </button>
+            )}
+        </div>
     );
 }

@@ -21,3 +21,4 @@ export * from "./StarIcon";
 export * from "./SunIcon";
 export * from "./UserIcon";
 export * from "./VerticalLineIcon";
+export * from "./TrashIcon";
