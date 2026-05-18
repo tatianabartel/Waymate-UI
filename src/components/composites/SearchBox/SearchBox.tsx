@@ -13,56 +13,78 @@ export type SearchBoxLabels = {
     datePlaceholder?: string;
 };
 
+export type SearchBoxCityOption = {
+    id: string;
+    name: string;
+};
+
 export type SearchBoxProps = {
-    onSearchCities: (query: string) => Promise<string[]>;
-    onSearch: (from: string, to: string, date: Date | undefined) => void;
+    onSearchCities: (query: string) => Promise<SearchBoxCityOption[]>;
+    onSearch: (
+        from: SearchBoxCityOption | null,
+        to: SearchBoxCityOption | null,
+        date: Date | undefined
+    ) => void;
     labels?: SearchBoxLabels;
     locale?: Locale;
 };
 
 type LocationInputProps = {
     placeholder: string;
-    value: string;
-    onChange: (val: string) => void;
-    onSearchCities: (query: string) => Promise<string[]>;
+    selected: SearchBoxCityOption | null;
+    onSelect: (city: SearchBoxCityOption | null) => void;
+    onSearchCities: (query: string) => Promise<SearchBoxCityOption[]>;
     icon: "dot" | "pin";
 };
 
 const DEBOUNCE_MS = 500;
-const MIN_QUERY_LENGTH = 3;
+const MIN_QUERY_LENGTH = 2;
 
 function LocationInput({
     placeholder,
-    value,
-    onChange,
+    selected,
+    onSelect,
     onSearchCities,
     icon,
 }: LocationInputProps) {
-    const [suggestions, setSuggestions] = useState<string[]>([]);
+    const [inputValue, setInputValue] = useState(selected?.name ?? "");
+    const [suggestions, setSuggestions] = useState<SearchBoxCityOption[]>([]);
     const [open, setOpen] = useState(false);
     const [isLoading, setIsLoading] = useState(false);
+    const [activeIndex, setActiveIndex] = useState(-1);
     const ref = useRef<HTMLDivElement>(null);
     const requestIdRef = useRef(0);
-    // Keep a stable ref to the callback so the effect doesn't re-run on every render
     const onSearchCitiesRef = useRef(onSearchCities);
     onSearchCitiesRef.current = onSearchCities;
+
+    // Sync input when external selection changes (e.g. cleared by parent)
+    useEffect(() => {
+        setInputValue(selected?.name ?? "");
+    }, [selected?.id]);
 
     useEffect(() => {
         function handleClickOutside(e: MouseEvent) {
             if (ref.current && !ref.current.contains(e.target as Node)) {
                 setOpen(false);
+                // If user typed but didn't pick — revert to last valid selection
+                setInputValue(selected?.name ?? "");
             }
         }
         document.addEventListener("mousedown", handleClickOutside);
         return () =>
             document.removeEventListener("mousedown", handleClickOutside);
-    }, []);
+    }, [selected?.name]);
 
     useEffect(() => {
-        if (value.length < MIN_QUERY_LENGTH) {
+        if (inputValue.length < MIN_QUERY_LENGTH) {
             setSuggestions([]);
             setOpen(false);
             setIsLoading(false);
+            return;
+        }
+
+        // Don't re-search if the input already matches the selected city
+        if (selected && inputValue === selected.name) {
             return;
         }
 
@@ -71,10 +93,11 @@ function LocationInput({
 
         const timer = setTimeout(async () => {
             try {
-                const results = await onSearchCitiesRef.current(value);
+                const results = await onSearchCitiesRef.current(inputValue);
                 if (id !== requestIdRef.current) return;
                 setSuggestions(results);
                 setOpen(results.length > 0);
+                setActiveIndex(-1);
             } catch {
                 if (id !== requestIdRef.current) return;
                 setSuggestions([]);
@@ -85,12 +108,40 @@ function LocationInput({
         }, DEBOUNCE_MS);
 
         return () => clearTimeout(timer);
-    }, [value]);
+    }, [inputValue, selected?.name]);
 
-    function handleSelect(city: string) {
-        onChange(city);
+    function handleSelect(city: SearchBoxCityOption) {
+        onSelect(city);
+        setInputValue(city.name);
         setSuggestions([]);
         setOpen(false);
+        setActiveIndex(-1);
+    }
+
+    function handleInputChange(value: string) {
+        setInputValue(value);
+        if (!value) {
+            onSelect(null);
+        }
+    }
+
+    function handleKeyDown(e: React.KeyboardEvent) {
+        if (!open) return;
+        if (e.key === "ArrowDown") {
+            e.preventDefault();
+            setActiveIndex((i) => Math.min(i + 1, suggestions.length - 1));
+        } else if (e.key === "ArrowUp") {
+            e.preventDefault();
+            setActiveIndex((i) => Math.max(i - 1, 0));
+        } else if (e.key === "Enter") {
+            e.preventDefault();
+            if (activeIndex >= 0 && suggestions[activeIndex]) {
+                handleSelect(suggestions[activeIndex]);
+            }
+        } else if (e.key === "Escape") {
+            setOpen(false);
+            setInputValue(selected?.name ?? "");
+        }
     }
 
     return (
@@ -107,21 +158,30 @@ function LocationInput({
                 <input
                     className="search-box__input"
                     placeholder={placeholder}
-                    value={value}
-                    onChange={(e) => onChange(e.target.value)}
+                    value={inputValue}
+                    onChange={(e) => handleInputChange(e.target.value)}
+                    onKeyDown={handleKeyDown}
+                    aria-autocomplete="list"
+                    aria-expanded={open}
                 />
                 {isLoading && <span className="search-box__spinner" />}
             </div>
-            {open && (
-                <ul className="search-box__suggestions">
-                    {suggestions.map((city) => (
+            {open && suggestions.length > 0 && (
+                <ul
+                    className="search-box__suggestions"
+                    role="listbox"
+                >
+                    {suggestions.map((city, idx) => (
                         <li
-                            key={city}
-                            className="search-box__suggestion-item"
+                            key={city.id}
+                            className={`search-box__suggestion-item${activeIndex === idx ? " search-box__suggestion-item--active" : ""}`}
+                            role="option"
+                            aria-selected={activeIndex === idx}
                             onMouseDown={() => handleSelect(city)}
+                            onMouseEnter={() => setActiveIndex(idx)}
                         >
                             <MapPinIcon />
-                            {city}
+                            {city.name}
                         </li>
                     ))}
                 </ul>
@@ -136,24 +196,24 @@ export function SearchBox({
     labels,
     locale,
 }: SearchBoxProps) {
-    const [from, setFrom] = useState("");
-    const [to, setTo] = useState("");
+    const [fromCity, setFromCity] = useState<SearchBoxCityOption | null>(null);
+    const [toCity, setToCity] = useState<SearchBoxCityOption | null>(null);
     const [date, setDate] = useState<Date | undefined>();
 
     return (
         <div className="search-box">
             <LocationInput
                 placeholder={labels?.from ?? "Pickup location"}
-                value={from}
-                onChange={setFrom}
+                selected={fromCity}
+                onSelect={setFromCity}
                 onSearchCities={onSearchCities}
                 icon="dot"
             />
             <div className="search-box__divider" />
             <LocationInput
                 placeholder={labels?.to ?? "Dropoff location"}
-                value={to}
-                onChange={setTo}
+                selected={toCity}
+                onSelect={setToCity}
                 onSearchCities={onSearchCities}
                 icon="pin"
             />
@@ -170,7 +230,7 @@ export function SearchBox({
             <Button
                 variant="black"
                 fullWidth
-                onClick={() => onSearch(from, to, date)}
+                onClick={() => onSearch(fromCity, toCity, date)}
             >
                 <SearchIcon />
                 {labels?.search ?? "Search"}
