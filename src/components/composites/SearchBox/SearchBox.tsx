@@ -37,7 +37,7 @@ type LocationInputProps = {
     icon: "dot" | "pin";
 };
 
-const DEBOUNCE_MS = 300;
+const DEBOUNCE_MS = 500;
 const MIN_QUERY_LENGTH = 2;
 
 function LocationInput({
