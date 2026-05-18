@@ -22,3 +22,5 @@ export * from "./SunIcon";
 export * from "./UserIcon";
 export * from "./VerticalLineIcon";
 export * from "./TrashIcon";
+export * from "./EyeIcon";
+export * from "./EyeOffIcon";
