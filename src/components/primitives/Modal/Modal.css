@@ -13,7 +13,9 @@
     transform: translate(-50%, -50%);
     z-index: 1001;
 
-    width: min(480px, calc(100vw - 32px));
+    width: max-content;
+    min-width: min(480px, calc(100vw - 32px));
+    max-width: calc(100vw - 32px);
     padding: 28px 32px;
 
     font-family: "Inter", sans-serif;
