@@ -6,9 +6,10 @@ interface ModalProps {
     open: boolean;
     onClose: () => void;
     children: ReactNode;
+    theme?: string;
 }
 
-export function Modal({ open, onClose, children }: ModalProps) {
+export function Modal({ open, onClose, children, theme }: ModalProps) {
     return (
         <Dialog.Root
             open={open}
@@ -19,6 +20,7 @@ export function Modal({ open, onClose, children }: ModalProps) {
                 <Dialog.Content
                     className="modal__content"
                     aria-describedby={undefined}
+                    data-theme={theme}
                 >
                     {children}
                 </Dialog.Content>
