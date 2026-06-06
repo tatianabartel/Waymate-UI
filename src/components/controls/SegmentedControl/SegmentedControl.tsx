@@ -1,5 +1,3 @@
-import "./SegmentedControl.css";
-
 export type SegmentedOption = {
     label: string;
     value: string;
@@ -20,7 +18,7 @@ export function SegmentedControl({
 }: SegmentedControlProps) {
     return (
         <div
-            className="segmented-control"
+            className="inline-flex items-center gap-1 p-2.5 border border-(--color-border) rounded-full bg-(--color-bg) shadow-[0_1px_4px_rgba(0,0,0,0.12)]"
             role={role === "tabs" ? "tablist" : "group"}
         >
             {options.map((option) => {
@@ -33,8 +31,10 @@ export function SegmentedControl({
                         role={role === "tabs" ? "tab" : undefined}
                         aria-selected={role === "tabs" ? isActive : undefined}
                         aria-pressed={role === "group" ? isActive : undefined}
-                        className={`segmented-control__item ${
-                            isActive ? "segmented-control__item--active" : ""
+                        className={`border-0 py-2.5 px-4.5 rounded-full cursor-pointer text-sm leading-none ${
+                            isActive
+                                ? "bg-(--color-card) text-(--color-text-primary) shadow-[0_1px_4px_rgba(0,0,0,0.12)]"
+                                : "bg-transparent text-(--color-text-secondary)"
                         }`}
                         onClick={() => onChange(option.value)}
                     >

@@ -1,5 +1,4 @@
 import type { ChangeEvent } from "react";
-import "./SearchInput.css";
 
 export type SearchInputProps = {
     value: string;
@@ -13,9 +12,9 @@ export function SearchInput({
     placeholder = "Search…",
 }: SearchInputProps) {
     return (
-        <div className="search-input">
+        <div className="flex items-center gap-2 border border-(--color-border) rounded-xl py-2 px-3 bg-(--color-card) transition-[border-color] duration-200 focus-within:border-(--color-primary)">
             <svg
-                className="search-input__icon"
+                className="text-(--color-text-secondary) shrink-0"
                 width="16"
                 height="16"
                 viewBox="0 0 24 24"
@@ -33,7 +32,7 @@ export function SearchInput({
                 <path d="m21 21-4.35-4.35" />
             </svg>
             <input
-                className="search-input__input"
+                className="flex-1 border-0 outline-none bg-transparent text-sm text-(--color-text-primary) placeholder:text-(--color-text-secondary)"
                 type="text"
                 placeholder={placeholder}
                 value={value}

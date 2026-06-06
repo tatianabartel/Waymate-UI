@@ -7,7 +7,6 @@ import { GoogleIcon } from "../../icons/GoogleIcon";
 import { MailIcon } from "../../icons/MailIcon";
 import { LockIcon } from "../../icons/LockIcon";
 import logo from "../../../assets/logo_light_mode.png";
-import "./LoginBox.css";
 
 export type LoginBoxLabels = {
     title?: string;
@@ -56,7 +55,7 @@ export function LoginBox({
     onCreateAccountClick,
     labels,
 }: LoginBoxProps) {
-    const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    const handleSubmit = (event: { preventDefault(): void }) => {
         event.preventDefault();
         onSubmit?.();
         onLoginClick?.();
@@ -64,23 +63,23 @@ export function LoginBox({
 
     return (
         <Card>
-            <div className="login-box">
-                <div className="login-box__header">
+            <div className="flex flex-col gap-6">
+                <div className="flex flex-col gap-2 items-center text-center">
                     <img
                         src={logo}
                         alt="WayMate logo"
-                        className="login-box__logo"
+                        className="w-[150px] h-[150px] object-contain"
                     />
-                    <h2 className="login-box__title">
+                    <h2 className="m-0 text-[30px] leading-[38px] font-semibold text-(--color-text-primary)">
                         {labels?.title ?? "Login to your account"}
                     </h2>
                 </div>
 
                 <form
-                    className="login-box__form"
+                    className="flex flex-col gap-4"
                     onSubmit={handleSubmit}
                 >
-                    <div className="login-box__field">
+                    <div className="flex flex-col gap-2">
                         <Input
                             label={labels?.emailLabel ?? "Email"}
                             type="email"
@@ -97,11 +96,13 @@ export function LoginBox({
                             leftIcon={<MailIcon />}
                         />
                         {emailError && (
-                            <p className="login-box__message">{emailError}</p>
+                            <p className="m-0 text-sm leading-5 text-(--color-red)">
+                                {emailError}
+                            </p>
                         )}
                     </div>
 
-                    <div className="login-box__field">
+                    <div className="flex flex-col gap-2">
                         <Input
                             label={labels?.passwordLabel ?? "Password"}
                             type="password"
@@ -119,13 +120,13 @@ export function LoginBox({
                             leftIcon={<LockIcon />}
                         />
                         {passwordError && (
-                            <p className="login-box__message">
+                            <p className="m-0 text-sm leading-5 text-(--color-red)">
                                 {passwordError}
                             </p>
                         )}
                     </div>
 
-                    <div className="login-box__forgot">
+                    <div className="flex justify-end text-(--color-text-secondary)">
                         <TextLink
                             variant="muted"
                             onClick={onForgotPasswordClick}
@@ -135,7 +136,7 @@ export function LoginBox({
                     </div>
 
                     {message && (
-                        <p className="login-box__message login-box__message--center">
+                        <p className="m-0 text-sm leading-5 text-(--color-red) text-center">
                             {message}
                         </p>
                     )}
@@ -165,8 +166,8 @@ export function LoginBox({
                     </>
                 </Button>
 
-                <div className="login-box__footer">
-                    <span className="login-box__footer-text">
+                <div className="flex justify-center items-center gap-1.5 flex-wrap">
+                    <span className="text-sm leading-5 text-(--color-text-secondary)">
                         {labels?.noAccount ?? "Don't have an account?"}
                     </span>
                     <TextLink onClick={onCreateAccountClick}>

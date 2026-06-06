@@ -1,5 +1,4 @@
 import { Avatar } from "../../primitives/Avatar";
-import "./ConversationListItem.css";
 
 export type ConversationListItemProps = {
     name: string;
@@ -16,8 +15,8 @@ export function ConversationListItem({
 }: ConversationListItemProps) {
     return (
         <button
-            className={`conversation-item ${
-                active ? "conversation-item--active" : ""
+            className={`w-full flex items-center gap-3 py-3 px-4 border-0 bg-transparent cursor-pointer text-left transition-[background] duration-200 hover:bg-(--color-bg) ${
+                active ? "bg-(--color-border)" : ""
             }`}
             onClick={onClick}
         >
@@ -26,9 +25,13 @@ export function ConversationListItem({
                 size="md"
             />
 
-            <div className="conversation-item__content">
-                <p className="conversation-item__name">{name}</p>
-                <p className="conversation-item__message">{lastMessage}</p>
+            <div className="flex flex-col gap-0.5 min-w-0">
+                <p className="m-0 text-sm font-semibold text-(--color-text-primary)">
+                    {name}
+                </p>
+                <p className="m-0 text-[13px] text-(--color-text-secondary) whitespace-nowrap overflow-hidden text-ellipsis">
+                    {lastMessage}
+                </p>
             </div>
         </button>
     );

@@ -7,7 +7,6 @@ import { GoogleIcon } from "../../icons/GoogleIcon";
 import { MailIcon } from "../../icons/MailIcon";
 import { LockIcon } from "../../icons/LockIcon";
 import logo from "../../../assets/logo_light_mode.png";
-import "./RegisterBox.css";
 
 export type RegisterBoxLabels = {
     title: string;
@@ -58,7 +57,7 @@ export function RegisterBox({
     onGoogleRegisterClick,
     onLoginClick,
 }: RegisterBoxProps) {
-    const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    const handleSubmit = (event: { preventDefault(): void }) => {
         event.preventDefault();
         onSubmit?.();
         onCreateAccountClick?.();
@@ -66,24 +65,23 @@ export function RegisterBox({
 
     return (
         <Card>
-            <div className="register-box">
-                <div className="register-box__header">
+            <div className="flex flex-col gap-5">
+                <div className="flex flex-col items-center gap-3 text-center">
                     <img
                         src={logo}
                         alt="WayMate logo"
-                        className="register-box__logo"
+                        className="w-[150px] h-[150px] object-contain"
                     />
-
-                    <h2 className="register-box__title">
+                    <h2 className="m-0 text-[28px] leading-[34px] font-bold text-(--color-text-primary)">
                         {labels?.title ?? "Create account"}
                     </h2>
                 </div>
 
                 <form
-                    className="register-box__form"
+                    className="flex flex-col gap-3"
                     onSubmit={handleSubmit}
                 >
-                    <div className="register-box__field">
+                    <div className="flex flex-col gap-2">
                         <Input
                             type="email"
                             name="waymate-register-email"
@@ -97,13 +95,13 @@ export function RegisterBox({
                             leftIcon={<MailIcon />}
                         />
                         {emailError && (
-                            <p className="register-box__message">
+                            <p className="m-0 text-sm leading-5 text-(--color-red)">
                                 {emailError}
                             </p>
                         )}
                     </div>
 
-                    <div className="register-box__field">
+                    <div className="flex flex-col gap-2">
                         <Input
                             type="password"
                             name="waymate-register-password"
@@ -117,13 +115,13 @@ export function RegisterBox({
                             leftIcon={<LockIcon />}
                         />
                         {passwordError && (
-                            <p className="register-box__message">
+                            <p className="m-0 text-sm leading-5 text-(--color-red)">
                                 {passwordError}
                             </p>
                         )}
                     </div>
 
-                    <div className="register-box__field">
+                    <div className="flex flex-col gap-2">
                         <Input
                             type="password"
                             name="waymate-register-confirm-password"
@@ -139,14 +137,14 @@ export function RegisterBox({
                             leftIcon={<LockIcon />}
                         />
                         {confirmPasswordError && (
-                            <p className="register-box__message">
+                            <p className="m-0 text-sm leading-5 text-(--color-red)">
                                 {confirmPasswordError}
                             </p>
                         )}
                     </div>
 
                     {message && (
-                        <p className="register-box__message register-box__message--center">
+                        <p className="m-0 text-sm leading-5 text-(--color-red) text-center">
                             {message}
                         </p>
                     )}
@@ -177,12 +175,11 @@ export function RegisterBox({
                     </>
                 </Button>
 
-                <div className="register-box__footer">
-                    <span className="register-box__footer-text">
+                <div className="flex flex-col items-center gap-1 text-center">
+                    <span className="text-sm leading-5 text-(--color-text-secondary)">
                         {labels?.alreadyHaveAccount ??
                             "Already have an account?"}
                     </span>
-
                     <TextLink onClick={onLoginClick}>
                         {labels?.login ?? "Login"}
                     </TextLink>

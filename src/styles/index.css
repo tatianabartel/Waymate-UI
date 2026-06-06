@@ -1,0 +1,13 @@
+@import "./tokens.css";
+@import "tailwindcss";
+
+@theme {
+    --breakpoint-600: 37.5rem;
+    --breakpoint-900: 56.25rem;
+}
+
+@layer base {
+    body {
+        font-family: "Inter", sans-serif;
+    }
+}
