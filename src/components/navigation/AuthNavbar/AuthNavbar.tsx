@@ -9,7 +9,6 @@ import { MoonIcon } from "../../icons/MoonIcon";
 import { SunIcon } from "../../icons/SunIcon";
 import logoLight from "../../../assets/logo_light_mode.png";
 import logoDark from "../../../assets/logo_dark_mode.png";
-import "./AuthNavbar.css";
 
 export type AuthNavbarLabels = {
     login?: string;
@@ -66,18 +65,36 @@ export function AuthNavbar({
         };
     }, []);
 
+    const logoImg = (
+        <img
+            src={logoSrc}
+            alt="WayMate logo"
+            className="w-24 h-auto object-contain block shrink-0"
+            onClick={onLogoClick}
+            style={{ cursor: onLogoClick ? "pointer" : "default" }}
+        />
+    );
+
+    const hamburger = (
+        <button
+            type="button"
+            className="bg-(--color-card) border border-(--color-border) rounded-[10px] w-10 h-10 cursor-pointer flex flex-col items-center justify-center gap-1.25 p-0 shadow-[0_1px_4px_rgba(0,0,0,0.1)] [&_span]:block [&_span]:w-4.5 [&_span]:h-0.5 [&_span]:bg-(--color-text-primary) [&_span]:rounded-sm"
+            onClick={() => setIsMobileMenuOpen((c) => !c)}
+            aria-label="Open menu"
+            aria-expanded={isMobileMenuOpen}
+        >
+            <span />
+            <span />
+            <span />
+        </button>
+    );
+
     return (
-        <header className="auth-navbar">
+        <header className="w-full border-b border-(--color-border) bg-(--color-bg)">
             {/* Desktop */}
-            <div className="auth-navbar__inner auth-navbar__desktop">
-                <img
-                    src={logoSrc}
-                    alt="WayMate logo"
-                    className="auth-navbar__logo"
-                    onClick={onLogoClick}
-                    style={{ cursor: onLogoClick ? "pointer" : "default" }}
-                />
-                <div className="auth-navbar__actions">
+            <div className="min-h-18 py-3 px-6 flex items-center justify-between max-md:hidden">
+                {logoImg}
+                <div className="flex items-center gap-12">
                     <LanguageSwitcher
                         value={language}
                         onChange={onLanguageChange}
@@ -89,7 +106,7 @@ export function AuthNavbar({
                         onClick={onThemeToggle}
                     />
                     {hasAuthButtons && (
-                        <div className="auth-navbar__auth-buttons">
+                        <div className="flex items-center gap-2">
                             <NavButton onClick={onLogin}>
                                 {labels?.login ?? "Log in"}
                             </NavButton>
@@ -106,49 +123,35 @@ export function AuthNavbar({
 
             {/* Mobile */}
             <div
-                className="auth-navbar__mobile"
+                className="hidden max-md:flex flex-col"
                 ref={menuRef}
             >
-                <div className="auth-navbar__mobile-top">
-                    <img
-                        src={logoSrc}
-                        alt="WayMate logo"
-                        className="auth-navbar__logo"
-                        onClick={onLogoClick}
-                        style={{ cursor: onLogoClick ? "pointer" : "default" }}
-                    />
-                    <button
-                        type="button"
-                        className="auth-navbar__hamburger"
-                        onClick={() => setIsMobileMenuOpen((c) => !c)}
-                        aria-label="Open menu"
-                        aria-expanded={isMobileMenuOpen}
-                    >
-                        <span />
-                        <span />
-                        <span />
-                    </button>
+                <div className="flex items-center justify-between py-2.5 px-4">
+                    {logoImg}
+                    {hamburger}
                 </div>
 
                 {isMobileMenuOpen && (
-                    <div className="auth-navbar__mobile-panel">
-                        <div className="auth-navbar__mobile-row">
+                    <div className="border-t border-(--color-border) py-3 px-4 flex flex-col gap-3 bg-(--color-bg)">
+                        <div className="flex items-center gap-2.5">
                             <IconButton
                                 ariaLabel={themeLabel}
                                 icon={themeIcon}
                                 variant="default"
                                 onClick={onThemeToggle}
                             />
-                            <LanguageSwitcher
-                                value={language}
-                                onChange={onLanguageChange}
-                            />
+                            <div className="shrink-0">
+                                <LanguageSwitcher
+                                    value={language}
+                                    onChange={onLanguageChange}
+                                />
+                            </div>
                         </div>
                     </div>
                 )}
 
                 {hasAuthButtons && (
-                    <div className="auth-navbar__mobile-auth-row">
+                    <div className="flex items-center justify-end gap-2 py-2 px-4 pb-2.5 border-t border-(--color-border)">
                         <NavButton onClick={onLogin}>
                             {labels?.login ?? "Log in"}
                         </NavButton>
