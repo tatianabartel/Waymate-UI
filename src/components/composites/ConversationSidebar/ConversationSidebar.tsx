@@ -1,5 +1,4 @@
 import { ConversationListItem } from "../ConversationListItem";
-import "./ConversationSidebar.css";
 
 export type ConversationSidebarItem = {
     id: string;
@@ -21,19 +20,23 @@ export function ConversationSidebar({
     onConversationClick,
 }: ConversationSidebarProps) {
     return (
-        <aside className="conversation-sidebar">
-            <div className="conversation-sidebar__header">
-                <h2 className="conversation-sidebar__title">{title}</h2>
+        <aside className="w-full max-w-[488px] max-md:max-w-full min-h-full bg-(--color-card) border-r border-(--color-border) max-md:border-r-0 flex flex-col">
+            <div className="px-6 py-4 border-b border-(--color-border)">
+                <h2 className="m-0 text-2xl leading-8 font-bold text-(--color-text-primary)">
+                    {title}
+                </h2>
             </div>
 
-            <div className="conversation-sidebar__list">
+            <div className="flex flex-col">
                 {conversations.map((conversation) => (
                     <ConversationListItem
                         key={conversation.id}
                         name={conversation.name}
                         lastMessage={conversation.lastMessage}
                         active={conversation.id === activeConversationId}
-                        onClick={() => onConversationClick?.(conversation.id)}
+                        onClick={() =>
+                            onConversationClick?.(conversation.id)
+                        }
                     />
                 ))}
             </div>
