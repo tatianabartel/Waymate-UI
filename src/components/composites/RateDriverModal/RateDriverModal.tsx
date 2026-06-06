@@ -1,6 +1,4 @@
 import { useEffect, useState } from "react";
-import "./RateDriverModal.css";
-
 import { Modal } from "../../primitives/Modal";
 import { Button } from "../../primitives/Button";
 import { RatingStars } from "../../primitives/RatingStars";
@@ -44,14 +42,8 @@ export function RateDriverModal({
         title ?? (driverName ? `Rate ${driverName}` : "Rate your driver");
 
     const handleSubmit = () => {
-        if (rating === 0 || isSubmitting) {
-            return;
-        }
-
-        onSubmit({
-            rating,
-            review: review.trim(),
-        });
+        if (rating === 0 || isSubmitting) return;
+        onSubmit({ rating, review: review.trim() });
     };
 
     return (
@@ -59,15 +51,15 @@ export function RateDriverModal({
             open={open}
             onClose={() => onOpenChange(false)}
         >
-            <div className="rate-driver-modal">
-                <div className="rate-driver-modal__header">
-                    <h2 className="rate-driver-modal__title">
+            <div className="w-[min(580px,calc(100vw-32px))] py-10 pb-9 px-12 max-sm:py-7 max-sm:px-5 max-sm:pb-6 border border-(--color-border) rounded-3xl max-sm:rounded-[20px] bg-(--color-card) shadow-[0_12px_40px_rgba(0,0,0,0.18)]">
+                <div className="mb-6 text-center">
+                    <h2 className="text-[32px] max-sm:text-[26px] font-bold leading-[1.2] text-(--color-text-primary)">
                         {resolvedTitle}
                     </h2>
                 </div>
 
-                <div className="rate-driver-modal__content">
-                    <div className="rate-driver-modal__stars">
+                <div className="flex flex-col items-center gap-7">
+                    <div className="flex items-center justify-center gap-3.5 max-sm:gap-2.5">
                         <RatingStars
                             value={rating}
                             onChange={setRating}
@@ -77,15 +69,16 @@ export function RateDriverModal({
                     </div>
 
                     <textarea
-                        className="rate-driver-modal__textarea"
+                        className="w-full min-h-28 py-[18px] px-5 border border-(--color-border) rounded-[18px] bg-(--color-input-bg) text-(--color-text-primary) text-base leading-6 resize-none box-border placeholder:text-(--color-text-secondary) outline-none focus:border-(--color-primary)"
                         placeholder={placeholder}
                         value={review}
                         onChange={(event) => setReview(event.target.value)}
                         rows={4}
                     />
 
-                    <div className="rate-driver-modal__actions">
+                    <div className="flex justify-center w-full">
                         <Button
+                            className="min-w-[260px]"
                             onClick={handleSubmit}
                             disabled={rating === 0 || isSubmitting}
                         >

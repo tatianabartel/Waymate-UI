@@ -3,7 +3,6 @@ import { Avatar } from "../../primitives/Avatar";
 import { Button } from "../../primitives/Button";
 import { RatingStars } from "../../primitives/RatingStars";
 import { Input } from "../../primitives/Input";
-import "./RatePassengerCard.css";
 
 export type RatePassengerCardLabels = {
     placeholder?: string;
@@ -15,9 +14,7 @@ export type RatePassengerCardProps = {
     name: string;
     onSubmit: (rating: number, review: string) => void;
     labels?: RatePassengerCardLabels;
-    /** Disable all inputs and the submit button while a mutation is in flight. */
     isSubmitting?: boolean;
-    /** When set, shows the submitted rating and locks the form. */
     submittedRating?: number | null;
 };
 
@@ -35,15 +32,15 @@ export function RatePassengerCard({
     const disabled = isLocked || isSubmitting;
 
     return (
-        <div className="rate-passenger-card">
-            <div className="rate-passenger-card__header">
+        <div className="py-5 px-6 bg-(--color-card) border border-(--color-border) rounded-2xl max-600:p-4">
+            <div className="flex items-start gap-4 max-600:flex-col">
                 <Avatar
                     name={name}
                     size="lg"
                 />
-                <div className="rate-passenger-card__header-right">
-                    <div className="rate-passenger-card__top">
-                        <span className="rate-passenger-card__name">
+                <div className="flex flex-col gap-3 flex-1">
+                    <div className="flex justify-between items-center max-600:flex-wrap max-600:gap-2">
+                        <span className="text-base font-semibold text-(--color-text-primary)">
                             {name}
                         </span>
                         <RatingStars
@@ -54,15 +51,18 @@ export function RatePassengerCard({
                         />
                     </div>
                     {!isLocked && (
-                        <div className="rate-passenger-card__bottom">
-                            <Input
-                                placeholder={
-                                    labels?.placeholder ?? "Write a review..."
-                                }
-                                value={review}
-                                onChange={(e) => setReview(e.target.value)}
-                                disabled={isSubmitting}
-                            />
+                        <div className="flex items-center gap-3 w-full max-600:flex-wrap">
+                            <div className="flex-1 max-600:min-w-0 max-600:w-full">
+                                <Input
+                                    placeholder={
+                                        labels?.placeholder ??
+                                        "Write a review..."
+                                    }
+                                    value={review}
+                                    onChange={(e) => setReview(e.target.value)}
+                                    disabled={isSubmitting}
+                                />
+                            </div>
                             <Button
                                 variant="black"
                                 onClick={() => onSubmit(rating, review)}
@@ -75,7 +75,7 @@ export function RatePassengerCard({
                         </div>
                     )}
                     {isLocked && (
-                        <p className="rate-passenger-card__reviewed-label">
+                        <p className="m-0 text-sm text-(--color-text-secondary)">
                             {labels?.alreadyReviewed ?? "Rating submitted"}
                         </p>
                     )}

@@ -1,5 +1,4 @@
 import { type ReactNode } from "react";
-import "./StatCard.css";
 
 export type StatCardProps = {
     icon: ReactNode;
@@ -9,11 +8,17 @@ export type StatCardProps = {
 
 export function StatCard({ icon, value, label }: StatCardProps) {
     return (
-        <div className="stat-card">
-            <div className="stat-card__icon">{icon}</div>
-            <div className="stat-card__content">
-                <span className="stat-card__value">{value}</span>
-                <span className="stat-card__label">{label}</span>
+        <div className="flex items-center gap-4 py-5 px-6 bg-(--color-card) border border-(--color-border) rounded-2xl">
+            <div className="flex items-center justify-center w-12 h-12 rounded-xl shrink-0 [&_svg]:w-7 [&_svg]:h-7">
+                {icon}
+            </div>
+            <div className="flex flex-col gap-0.5">
+                <span className="text-[22px] font-bold text-(--color-text-primary)">
+                    {value}
+                </span>
+                <span className="text-sm text-(--color-text-secondary)">
+                    {label}
+                </span>
             </div>
         </div>
     );

@@ -4,7 +4,6 @@ import { DatePicker } from "../../primitives/DatePicker";
 import { SearchIcon } from "../../icons/SearchIcon";
 import { MapPinIcon } from "../../icons/MapPinIcon";
 import { Button } from "../../primitives/Button";
-import "./SearchBox.css";
 
 export type SearchBoxLabels = {
     from?: string;
@@ -57,7 +56,6 @@ function LocationInput({
     const onSearchCitiesRef = useRef(onSearchCities);
     onSearchCitiesRef.current = onSearchCities;
 
-    // Sync input when external selection changes (e.g. cleared by parent)
     useEffect(() => {
         setInputValue(selected?.name ?? "");
     }, [selected?.id]);
@@ -66,7 +64,6 @@ function LocationInput({
         function handleClickOutside(e: MouseEvent) {
             if (ref.current && !ref.current.contains(e.target as Node)) {
                 setOpen(false);
-                // If user typed but didn't pick — revert to last valid selection
                 setInputValue(selected?.name ?? "");
             }
         }
@@ -83,10 +80,7 @@ function LocationInput({
             return;
         }
 
-        // Don't re-search if the input already matches the selected city
-        if (selected && inputValue === selected.name) {
-            return;
-        }
+        if (selected && inputValue === selected.name) return;
 
         setIsLoading(true);
         const id = ++requestIdRef.current;
@@ -120,9 +114,7 @@ function LocationInput({
 
     function handleInputChange(value: string) {
         setInputValue(value);
-        if (!value) {
-            onSelect(null);
-        }
+        if (!value) onSelect(null);
     }
 
     function handleKeyDown(e: React.KeyboardEvent) {
@@ -146,17 +138,17 @@ function LocationInput({
 
     return (
         <div
-            className="search-box__location"
+            className="relative"
             ref={ref}
         >
-            <div className="search-box__input-row">
+            <div className="flex items-center gap-3 py-3.5 px-4 [&_svg]:w-4 [&_svg]:h-4 [&_svg]:text-(--color-text-secondary) [&_svg]:shrink-0">
                 {icon === "dot" ? (
-                    <span className="search-box__dot" />
+                    <span className="w-3 h-3 rounded-full border-2 border-(--color-text-secondary) shrink-0" />
                 ) : (
                     <MapPinIcon />
                 )}
                 <input
-                    className="search-box__input"
+                    className="bg-transparent border-0 outline-none text-[15px] text-(--color-text-primary) w-full placeholder:text-(--color-text-secondary)"
                     placeholder={placeholder}
                     value={inputValue}
                     onChange={(e) => handleInputChange(e.target.value)}
@@ -164,17 +156,23 @@ function LocationInput({
                     aria-autocomplete="list"
                     aria-expanded={open}
                 />
-                {isLoading && <span className="search-box__spinner" />}
+                {isLoading && (
+                    <span className="w-4 h-4 border-2 border-(--color-border) border-t-(--color-primary) rounded-full shrink-0 animate-spin [animation-duration:0.6s]" />
+                )}
             </div>
             {open && suggestions.length > 0 && (
                 <ul
-                    className="search-box__suggestions"
+                    className="absolute top-full left-0 right-0 z-200 bg-(--color-card) border border-(--color-border) rounded-xl shadow-[0_8px_24px_rgba(0,0,0,0.1)] list-none mt-1 p-1.5 overflow-hidden"
                     role="listbox"
                 >
                     {suggestions.map((city, idx) => (
                         <li
                             key={city.id}
-                            className={`search-box__suggestion-item${activeIndex === idx ? " search-box__suggestion-item--active" : ""}`}
+                            className={`flex items-center gap-2.5 py-2.5 px-3 text-[15px] text-(--color-text-primary) rounded-lg cursor-pointer transition-[background-color] duration-150 [&_svg]:w-3.5 [&_svg]:h-3.5 [&_svg]:text-(--color-text-secondary) [&_svg]:shrink-0 ${
+                                activeIndex === idx
+                                    ? "bg-(--color-secondary-hover)"
+                                    : "hover:bg-(--color-secondary-hover)"
+                            }`}
                             role="option"
                             aria-selected={activeIndex === idx}
                             onMouseDown={() => handleSelect(city)}
@@ -201,7 +199,7 @@ export function SearchBox({
     const [date, setDate] = useState<Date | undefined>();
 
     return (
-        <div className="search-box">
+        <div className="flex flex-col bg-(--color-card) border border-(--color-border) rounded-3xl p-2 w-full max-w-160">
             <LocationInput
                 placeholder={labels?.from ?? "Pickup location"}
                 selected={fromCity}
@@ -209,7 +207,7 @@ export function SearchBox({
                 onSearchCities={onSearchCities}
                 icon="dot"
             />
-            <div className="search-box__divider" />
+            <div className="h-px bg-(--color-border) mx-4" />
             <LocationInput
                 placeholder={labels?.to ?? "Dropoff location"}
                 selected={toCity}
@@ -217,8 +215,8 @@ export function SearchBox({
                 onSearchCities={onSearchCities}
                 icon="pin"
             />
-            <div className="search-box__divider" />
-            <div className="search-box__date">
+            <div className="h-px bg-(--color-border) mx-4" />
+            <div className="py-1 px-2">
                 <DatePicker
                     placeholder={labels?.datePlaceholder ?? "dd.mm.rr"}
                     value={date}

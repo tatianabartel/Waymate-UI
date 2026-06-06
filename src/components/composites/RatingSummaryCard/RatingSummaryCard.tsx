@@ -1,5 +1,4 @@
 import { StarIcon } from "../../icons/StarIcon";
-import "./RatingSummaryCard.css";
 
 export type RatingSummaryCardProps = {
     rating: number;
@@ -13,16 +12,18 @@ export function RatingSummaryCard({
     totalRatingsLabel,
 }: RatingSummaryCardProps) {
     return (
-        <div className="rating-summary-card">
-            <div className="rating-summary-card__left">
-                <span className="rating-summary-card__rating">{rating}</span>
+        <div className="flex justify-between items-center py-5 px-6 bg-(--color-card) border border-(--color-border) rounded-2xl">
+            <div className="flex items-center gap-2 [&_svg]:w-8 [&_svg]:h-8 [&_svg]:text-(--color-dark-yellow) [&_svg]:fill-(--color-dark-yellow)">
+                <span className="text-[32px] font-bold text-(--color-text-primary)">
+                    {rating}
+                </span>
                 <StarIcon />
             </div>
-            <div className="rating-summary-card__right">
-                <span className="rating-summary-card__label">
+            <div className="flex flex-col items-end gap-0.5">
+                <span className="text-sm text-(--color-text-secondary)">
                     {totalRatingsLabel ?? "Total Ratings"}
                 </span>
-                <span className="rating-summary-card__total">
+                <span className="text-[28px] font-bold text-(--color-text-primary)">
                     {totalRatings}
                 </span>
             </div>
