@@ -4,8 +4,6 @@ import { DayPicker } from "react-day-picker";
 import { format } from "date-fns";
 import type { Locale } from "date-fns";
 import { CalendarIcon } from "../../icons/CalendarIcon";
-import "react-day-picker/dist/style.css";
-import "./DatePicker.css";
 
 export type DatePickerProps = {
     label?: string;
@@ -25,6 +23,33 @@ function startOfDay(date: Date) {
 function startOfMonth(date: Date) {
     return new Date(date.getFullYear(), date.getMonth(), 1);
 }
+
+const dayPickerClassNames = {
+    months: "flex flex-col",
+    month_caption: "flex items-center justify-between mb-2 px-1",
+    caption_label:
+        "text-[15px] font-semibold text-(--color-text-primary) mx-auto",
+    nav: "flex items-center gap-1",
+    button_previous:
+        "inline-flex items-center justify-center w-7 h-7 rounded-full text-(--color-text-primary) hover:bg-(--color-secondary-hover) transition-colors duration-100 [&_svg]:w-4 [&_svg]:h-4",
+    button_next:
+        "inline-flex items-center justify-center w-7 h-7 rounded-full text-(--color-text-primary) hover:bg-(--color-secondary-hover) transition-colors duration-100 [&_svg]:w-4 [&_svg]:h-4",
+    month_grid: "w-full border-collapse",
+    weekdays: "flex",
+    weekday:
+        "w-9 h-9 flex items-center justify-center text-[13px] text-(--color-text-secondary) font-normal",
+    week: "flex mt-1",
+    day: "relative p-0",
+    day_button:
+        "w-9 h-9 flex items-center justify-center rounded-md text-sm text-(--color-text-primary) hover:bg-(--color-secondary-hover) transition-colors duration-100 cursor-pointer",
+    selected:
+        "[&>button]:bg-(--color-primary) [&>button]:text-white [&>button]:hover:bg-(--color-primary)",
+    today: "[&>button]:font-bold [&>button]:outline-2 [&>button]:[outline-offset:-2px] [&>button]:outline-(--color-primary)",
+    disabled:
+        "[&>button]:opacity-40 [&>button]:cursor-not-allowed [&>button]:pointer-events-none",
+    outside: "[&>button]:opacity-0 [&>button]:pointer-events-none",
+    hidden: "invisible",
+};
 
 export function DatePicker({
     label,
@@ -62,8 +87,12 @@ export function DatePicker({
     }
 
     return (
-        <div className="datepicker">
-            {label && <label className="datepicker__label">{label}</label>}
+        <div className="relative w-full">
+            {label && (
+                <label className="block text-sm font-medium text-(--color-text-secondary) mb-1.5">
+                    {label}
+                </label>
+            )}
 
             <Popover.Root
                 open={open}
@@ -75,10 +104,16 @@ export function DatePicker({
                 >
                     <button
                         type="button"
-                        className={`datepicker__input ${disabled ? "datepicker__input--disabled" : ""}`}
+                        className={`w-full flex items-center justify-between py-3 px-4 bg-(--color-input-bg) border border-(--color-border) rounded-xl cursor-pointer transition-[border-color] duration-150 box-border hover:border-(--color-primary) [&_svg]:w-4 [&_svg]:h-4 [&_svg]:text-(--color-text-secondary) [&_svg]:shrink-0 ${
+                            disabled ? "opacity-50 cursor-not-allowed" : ""
+                        }`}
                     >
                         <span
-                            className={`datepicker__value ${!selectedDate ? "datepicker__value--placeholder" : ""}`}
+                            className={`text-[15px] ${
+                                !selectedDate
+                                    ? "text-(--color-text-secondary)"
+                                    : "text-(--color-text-primary)"
+                            }`}
                         >
                             {selectedDate
                                 ? format(selectedDate, "dd.MM.yyyy")
@@ -90,7 +125,7 @@ export function DatePicker({
 
                 <Popover.Portal>
                     <Popover.Content
-                        className="datepicker__popup"
+                        className="z-200 bg-(--color-card) border border-(--color-border) rounded-2xl shadow-[0_8px_24px_rgba(0,0,0,0.1)] p-2"
                         sideOffset={8}
                         align="end"
                         avoidCollisions
@@ -106,16 +141,7 @@ export function DatePicker({
                             selected={selectedDate}
                             locale={locale}
                             disabled={pastDateMatcher}
-                            modifiers={
-                                pastDateMatcher
-                                    ? { past: pastDateMatcher }
-                                    : undefined
-                            }
-                            modifiersClassNames={{
-                                disabled: "datepicker__day--disabled",
-                                past: "datepicker__day--past",
-                                today: "datepicker__day--today",
-                            }}
+                            classNames={dayPickerClassNames}
                             onDayClick={(day, _modifiers, event) => {
                                 if (!isPastDate(day)) return;
                                 event.preventDefault();
