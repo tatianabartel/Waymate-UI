@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import "./FieldLabel.css";
 
 export type FieldLabelProps = {
     label: string;
@@ -8,9 +7,15 @@ export type FieldLabelProps = {
 
 export function FieldLabel({ label, icon }: FieldLabelProps) {
     return (
-        <div className="field-label">
-            {icon ? <span className="field-label__icon">{icon}</span> : null}
-            <span className="field-label__text">{label}</span>
-        </div>
+        <span className="inline-flex items-center gap-2.5">
+            {icon && (
+                <span className="inline-flex items-center justify-center text-(--color-text-primary) [&_svg]:w-5 [&_svg]:h-5">
+                    {icon}
+                </span>
+            )}
+            <span className="text-base leading-6 font-medium text-(--color-text-primary)">
+                {label}
+            </span>
+        </span>
     );
 }

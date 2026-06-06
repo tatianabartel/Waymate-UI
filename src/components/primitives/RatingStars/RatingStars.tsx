@@ -1,5 +1,4 @@
 import { useState } from "react";
-import "./RatingStars.css";
 
 export type RatingStarsProps = {
     value: number;
@@ -9,14 +8,30 @@ export type RatingStarsProps = {
     onChange?: (value: number) => void;
 };
 
-function StarIcon({ filled }: { filled: boolean }) {
+const starSizes = {
+    sm: "w-4 h-4",
+    md: "w-[22px] h-[22px]",
+    lg: "w-7 h-7",
+};
+
+const gaps = {
+    sm: "gap-1",
+    md: "gap-1.5",
+    lg: "gap-2",
+};
+
+function StarSvg({
+    filled,
+    sizeClass,
+}: {
+    filled: boolean;
+    sizeClass: string;
+}) {
     return (
         <svg
             viewBox="0 0 24 24"
-            className={`rating-stars__star ${
-                filled
-                    ? "rating-stars__star--filled"
-                    : "rating-stars__star--empty"
+            className={`block fill-current drop-shadow-[0_1px_2px_rgba(0,0,0,0.25)] ${sizeClass} ${
+                filled ? "text-(--color-dark-yellow)" : "text-(--color-border)"
             }`}
             aria-hidden="true"
         >
@@ -41,9 +56,7 @@ export function RatingStars({
 
     return (
         <div
-            className={`rating-stars rating-stars--${size} ${
-                interactive ? "rating-stars--interactive" : ""
-            }`}
+            className={`inline-flex items-center ${gaps[size]}`}
             aria-label={`Rating: ${normalizedValue} out of ${max}`}
         >
             {Array.from({ length: max }, (_, index) => {
@@ -52,9 +65,10 @@ export function RatingStars({
 
                 if (!interactive) {
                     return (
-                        <StarIcon
+                        <StarSvg
                             key={index}
                             filled={isFilled}
+                            sizeClass={starSizes[size]}
                         />
                     );
                 }
@@ -63,13 +77,18 @@ export function RatingStars({
                     <button
                         key={index}
                         type="button"
-                        className="rating-stars__button"
+                        className="inline-flex items-center justify-center p-0 border-0 bg-transparent cursor-pointer group focus-visible:outline-2 focus-visible:outline-(--color-primary) focus-visible:outline-offset-4 focus-visible:rounded-[10px]"
                         onClick={() => onChange?.(starValue)}
                         onMouseEnter={() => setHoverValue(starValue)}
                         onMouseLeave={() => setHoverValue(0)}
                         aria-label={`Rate ${starValue} star${starValue > 1 ? "s" : ""}`}
                     >
-                        <StarIcon filled={isFilled} />
+                        <span className="transition-transform duration-150 group-hover:scale-[1.08]">
+                            <StarSvg
+                                filled={isFilled}
+                                sizeClass={starSizes[size]}
+                            />
+                        </span>
                     </button>
                 );
             })}

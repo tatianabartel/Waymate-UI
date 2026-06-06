@@ -5,7 +5,7 @@ export function GoogleIcon() {
         <img
             src={googleIcon}
             alt="Google"
-            className="google-icon"
+            className="w-4.5 h-4.5 object-contain"
         />
     );
 }

@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import "./TextLink.css";
 
 export type TextLinkProps = {
     children: ReactNode;
@@ -9,6 +8,15 @@ export type TextLinkProps = {
     className?: string;
 };
 
+const base =
+    "bg-transparent border-0 p-0 text-sm font-semibold cursor-pointer no-underline transition-colors duration-200";
+
+const variants = {
+    primary:
+        "text-(--color-primary) hover:text-(--color-primary-hover) hover:underline",
+    muted: "text-(--color-text-secondary) hover:text-(--color-text-primary) hover:underline",
+};
+
 export function TextLink({
     children,
     href,
@@ -16,15 +24,13 @@ export function TextLink({
     variant = "primary",
     className: extraClass,
 }: TextLinkProps) {
-    const className = [`text-link text-link--${variant}`, extraClass]
-        .filter(Boolean)
-        .join(" ");
+    const cls = [base, variants[variant], extraClass].filter(Boolean).join(" ");
 
     if (href) {
         return (
             <a
                 href={href}
-                className={className}
+                className={cls}
             >
                 {children}
             </a>
@@ -33,7 +39,7 @@ export function TextLink({
 
     return (
         <button
-            className={className}
+            className={cls}
             onClick={onClick}
         >
             {children}
