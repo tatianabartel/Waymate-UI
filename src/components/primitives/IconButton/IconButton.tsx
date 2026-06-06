@@ -9,7 +9,8 @@ export type IconButtonProps = {
 };
 
 const variants: Record<"default" | "ghost" | "sun" | "moon", string> = {
-    default: "bg-(--color-card) text-(--color-text-primary) shadow-[0_2px_6px_rgba(0,0,0,0.12)]",
+    default:
+        "bg-(--color-card) text-(--color-text-primary) shadow-[0_2px_6px_rgba(0,0,0,0.12)]",
     ghost: "bg-transparent text-(--color-text-primary)",
     sun: "bg-(--color-card) text-(--color-yellow) shadow-[0_4px_12px_rgba(0,0,0,0.25)]",
     moon: "bg-(--color-bg) text-(--color-text-primary) shadow-[0_4px_12px_rgba(0,0,0,0.15)]",

@@ -17,9 +17,7 @@ export function FormSectionCard({
                 <h3 className="m-0 text-[22px] leading-[30px] font-bold text-(--color-text-primary)">
                     {title}
                 </h3>
-                {headerRight && (
-                    <div className="shrink-0">{headerRight}</div>
-                )}
+                {headerRight && <div className="shrink-0">{headerRight}</div>}
             </div>
 
             <div className="flex flex-col gap-4">{children}</div>

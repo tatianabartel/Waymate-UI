@@ -34,9 +34,7 @@ export function ConversationSidebar({
                         name={conversation.name}
                         lastMessage={conversation.lastMessage}
                         active={conversation.id === activeConversationId}
-                        onClick={() =>
-                            onConversationClick?.(conversation.id)
-                        }
+                        onClick={() => onConversationClick?.(conversation.id)}
                     />
                 ))}
             </div>
