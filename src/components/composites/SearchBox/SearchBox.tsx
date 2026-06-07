@@ -15,6 +15,11 @@ export type SearchBoxLabels = {
 export type SearchBoxCityOption = {
     id: string;
     name: string;
+    lat: number;
+    lng: number;
+    city?: string;
+    address?: string;
+    countryCode?: string;
 };
 
 export type SearchBoxProps = {
