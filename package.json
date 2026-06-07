@@ -1,6 +1,10 @@
 {
     "name": "@waymate/ui",
+<<<<<<< HEAD
     "version": "0.1.42",
+=======
+    "version": "0.1.41",
+>>>>>>> 698ea7e86fc8148aa2f07757f1cbe10a5c13c8bb
     "private": false,
     "type": "module",
     "files": [
