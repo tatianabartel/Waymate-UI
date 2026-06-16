@@ -4,6 +4,7 @@ import { DatePicker } from "../../primitives/DatePicker";
 import { SearchIcon } from "../../icons/SearchIcon";
 import { MapPinIcon } from "../../icons/MapPinIcon";
 import { Button } from "../../primitives/Button";
+import { Input } from "../../primitives/Input";
 
 export type SearchBoxLabels = {
     from?: string;
@@ -238,31 +239,22 @@ export function SearchBox({
                         disablePastDates
                     />
                 </div>
-                <div className="flex items-center gap-1 border-l border-(--color-border) pl-3 shrink-0">
-                    <span className="text-xs text-(--color-text-secondary) mr-1 whitespace-nowrap">
+                <div className="flex items-center gap-2 border-l border-(--color-border) pl-3 shrink-0">
+                    <span className="text-xs text-(--color-text-secondary) whitespace-nowrap">
                         {labels?.seats ?? "Seats"}
                     </span>
-                    <button
-                        type="button"
-                        className="w-6 h-6 flex items-center justify-center rounded-md bg-(--color-secondary) text-(--color-text-primary) text-sm font-semibold hover:bg-(--color-secondary-hover) disabled:opacity-40 disabled:cursor-not-allowed"
-                        onClick={() => setSeats((s) => Math.max(1, s - 1))}
-                        disabled={seats <= 1}
-                        aria-label="Decrease seats"
-                    >
-                        −
-                    </button>
-                    <span className="w-5 text-center text-sm font-semibold text-(--color-text-primary)">
-                        {seats}
-                    </span>
-                    <button
-                        type="button"
-                        className="w-6 h-6 flex items-center justify-center rounded-md bg-(--color-secondary) text-(--color-text-primary) text-sm font-semibold hover:bg-(--color-secondary-hover) disabled:opacity-40 disabled:cursor-not-allowed"
-                        onClick={() => setSeats((s) => Math.min(maxSeats, s + 1))}
-                        disabled={seats >= maxSeats}
-                        aria-label="Increase seats"
-                    >
-                        +
-                    </button>
+                    <Input
+                        type="number"
+                        min={1}
+                        max={maxSeats}
+                        value={String(seats)}
+                        onChange={(e) => {
+                            const v = parseInt(e.target.value, 10);
+                            if (!isNaN(v))
+                                setSeats(Math.max(1, Math.min(maxSeats, v)));
+                        }}
+                        className="w-16"
+                    />
                 </div>
             </div>
             <Button
