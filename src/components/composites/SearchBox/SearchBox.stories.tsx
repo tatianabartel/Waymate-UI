@@ -103,6 +103,7 @@ type Story = StoryObj<typeof SearchBox>;
 export const Default: Story = {
     args: {
         onSearchCities: mockSearchCities,
-        onSearch: (from, to, date) => console.log({ from, to, date }),
+        onSearch: (from, to, date, seats) =>
+            console.log({ from, to, date, seats }),
     },
 };

@@ -4,12 +4,14 @@ import { DatePicker } from "../../primitives/DatePicker";
 import { SearchIcon } from "../../icons/SearchIcon";
 import { MapPinIcon } from "../../icons/MapPinIcon";
 import { Button } from "../../primitives/Button";
+import { Input } from "../../primitives/Input";
 
 export type SearchBoxLabels = {
     from?: string;
     to?: string;
     search?: string;
     datePlaceholder?: string;
+    seats?: string;
 };
 
 export type SearchBoxCityOption = {
@@ -27,10 +29,13 @@ export type SearchBoxProps = {
     onSearch: (
         from: SearchBoxCityOption | null,
         to: SearchBoxCityOption | null,
-        date: Date | undefined
+        date: Date | undefined,
+        seats: number
     ) => void;
     labels?: SearchBoxLabels;
     locale?: Locale;
+    initialSeats?: number;
+    maxSeats?: number;
 };
 
 type LocationInputProps = {
@@ -198,10 +203,13 @@ export function SearchBox({
     onSearch,
     labels,
     locale,
+    initialSeats = 1,
+    maxSeats = 8,
 }: SearchBoxProps) {
     const [fromCity, setFromCity] = useState<SearchBoxCityOption | null>(null);
     const [toCity, setToCity] = useState<SearchBoxCityOption | null>(null);
     const [date, setDate] = useState<Date | undefined>();
+    const [seats, setSeats] = useState(initialSeats);
 
     return (
         <div className="flex flex-col bg-(--color-card) border border-(--color-border) rounded-3xl p-2 w-full max-w-160">
@@ -221,19 +229,38 @@ export function SearchBox({
                 icon="pin"
             />
             <div className="h-px bg-(--color-border) mx-4" />
-            <div className="py-1 px-2">
-                <DatePicker
-                    placeholder={labels?.datePlaceholder ?? "dd.mm.rr"}
-                    value={date}
-                    onChange={setDate}
-                    locale={locale}
-                    disablePastDates
-                />
+            <div className="flex items-center gap-2 py-1 px-2">
+                <div className="flex-1">
+                    <DatePicker
+                        placeholder={labels?.datePlaceholder ?? "dd.mm.rr"}
+                        value={date}
+                        onChange={setDate}
+                        locale={locale}
+                        disablePastDates
+                    />
+                </div>
+                <div className="flex items-center gap-2 border-l border-(--color-border) pl-3 shrink-0">
+                    <span className="text-xs text-(--color-text-secondary) whitespace-nowrap">
+                        {labels?.seats ?? "Seats"}
+                    </span>
+                    <Input
+                        type="number"
+                        min={1}
+                        max={maxSeats}
+                        value={String(seats)}
+                        onChange={(e) => {
+                            const v = parseInt(e.target.value, 10);
+                            if (!isNaN(v))
+                                setSeats(Math.max(1, Math.min(maxSeats, v)));
+                        }}
+                        className="w-16"
+                    />
+                </div>
             </div>
             <Button
                 variant="black"
                 fullWidth
-                onClick={() => onSearch(fromCity, toCity, date)}
+                onClick={() => onSearch(fromCity, toCity, date, seats)}
             >
                 <SearchIcon />
                 {labels?.search ?? "Search"}

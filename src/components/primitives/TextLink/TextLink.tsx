@@ -39,6 +39,7 @@ export function TextLink({
 
     return (
         <button
+            type="button"
             className={cls}
             onClick={onClick}
         >

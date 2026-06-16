@@ -14,6 +14,7 @@ export interface RateDriverModalProps {
     submitLabel?: string;
     placeholder?: string;
     isSubmitting?: boolean;
+    theme?: string;
 }
 
 export function RateDriverModal({
@@ -27,6 +28,7 @@ export function RateDriverModal({
     submitLabel = "Submit rating",
     placeholder = "Write a review...",
     isSubmitting = false,
+    theme,
 }: RateDriverModalProps) {
     const [rating, setRating] = useState(initialRating);
     const [review, setReview] = useState(initialReview);
@@ -50,6 +52,7 @@ export function RateDriverModal({
         <Modal
             open={open}
             onClose={() => onOpenChange(false)}
+            theme={theme}
         >
             <div className="w-[min(580px,calc(100vw-32px))] py-10 pb-9 px-12 max-sm:py-7 max-sm:px-5 max-sm:pb-6 border border-(--color-border) rounded-3xl max-sm:rounded-[20px] bg-(--color-card) shadow-[0_12px_40px_rgba(0,0,0,0.18)]">
                 <div className="mb-6 text-center">
