@@ -10,6 +10,7 @@ export type SearchBoxLabels = {
     to?: string;
     search?: string;
     datePlaceholder?: string;
+    seats?: string;
 };
 
 export type SearchBoxCityOption = {
@@ -27,10 +28,13 @@ export type SearchBoxProps = {
     onSearch: (
         from: SearchBoxCityOption | null,
         to: SearchBoxCityOption | null,
-        date: Date | undefined
+        date: Date | undefined,
+        seats: number
     ) => void;
     labels?: SearchBoxLabels;
     locale?: Locale;
+    initialSeats?: number;
+    maxSeats?: number;
 };
 
 type LocationInputProps = {
@@ -198,10 +202,13 @@ export function SearchBox({
     onSearch,
     labels,
     locale,
+    initialSeats = 1,
+    maxSeats = 8,
 }: SearchBoxProps) {
     const [fromCity, setFromCity] = useState<SearchBoxCityOption | null>(null);
     const [toCity, setToCity] = useState<SearchBoxCityOption | null>(null);
     const [date, setDate] = useState<Date | undefined>();
+    const [seats, setSeats] = useState(initialSeats);
 
     return (
         <div className="flex flex-col bg-(--color-card) border border-(--color-border) rounded-3xl p-2 w-full max-w-160">
@@ -221,19 +228,47 @@ export function SearchBox({
                 icon="pin"
             />
             <div className="h-px bg-(--color-border) mx-4" />
-            <div className="py-1 px-2">
-                <DatePicker
-                    placeholder={labels?.datePlaceholder ?? "dd.mm.rr"}
-                    value={date}
-                    onChange={setDate}
-                    locale={locale}
-                    disablePastDates
-                />
+            <div className="flex items-center gap-2 py-1 px-2">
+                <div className="flex-1">
+                    <DatePicker
+                        placeholder={labels?.datePlaceholder ?? "dd.mm.rr"}
+                        value={date}
+                        onChange={setDate}
+                        locale={locale}
+                        disablePastDates
+                    />
+                </div>
+                <div className="flex items-center gap-1 border-l border-(--color-border) pl-3 shrink-0">
+                    <span className="text-xs text-(--color-text-secondary) mr-1 whitespace-nowrap">
+                        {labels?.seats ?? "Seats"}
+                    </span>
+                    <button
+                        type="button"
+                        className="w-6 h-6 flex items-center justify-center rounded-md bg-(--color-secondary) text-(--color-text-primary) text-sm font-semibold hover:bg-(--color-secondary-hover) disabled:opacity-40 disabled:cursor-not-allowed"
+                        onClick={() => setSeats((s) => Math.max(1, s - 1))}
+                        disabled={seats <= 1}
+                        aria-label="Decrease seats"
+                    >
+                        −
+                    </button>
+                    <span className="w-5 text-center text-sm font-semibold text-(--color-text-primary)">
+                        {seats}
+                    </span>
+                    <button
+                        type="button"
+                        className="w-6 h-6 flex items-center justify-center rounded-md bg-(--color-secondary) text-(--color-text-primary) text-sm font-semibold hover:bg-(--color-secondary-hover) disabled:opacity-40 disabled:cursor-not-allowed"
+                        onClick={() => setSeats((s) => Math.min(maxSeats, s + 1))}
+                        disabled={seats >= maxSeats}
+                        aria-label="Increase seats"
+                    >
+                        +
+                    </button>
+                </div>
             </div>
             <Button
                 variant="black"
                 fullWidth
-                onClick={() => onSearch(fromCity, toCity, date)}
+                onClick={() => onSearch(fromCity, toCity, date, seats)}
             >
                 <SearchIcon />
                 {labels?.search ?? "Search"}
