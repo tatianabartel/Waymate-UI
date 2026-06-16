@@ -175,7 +175,7 @@ export function RegisterBox({
                     </>
                 </Button>
 
-                <div className="flex flex-col items-center gap-1 text-center">
+                <div className="flex items-center justify-center gap-1 text-center">
                     <span className="text-sm leading-5 text-(--color-text-secondary)">
                         {labels?.alreadyHaveAccount ??
                             "Already have an account?"}
