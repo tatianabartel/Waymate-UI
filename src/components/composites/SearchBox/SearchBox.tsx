@@ -158,7 +158,7 @@ function LocationInput({
                     <MapPinIcon />
                 )}
                 <input
-                    className="bg-transparent border-0 outline-none text-[15px] text-(--color-text-primary) w-full placeholder:text-(--color-text-primary)"
+                    className="bg-transparent border-0 outline-none text-[15px] text-(--color-text-primary) w-full placeholder:text-(--color-text-secondary)"
                     placeholder={placeholder}
                     value={inputValue}
                     onChange={(e) => handleInputChange(e.target.value)}
