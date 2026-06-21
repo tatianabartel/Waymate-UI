@@ -35,7 +35,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
 
                 <input
                     ref={ref}
-                    className="flex-1 py-3 border-0 outline-none text-sm bg-transparent text-(--color-text-secondary) placeholder:text-(--color-text-secondary)"
+                    className="flex-1 py-3 border-0 outline-none text-sm bg-transparent text-(--color-text-primary) placeholder:text-(--color-text-secondary)"
                     type={type}
                     {...props}
                 />
