@@ -35,3 +35,6 @@ export * from "./BackIcon";
 export * from "./AlertIcon";
 export * from "./DashboardIcon";
 export * from "./UsersIcon";
+export * from "./BanIcon";
+export * from "./DownloadIcon";
+export * from "./CheckIcon";
