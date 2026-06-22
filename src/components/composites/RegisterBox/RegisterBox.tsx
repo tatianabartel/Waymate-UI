@@ -2,10 +2,10 @@ import { Button } from "../../primitives/Button";
 import { Card } from "../../primitives/Card";
 import { Divider } from "../../primitives/Divider";
 import { Input } from "../../primitives/Input";
+import { PasswordInput } from "../../primitives/PasswordInput";
 import { TextLink } from "../../primitives/TextLink";
 import { GoogleIcon } from "../../icons/GoogleIcon";
 import { MailIcon } from "../../icons/MailIcon";
-import { LockIcon } from "../../icons/LockIcon";
 import logo from "../../../assets/logo_light_mode.png";
 
 export type RegisterBoxLabels = {
@@ -13,6 +13,8 @@ export type RegisterBoxLabels = {
     email: string;
     password: string;
     confirmPassword: string;
+    showPassword?: string;
+    hidePassword?: string;
     createAccountButton: string;
     continueWithGoogle: string;
     or: string;
@@ -102,8 +104,7 @@ export function RegisterBox({
                     </div>
 
                     <div className="flex flex-col gap-2">
-                        <Input
-                            type="password"
+                        <PasswordInput
                             name="waymate-register-password"
                             autoComplete="new-password"
                             value={password}
@@ -112,7 +113,8 @@ export function RegisterBox({
                                 onPasswordChange?.(event.target.value)
                             }
                             placeholder={labels?.password ?? "Password"}
-                            leftIcon={<LockIcon />}
+                            showPasswordLabel={labels?.showPassword}
+                            hidePasswordLabel={labels?.hidePassword}
                         />
                         {passwordError && (
                             <p className="m-0 text-sm leading-5 text-red">
@@ -122,8 +124,7 @@ export function RegisterBox({
                     </div>
 
                     <div className="flex flex-col gap-2">
-                        <Input
-                            type="password"
+                        <PasswordInput
                             name="waymate-register-confirm-password"
                             autoComplete="new-password"
                             value={confirmPassword}
@@ -134,7 +135,8 @@ export function RegisterBox({
                             placeholder={
                                 labels?.confirmPassword ?? "Confirm password"
                             }
-                            leftIcon={<LockIcon />}
+                            showPasswordLabel={labels?.showPassword}
+                            hidePasswordLabel={labels?.hidePassword}
                         />
                         {confirmPasswordError && (
                             <p className="m-0 text-sm leading-5 text-red">

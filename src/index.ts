@@ -4,6 +4,7 @@ export * from "./components/controls/SegmentedControl";
 export * from "./components/primitives/IconButton";
 export * from "./components/primitives/Card";
 export * from "./components/primitives/Input";
+export * from "./components/primitives/PasswordInput";
 export * from "./components/primitives/Divider";
 export * from "./components/primitives/TextLink";
 export * from "./components/composites/LoginBox";

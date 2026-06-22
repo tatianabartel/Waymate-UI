@@ -2,10 +2,10 @@ import { Button } from "../../primitives/Button";
 import { Card } from "../../primitives/Card";
 import { Divider } from "../../primitives/Divider";
 import { Input } from "../../primitives/Input";
+import { PasswordInput } from "../../primitives/PasswordInput";
 import { TextLink } from "../../primitives/TextLink";
 import { GoogleIcon } from "../../icons/GoogleIcon";
 import { MailIcon } from "../../icons/MailIcon";
-import { LockIcon } from "../../icons/LockIcon";
 import logo from "../../../assets/logo_light_mode.png";
 
 export type LoginBoxLabels = {
@@ -14,6 +14,8 @@ export type LoginBoxLabels = {
     emailPlaceholder?: string;
     passwordLabel?: string;
     passwordPlaceholder?: string;
+    showPassword?: string;
+    hidePassword?: string;
     forgotPassword?: string;
     loginButton?: string;
     loginWithGoogle?: string;
@@ -103,9 +105,8 @@ export function LoginBox({
                     </div>
 
                     <div className="flex flex-col gap-2">
-                        <Input
+                        <PasswordInput
                             label={labels?.passwordLabel ?? "Password"}
-                            type="password"
                             name="waymate-login-password"
                             autoComplete="current-password"
                             placeholder={
@@ -117,7 +118,8 @@ export function LoginBox({
                             onChange={(event) =>
                                 onPasswordChange?.(event.target.value)
                             }
-                            leftIcon={<LockIcon />}
+                            showPasswordLabel={labels?.showPassword}
+                            hidePasswordLabel={labels?.hidePassword}
                         />
                         {passwordError && (
                             <p className="m-0 text-sm leading-5 text-red">
