@@ -38,3 +38,4 @@ export * from "./UsersIcon";
 export * from "./BanIcon";
 export * from "./DownloadIcon";
 export * from "./CheckIcon";
+export * from "./ListChecksIcon";
