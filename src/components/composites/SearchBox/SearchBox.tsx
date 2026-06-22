@@ -49,6 +49,19 @@ type LocationInputProps = {
 const DEBOUNCE_MS = 500;
 const MIN_QUERY_LENGTH = 2;
 
+function isValidSeatValue(value: string, maxSeats: number) {
+    if (value === "") return true;
+    if (!/^\d+$/.test(value)) return false;
+
+    const numericValue = Number(value);
+    return numericValue >= 1 && numericValue <= maxSeats;
+}
+
+function getInitialSeatValue(initialSeats: number, maxSeats: number) {
+    if (initialSeats < 1 || initialSeats > maxSeats) return 1;
+    return initialSeats;
+}
+
 function LocationInput({
     placeholder,
     selected,
@@ -209,7 +222,27 @@ export function SearchBox({
     const [fromCity, setFromCity] = useState<SearchBoxCityOption | null>(null);
     const [toCity, setToCity] = useState<SearchBoxCityOption | null>(null);
     const [date, setDate] = useState<Date | undefined>();
-    const [seats, setSeats] = useState(initialSeats);
+    const initialSeatValue = getInitialSeatValue(initialSeats, maxSeats);
+    const [seats, setSeats] = useState(initialSeatValue);
+    const [seatInputValue, setSeatInputValue] = useState(
+        String(initialSeatValue)
+    );
+
+    function handleSeatInputChange(value: string) {
+        if (!isValidSeatValue(value, maxSeats)) return;
+
+        setSeatInputValue(value);
+
+        if (value !== "") {
+            setSeats(Number(value));
+        }
+    }
+
+    function restoreSeatInputValue() {
+        if (seatInputValue === "") {
+            setSeatInputValue(String(seats));
+        }
+    }
 
     return (
         <div className="flex flex-col bg-card border border-border rounded-3xl p-2 w-full max-w-160">
@@ -247,12 +280,12 @@ export function SearchBox({
                         type="number"
                         min={1}
                         max={maxSeats}
-                        value={String(seats)}
-                        onChange={(e) => {
-                            const v = parseInt(e.target.value, 10);
-                            if (!isNaN(v))
-                                setSeats(Math.max(1, Math.min(maxSeats, v)));
-                        }}
+                        value={seatInputValue}
+                        onChange={(e) =>
+                            handleSeatInputChange(e.target.value)
+                        }
+                        onFocus={(e) => e.currentTarget.select()}
+                        onBlur={restoreSeatInputValue}
                         className="w-16"
                     />
                 </div>
