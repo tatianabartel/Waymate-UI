@@ -12,9 +12,9 @@ export function SearchInput({
     placeholder = "Search…",
 }: SearchInputProps) {
     return (
-        <div className="flex items-center gap-2 border border-(--color-border) rounded-xl py-2 px-3 bg-(--color-card) transition-[border-color] duration-200 focus-within:border-(--color-primary)">
+        <div className="flex items-center gap-2 border border-border rounded-xl py-2 px-3 bg-card transition-[border-color] duration-200 focus-within:border-primary">
             <svg
-                className="text-(--color-text-secondary) shrink-0"
+                className="text-text-secondary shrink-0"
                 width="16"
                 height="16"
                 viewBox="0 0 24 24"
@@ -32,7 +32,7 @@ export function SearchInput({
                 <path d="m21 21-4.35-4.35" />
             </svg>
             <input
-                className="flex-1 border-0 outline-none bg-transparent text-sm text-(--color-text-primary) placeholder:text-(--color-text-secondary)"
+                className="flex-1 border-0 outline-none bg-transparent text-sm text-text-primary placeholder:text-text-secondary"
                 type="text"
                 placeholder={placeholder}
                 value={value}

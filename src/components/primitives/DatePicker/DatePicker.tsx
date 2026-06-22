@@ -27,24 +27,23 @@ function startOfMonth(date: Date) {
 const dayPickerClassNames = {
     months: "flex flex-col",
     month_caption: "flex items-center justify-between mb-2 px-1",
-    caption_label:
-        "text-[15px] font-semibold text-(--color-text-primary) mx-auto",
+    caption_label: "text-control font-semibold text-text-primary mx-auto",
     nav: "flex items-center gap-1",
     button_previous:
-        "inline-flex items-center justify-center w-7 h-7 rounded-full text-(--color-text-primary) hover:bg-(--color-secondary-hover) transition-colors duration-100 [&_svg]:w-4 [&_svg]:h-4",
+        "inline-flex items-center justify-center w-7 h-7 rounded-full text-text-primary hover:bg-secondary-hover transition-colors duration-100 [&_svg]:w-4 [&_svg]:h-4",
     button_next:
-        "inline-flex items-center justify-center w-7 h-7 rounded-full text-(--color-text-primary) hover:bg-(--color-secondary-hover) transition-colors duration-100 [&_svg]:w-4 [&_svg]:h-4",
+        "inline-flex items-center justify-center w-7 h-7 rounded-full text-text-primary hover:bg-secondary-hover transition-colors duration-100 [&_svg]:w-4 [&_svg]:h-4",
     month_grid: "w-full border-collapse",
     weekdays: "flex",
     weekday:
-        "w-9 h-9 flex items-center justify-center text-[13px] text-(--color-text-secondary) font-normal",
+        "w-9 h-9 flex items-center justify-center text-caption text-text-secondary font-normal",
     week: "flex mt-1",
     day: "relative p-0",
     day_button:
-        "w-9 h-9 flex items-center justify-center rounded-md text-sm text-(--color-text-primary) hover:bg-(--color-secondary-hover) transition-colors duration-100 cursor-pointer",
+        "w-9 h-9 flex items-center justify-center rounded-md text-sm text-text-primary hover:bg-secondary-hover transition-colors duration-100 cursor-pointer",
     selected:
-        "[&>button]:bg-(--color-primary) [&>button]:text-white [&>button]:hover:bg-(--color-primary)",
-    today: "[&>button]:font-bold [&>button]:outline-2 [&>button]:[outline-offset:-2px] [&>button]:outline-(--color-primary)",
+        "[&>button]:bg-primary [&>button]:text-white [&>button]:hover:bg-primary",
+    today: "[&>button]:font-bold [&>button]:outline-2 [&>button]:[outline-offset:-2px] [&>button]:outline-primary",
     disabled:
         "[&>button]:opacity-40 [&>button]:cursor-not-allowed [&>button]:pointer-events-none",
     outside: "[&>button]:opacity-0 [&>button]:pointer-events-none",
@@ -89,7 +88,7 @@ export function DatePicker({
     return (
         <div className="relative w-full">
             {label && (
-                <label className="block text-sm font-medium text-(--color-text-secondary) mb-1.5">
+                <label className="block text-sm font-medium text-text-secondary mb-1.5">
                     {label}
                 </label>
             )}
@@ -104,15 +103,15 @@ export function DatePicker({
                 >
                     <button
                         type="button"
-                        className={`w-full flex items-center justify-between py-3 px-4 bg-(--color-input-bg) border border-(--color-border) rounded-xl cursor-pointer transition-[border-color] duration-150 box-border hover:border-(--color-primary) [&_svg]:w-4 [&_svg]:h-4 [&_svg]:text-(--color-text-secondary) [&_svg]:shrink-0 ${
+                        className={`w-full flex items-center justify-between py-3 px-4 bg-input border border-border rounded-xl cursor-pointer transition-[border-color] duration-150 box-border hover:border-primary [&_svg]:w-4 [&_svg]:h-4 [&_svg]:text-text-secondary [&_svg]:shrink-0 ${
                             disabled ? "opacity-50 cursor-not-allowed" : ""
                         }`}
                     >
                         <span
-                            className={`text-[15px] ${
+                            className={`text-control ${
                                 !selectedDate
-                                    ? "text-(--color-text-secondary)"
-                                    : "text-(--color-text-primary)"
+                                    ? "text-text-secondary"
+                                    : "text-text-primary"
                             }`}
                         >
                             {selectedDate
@@ -125,7 +124,7 @@ export function DatePicker({
 
                 <Popover.Portal>
                     <Popover.Content
-                        className="z-200 bg-(--color-card) border border-(--color-border) rounded-2xl shadow-[0_8px_24px_rgba(0,0,0,0.1)] p-2"
+                        className="z-200 bg-card border border-border rounded-2xl shadow-dropdown p-2"
                         sideOffset={8}
                         align="end"
                         avoidCollisions

@@ -1,11 +1,90 @@
 @import "./tokens.css";
 @import "tailwindcss";
 
-@theme {
+@theme inline {
     --breakpoint-600: 37.5rem;
     --breakpoint-900: 56.25rem;
-}
 
+    --color-background: var(--wm-color-bg);
+    --color-card: var(--wm-color-card);
+    --color-text-primary: var(--wm-color-text-primary);
+    --color-text-secondary: var(--wm-color-text-secondary);
+    --color-border: var(--wm-color-border);
+    --color-primary: var(--wm-color-primary);
+    --color-primary-hover: var(--wm-color-primary-hover);
+    --color-primary-soft: color-mix(
+        in srgb,
+        var(--wm-color-primary) 8%,
+        transparent
+    );
+    --color-secondary: var(--wm-color-secondary);
+    --color-secondary-hover: var(--wm-color-secondary-hover);
+    --color-input: var(--wm-color-input-bg);
+    --color-button: var(--wm-color-button);
+    --color-button-hover: var(--wm-color-button-hover);
+    --color-dark-green: var(--wm-color-dark-green);
+    --color-dark-green-soft: color-mix(
+        in srgb,
+        var(--wm-color-dark-green) 30%,
+        transparent
+    );
+    --color-light-green: var(--wm-color-light-green);
+    --color-yellow: var(--wm-color-yellow);
+    --color-dark-yellow: var(--wm-color-dark-yellow);
+    --color-red: var(--wm-color-red);
+    --color-rose: var(--wm-color-rose);
+    --color-lila: var(--wm-color-lila);
+    --color-royal-blue: var(--wm-color-royal-blue);
+    --color-warning-border: var(--wm-color-warning-border);
+    --color-warning-bg: var(--wm-color-warning-bg);
+    --color-warning-text: var(--wm-color-warning-text);
+    --color-danger-border: var(--wm-color-danger-border);
+    --color-danger-bg: var(--wm-color-danger-bg);
+    --color-danger-text: var(--wm-color-danger-text);
+    --color-success-border: var(--wm-color-success-border);
+    --color-success-bg: var(--wm-color-success-bg);
+    --color-success-text: var(--wm-color-success-text);
+
+    --text-caption: 13px;
+    --text-caption--line-height: 20px;
+    --text-control: 15px;
+    --text-control--line-height: 22px;
+    --text-subtitle: 22px;
+    --text-subtitle--line-height: 30px;
+    --text-panel-title: 28px;
+    --text-panel-title--line-height: 34px;
+    --text-auth-title: 30px;
+    --text-auth-title--line-height: 38px;
+    --text-title: 32px;
+    --text-title--line-height: 40px;
+    --text-mobile-title: 26px;
+    --text-mobile-title--line-height: 32px;
+
+    --spacing-sidebar: 488px;
+    --spacing-modal: min(580px, calc(100vw - 32px));
+    --spacing-modal-sm: min(480px, calc(100vw - 32px));
+    --spacing-screen-gap: calc(100vw - 32px);
+    --spacing-message: 70%;
+
+    --shadow-hairline: 0 1px 4px rgb(0 0 0 / 0.1);
+    --shadow-control: 0 1px 4px rgb(0 0 0 / 0.12);
+    --shadow-button: 0 2px 6px rgb(0 0 0 / 0.12);
+    --shadow-navbar: 0 2px 8px rgb(0 0 0 / 0.08);
+    --shadow-primary-sm: 0 2px 8px rgb(17 173 50 / 0.25);
+    --shadow-primary: 0 4px 12px rgb(17 173 50 / 0.25);
+    --shadow-icon: 0 4px 12px rgb(0 0 0 / 0.15);
+    --shadow-icon-strong: 0 4px 12px rgb(0 0 0 / 0.25);
+    --shadow-card: 0 6px 18px rgb(16 24 40 / 0.12);
+    --shadow-card-hover: 0 10px 22px rgb(16 24 40 / 0.16);
+    --shadow-dropdown: 0 8px 24px rgb(0 0 0 / 0.1);
+    --shadow-dropdown-strong: 0 8px 24px rgb(0 0 0 / 0.12);
+    --shadow-menu: 0 12px 28px rgb(16 24 40 / 0.16);
+    --shadow-modal: 0 12px 40px rgb(0 0 0 / 0.18);
+    --shadow-modal-strong: 0 20px 60px rgb(0 0 0 / 0.2);
+    --shadow-focus: 0 0 0 4px rgb(17 173 50 / 0.12);
+
+    --drop-shadow-star: 0 1px 2px rgb(0 0 0 / 0.25);
+}
 @layer base {
     body {
         font-family: "Inter", sans-serif;

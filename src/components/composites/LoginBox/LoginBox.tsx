@@ -70,7 +70,7 @@ export function LoginBox({
                         alt="WayMate logo"
                         className="w-[150px] h-[150px] object-contain"
                     />
-                    <h2 className="m-0 text-[30px] leading-[38px] font-semibold text-(--color-text-primary)">
+                    <h2 className="m-0 text-auth-title leading-[38px] font-semibold text-text-primary">
                         {labels?.title ?? "Login to your account"}
                     </h2>
                 </div>
@@ -96,7 +96,7 @@ export function LoginBox({
                             leftIcon={<MailIcon />}
                         />
                         {emailError && (
-                            <p className="m-0 text-sm leading-5 text-(--color-red)">
+                            <p className="m-0 text-sm leading-5 text-red">
                                 {emailError}
                             </p>
                         )}
@@ -120,13 +120,13 @@ export function LoginBox({
                             leftIcon={<LockIcon />}
                         />
                         {passwordError && (
-                            <p className="m-0 text-sm leading-5 text-(--color-red)">
+                            <p className="m-0 text-sm leading-5 text-red">
                                 {passwordError}
                             </p>
                         )}
                     </div>
 
-                    <div className="flex justify-end text-(--color-text-secondary)">
+                    <div className="flex justify-end text-text-secondary">
                         <TextLink
                             variant="muted"
                             onClick={onForgotPasswordClick}
@@ -136,7 +136,7 @@ export function LoginBox({
                     </div>
 
                     {message && (
-                        <p className="m-0 text-sm leading-5 text-(--color-red) text-center">
+                        <p className="m-0 text-sm leading-5 text-red text-center">
                             {message}
                         </p>
                     )}
@@ -167,7 +167,7 @@ export function LoginBox({
                 </Button>
 
                 <div className="flex justify-center items-center gap-1.5 flex-wrap">
-                    <span className="text-sm leading-5 text-(--color-text-secondary)">
+                    <span className="text-sm leading-5 text-text-secondary">
                         {labels?.noAccount ?? "Don't have an account?"}
                     </span>
                     <TextLink onClick={onCreateAccountClick}>

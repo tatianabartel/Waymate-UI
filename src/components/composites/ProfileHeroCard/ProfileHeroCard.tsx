@@ -32,7 +32,7 @@ export function ProfileHeroCard({
     labels,
 }: ProfileHeroCardProps) {
     return (
-        <div className="w-full bg-(--color-card) rounded-[18px] py-7 px-8 shadow-[0_6px_18px_rgba(16,24,40,0.12)] flex items-center justify-between gap-8 box-border max-900:flex-col max-900:items-start max-900:p-5 max-900:gap-4">
+        <div className="w-full bg-card rounded-[18px] py-7 px-8 shadow-card flex items-center justify-between gap-8 box-border max-900:flex-col max-900:items-start max-900:p-5 max-900:gap-4">
             <div className="flex items-center gap-6 min-w-0 max-900:flex-row max-900:items-start max-900:gap-4">
                 <Avatar
                     name={name}
@@ -42,20 +42,20 @@ export function ProfileHeroCard({
 
                 <div className="flex flex-col gap-2.5">
                     <div className="flex flex-col gap-1">
-                        <h1 className="m-0 text-2xl leading-8 font-bold text-(--color-text-primary)">
+                        <h1 className="m-0 text-2xl leading-8 font-bold text-text-primary">
                             {name}
                         </h1>
-                        <p className="m-0 text-base leading-6 text-(--color-text-secondary)">
+                        <p className="m-0 text-base leading-6 text-text-secondary">
                             {email}
                         </p>
                     </div>
 
                     <div className="flex items-center gap-4 flex-wrap">
                         <div className="inline-flex items-center gap-2">
-                            <span className="inline-flex items-center justify-center text-(--color-dark-yellow) [&_svg]:w-[26px] [&_svg]:h-[26px] [&_svg]:fill-current">
+                            <span className="inline-flex items-center justify-center text-dark-yellow [&_svg]:w-[26px] [&_svg]:h-[26px] [&_svg]:fill-current">
                                 <StarIcon />
                             </span>
-                            <span className="text-lg leading-7 font-semibold text-(--color-text-secondary)">
+                            <span className="text-lg leading-7 font-semibold text-text-secondary">
                                 {rating}
                             </span>
                         </div>
@@ -65,7 +65,7 @@ export function ProfileHeroCard({
                         </TextLink>
                     </div>
 
-                    <p className="m-0 text-base leading-6 text-(--color-text-secondary)">
+                    <p className="m-0 text-base leading-6 text-text-secondary">
                         {labels?.memberSince ?? "Member since"} {memberSince}
                     </p>
                 </div>

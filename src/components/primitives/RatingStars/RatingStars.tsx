@@ -30,8 +30,8 @@ function StarSvg({
     return (
         <svg
             viewBox="0 0 24 24"
-            className={`block fill-current drop-shadow-[0_1px_2px_rgba(0,0,0,0.25)] ${sizeClass} ${
-                filled ? "text-(--color-dark-yellow)" : "text-(--color-border)"
+            className={`block fill-current drop-shadow-star ${sizeClass} ${
+                filled ? "text-dark-yellow" : "text-border"
             }`}
             aria-hidden="true"
         >
@@ -77,7 +77,7 @@ export function RatingStars({
                     <button
                         key={index}
                         type="button"
-                        className="inline-flex items-center justify-center p-0 border-0 bg-transparent cursor-pointer group focus-visible:outline-2 focus-visible:outline-(--color-primary) focus-visible:outline-offset-4 focus-visible:rounded-[10px]"
+                        className="inline-flex items-center justify-center p-0 border-0 bg-transparent cursor-pointer group focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-4 focus-visible:rounded-[10px]"
                         onClick={() => onChange?.(starValue)}
                         onMouseEnter={() => setHoverValue(starValue)}
                         onMouseLeave={() => setHoverValue(0)}

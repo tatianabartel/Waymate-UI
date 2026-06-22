@@ -14,7 +14,7 @@ type ProfileDropdownItemProps = {
 };
 
 const itemBase =
-    "w-full min-h-14 px-4.5 border-0 border-t border-(--color-border) bg-transparent text-(--color-text-secondary) cursor-pointer text-left transition-[background,color] duration-200 flex items-center gap-3 hover:bg-(--color-bg) hover:text-(--color-text-primary) first:border-t-0";
+    "w-full min-h-14 px-4.5 border-0 border-t border-border bg-transparent text-text-secondary cursor-pointer text-left transition-[background,color] duration-200 flex items-center gap-3 hover:bg-background hover:text-text-primary first:border-t-0";
 
 function ProfileDropdownItem({
     icon,
@@ -25,13 +25,13 @@ function ProfileDropdownItem({
     return (
         <button
             type="button"
-            className={`${itemBase} ${danger ? "hover:text-(--color-red)" : ""}`}
+            className={`${itemBase} ${danger ? "hover:text-red" : ""}`}
             onClick={onClick}
         >
             <span className="inline-flex items-center justify-center text-inherit [&_svg]:w-5 [&_svg]:h-5">
                 {icon}
             </span>
-            <span className="text-[15px] leading-[22px] font-medium">
+            <span className="text-control leading-[22px] font-medium">
                 {label}
             </span>
         </button>
@@ -71,12 +71,12 @@ export function ProfileDropdown({
     labels,
 }: ProfileDropdownProps) {
     return (
-        <div className="w-80 rounded-[18px] overflow-hidden bg-(--color-card) border border-(--color-border) shadow-[0_12px_28px_rgba(16,24,40,0.16)]">
-            <div className="pt-4.5 pb-3.5 px-5 border-b border-(--color-border)">
-                <p className="m-0 text-base leading-6 font-bold text-(--color-text-primary)">
+        <div className="w-80 rounded-[18px] overflow-hidden bg-card border border-border shadow-menu">
+            <div className="pt-4.5 pb-3.5 px-5 border-b border-border">
+                <p className="m-0 text-base leading-6 font-bold text-text-primary">
                     {name}
                 </p>
-                <p className="mt-1 m-0 text-sm leading-5 text-(--color-text-secondary)">
+                <p className="mt-1 m-0 text-sm leading-5 text-text-secondary">
                     {email}
                 </p>
             </div>

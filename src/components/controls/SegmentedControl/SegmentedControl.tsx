@@ -18,7 +18,7 @@ export function SegmentedControl({
 }: SegmentedControlProps) {
     return (
         <div
-            className="inline-flex items-center gap-1 p-2.5 border border-(--color-border) rounded-full bg-(--color-bg) shadow-[0_1px_4px_rgba(0,0,0,0.12)]"
+            className="inline-flex items-center gap-1 p-2.5 border border-border rounded-full bg-background shadow-control"
             role={role === "tabs" ? "tablist" : "group"}
         >
             {options.map((option) => {
@@ -33,8 +33,8 @@ export function SegmentedControl({
                         aria-pressed={role === "group" ? isActive : undefined}
                         className={`border-0 py-2.5 px-4.5 rounded-full cursor-pointer text-sm leading-none ${
                             isActive
-                                ? "bg-(--color-card) text-(--color-text-primary) shadow-[0_1px_4px_rgba(0,0,0,0.12)]"
-                                : "bg-transparent text-(--color-text-secondary)"
+                                ? "bg-card text-text-primary shadow-control"
+                                : "bg-transparent text-text-secondary"
                         }`}
                         onClick={() => onChange(option.value)}
                     >

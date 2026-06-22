@@ -24,27 +24,27 @@ function formatModel(model: string) {
 export function CarCard({ model, onClick, onDelete }: CarCardProps) {
     return (
         <div
-            className={`w-full min-h-20 py-4 px-[18px] border-0 rounded-2xl bg-(--color-card) shadow-[0_6px_18px_rgba(16,24,40,0.12)] flex items-center gap-4 box-border transition-[transform,box-shadow] duration-200 ${
+            className={`w-full min-h-20 py-4 px-[18px] border-0 rounded-2xl bg-card shadow-card flex items-center gap-4 box-border transition-[transform,box-shadow] duration-200 ${
                 onClick
-                    ? "cursor-pointer hover:-translate-y-0.5 hover:shadow-[0_10px_22px_rgba(16,24,40,0.16)]"
+                    ? "cursor-pointer hover:-translate-y-0.5 hover:shadow-card-hover"
                     : "cursor-default"
             }`}
             onClick={onClick}
             role={onClick ? "button" : undefined}
             tabIndex={onClick ? 0 : undefined}
         >
-            <div className="w-14 h-14 rounded-xl flex items-center justify-center bg-[rgba(22,163,74,0.3)] text-(--color-dark-green) [&_svg]:w-[26px] [&_svg]:h-[26px]">
+            <div className="w-14 h-14 rounded-xl flex items-center justify-center bg-dark-green-soft text-dark-green [&_svg]:w-[26px] [&_svg]:h-[26px]">
                 <CarIcon />
             </div>
 
-            <span className="flex-1 text-xl leading-7 font-bold text-(--color-text-primary)">
+            <span className="flex-1 text-xl leading-7 font-bold text-text-primary">
                 {formatModel(model)}
             </span>
 
             {onDelete && (
                 <button
                     type="button"
-                    className="flex items-center justify-center w-9 h-9 rounded-lg border-0 bg-transparent text-(--color-text-secondary) cursor-pointer transition-[background,color] duration-150 shrink-0 hover:bg-(--color-danger-bg) hover:text-(--color-red)"
+                    className="flex items-center justify-center w-9 h-9 rounded-lg border-0 bg-transparent text-text-secondary cursor-pointer transition-[background,color] duration-150 shrink-0 hover:bg-danger-bg hover:text-red"
                     onClick={(e) => {
                         e.stopPropagation();
                         onDelete();

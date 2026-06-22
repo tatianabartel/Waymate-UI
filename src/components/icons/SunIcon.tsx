@@ -4,7 +4,7 @@ export function SunIcon() {
     return (
         <Sun
             size={20}
-            color="var(--color-dark-yellow)"
+            color="currentColor"
         />
     );
 }

@@ -151,14 +151,14 @@ function LocationInput({
             className="relative"
             ref={ref}
         >
-            <div className="flex items-center gap-3 py-3.5 px-4 [&_svg]:w-4 [&_svg]:h-4 [&_svg]:text-(--color-text-secondary) [&_svg]:shrink-0">
+            <div className="flex items-center gap-3 py-3.5 px-4 [&_svg]:w-4 [&_svg]:h-4 [&_svg]:text-text-secondary [&_svg]:shrink-0">
                 {icon === "dot" ? (
-                    <span className="w-3 h-3 rounded-full border-2 border-(--color-text-secondary) shrink-0" />
+                    <span className="w-3 h-3 rounded-full border-2 border-text-secondary shrink-0" />
                 ) : (
                     <MapPinIcon />
                 )}
                 <input
-                    className="bg-transparent border-0 outline-none text-[15px] text-(--color-text-primary) w-full placeholder:text-(--color-text-secondary)"
+                    className="bg-transparent border-0 outline-none text-control text-text-primary w-full placeholder:text-text-secondary"
                     placeholder={placeholder}
                     value={inputValue}
                     onChange={(e) => handleInputChange(e.target.value)}
@@ -167,21 +167,21 @@ function LocationInput({
                     aria-expanded={open}
                 />
                 {isLoading && (
-                    <span className="w-4 h-4 border-2 border-(--color-border) border-t-(--color-primary) rounded-full shrink-0 animate-spin [animation-duration:0.6s]" />
+                    <span className="w-4 h-4 border-2 border-border border-t-primary rounded-full shrink-0 animate-spin [animation-duration:0.6s]" />
                 )}
             </div>
             {open && suggestions.length > 0 && (
                 <ul
-                    className="absolute top-full left-0 right-0 z-200 bg-(--color-card) border border-(--color-border) rounded-xl shadow-[0_8px_24px_rgba(0,0,0,0.1)] list-none mt-1 p-1.5 overflow-hidden"
+                    className="absolute top-full left-0 right-0 z-200 bg-card border border-border rounded-xl shadow-dropdown list-none mt-1 p-1.5 overflow-hidden"
                     role="listbox"
                 >
                     {suggestions.map((city, idx) => (
                         <li
                             key={city.id}
-                            className={`flex items-center gap-2.5 py-2.5 px-3 text-[15px] text-(--color-text-primary) rounded-lg cursor-pointer transition-[background-color] duration-150 [&_svg]:w-3.5 [&_svg]:h-3.5 [&_svg]:text-(--color-text-secondary) [&_svg]:shrink-0 ${
+                            className={`flex items-center gap-2.5 py-2.5 px-3 text-control text-text-primary rounded-lg cursor-pointer transition-[background-color] duration-150 [&_svg]:w-3.5 [&_svg]:h-3.5 [&_svg]:text-text-secondary [&_svg]:shrink-0 ${
                                 activeIndex === idx
-                                    ? "bg-(--color-secondary-hover)"
-                                    : "hover:bg-(--color-secondary-hover)"
+                                    ? "bg-secondary-hover"
+                                    : "hover:bg-secondary-hover"
                             }`}
                             role="option"
                             aria-selected={activeIndex === idx}
@@ -212,7 +212,7 @@ export function SearchBox({
     const [seats, setSeats] = useState(initialSeats);
 
     return (
-        <div className="flex flex-col bg-(--color-card) border border-(--color-border) rounded-3xl p-2 w-full max-w-160">
+        <div className="flex flex-col bg-card border border-border rounded-3xl p-2 w-full max-w-160">
             <LocationInput
                 placeholder={labels?.from ?? "Pickup location"}
                 selected={fromCity}
@@ -220,7 +220,7 @@ export function SearchBox({
                 onSearchCities={onSearchCities}
                 icon="dot"
             />
-            <div className="h-px bg-(--color-border) mx-4" />
+            <div className="h-px bg-border mx-4" />
             <LocationInput
                 placeholder={labels?.to ?? "Dropoff location"}
                 selected={toCity}
@@ -228,7 +228,7 @@ export function SearchBox({
                 onSearchCities={onSearchCities}
                 icon="pin"
             />
-            <div className="h-px bg-(--color-border) mx-4" />
+            <div className="h-px bg-border mx-4" />
             <div className="flex items-center gap-2 py-1 px-2">
                 <div className="flex-1">
                     <DatePicker
@@ -239,8 +239,8 @@ export function SearchBox({
                         disablePastDates
                     />
                 </div>
-                <div className="flex items-center gap-2 border-l border-(--color-border) pl-3 shrink-0">
-                    <span className="text-xs text-(--color-text-secondary) whitespace-nowrap">
+                <div className="flex items-center gap-2 border-l border-border pl-3 shrink-0">
+                    <span className="text-xs text-text-secondary whitespace-nowrap">
                         {labels?.seats ?? "Seats"}
                     </span>
                     <Input
