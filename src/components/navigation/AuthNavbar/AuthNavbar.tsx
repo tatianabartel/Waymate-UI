@@ -1,10 +1,11 @@
-import { useEffect, useRef, useState } from "react";
+﻿import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 import { NavButton } from "../../controls/NavButton";
 import { IconButton } from "../../primitives/IconButton";
 import {
     LanguageSwitcher,
     type Language,
 } from "../../controls/LanguageSwitcher";
+import { ChevronDownIcon } from "../../icons/ChevronDownIcon";
 import { MoonIcon } from "../../icons/MoonIcon";
 import { SunIcon } from "../../icons/SunIcon";
 import logoLight from "../../../assets/logo_light_mode.png";
@@ -36,133 +37,75 @@ export function AuthNavbar({
     onLogoClick,
     labels,
 }: AuthNavbarProps) {
-    const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-    const menuRef = useRef<HTMLDivElement>(null);
-
     const logoSrc = theme === "dark" ? logoDark : logoLight;
     const themeIcon = theme === "dark" ? <SunIcon /> : <MoonIcon />;
     const themeLabel =
         theme === "dark" ? "Switch to light mode" : "Switch to dark mode";
     const hasAuthButtons = onLogin !== undefined || onRegister !== undefined;
 
-    useEffect(() => {
-        function handleClickOutside(e: MouseEvent) {
-            if (
-                menuRef.current &&
-                !menuRef.current.contains(e.target as Node)
-            ) {
-                setIsMobileMenuOpen(false);
-            }
-        }
-        function handleEscape(e: KeyboardEvent) {
-            if (e.key === "Escape") setIsMobileMenuOpen(false);
-        }
-        document.addEventListener("mousedown", handleClickOutside);
-        document.addEventListener("keydown", handleEscape);
-        return () => {
-            document.removeEventListener("mousedown", handleClickOutside);
-            document.removeEventListener("keydown", handleEscape);
-        };
-    }, []);
-
     const logoImg = (
         <img
             src={logoSrc}
             alt="WayMate logo"
-            className="w-24 h-auto object-contain block shrink-0"
+            className={`w-24 h-auto object-contain block shrink-0 ${onLogoClick ? "cursor-pointer" : "cursor-default"}`}
             onClick={onLogoClick}
-            style={{ cursor: onLogoClick ? "pointer" : "default" }}
         />
     );
 
-    const hamburger = (
-        <button
-            type="button"
-            className="bg-card border border-border rounded-[10px] w-10 h-10 cursor-pointer flex flex-col items-center justify-center gap-1.25 p-0 shadow-hairline [&_span]:block [&_span]:w-4.5 [&_span]:h-0.5 [&_span]:bg-text-primary [&_span]:rounded-sm"
-            onClick={() => setIsMobileMenuOpen((c) => !c)}
-            aria-label="Open menu"
-            aria-expanded={isMobileMenuOpen}
-        >
-            <span />
-            <span />
-            <span />
-        </button>
+    const authButtons = hasAuthButtons ? (
+        <div className="flex items-center gap-2 shrink-0">
+            <NavButton onClick={onLogin}>{labels?.login ?? "Log in"}</NavButton>
+            <NavButton
+                active
+                onClick={onRegister}
+            >
+                {labels?.register ?? "Register"}
+            </NavButton>
+        </div>
+    ) : null;
+
+    const settingsDropdown = (
+        <DropdownMenu.Root>
+            <DropdownMenu.Trigger
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-card text-text-secondary shadow-button hover:bg-border icon-svg:w-4 icon-svg:h-4"
+                aria-label="Open settings menu"
+            >
+                <ChevronDownIcon />
+            </DropdownMenu.Trigger>
+            <DropdownMenu.Portal>
+                <DropdownMenu.Content
+                    className="z-200 rounded-2xl border border-border bg-card p-3 shadow-dropdown-strong"
+                    sideOffset={12}
+                    align="end"
+                    data-theme={theme}
+                >
+                    <div className="flex items-center gap-3">
+                        <div className="rounded-full bg-card shadow-button">
+                            <LanguageSwitcher
+                                value={language}
+                                onChange={onLanguageChange}
+                            />
+                        </div>
+                        <IconButton
+                            ariaLabel={themeLabel}
+                            icon={themeIcon}
+                            variant="default"
+                            onClick={onThemeToggle}
+                        />
+                    </div>
+                </DropdownMenu.Content>
+            </DropdownMenu.Portal>
+        </DropdownMenu.Root>
     );
 
     return (
         <header className="w-full border-b border-border bg-background">
-            {/* Desktop */}
-            <div className="min-h-18 py-3 px-6 flex items-center justify-between max-md:hidden">
+            <div className="min-h-18 px-4 py-2.5 flex items-center justify-between gap-3 sm:px-6">
                 {logoImg}
-                <div className="flex items-center gap-12">
-                    <LanguageSwitcher
-                        value={language}
-                        onChange={onLanguageChange}
-                    />
-                    <IconButton
-                        ariaLabel={themeLabel}
-                        icon={themeIcon}
-                        variant="default"
-                        onClick={onThemeToggle}
-                    />
-                    {hasAuthButtons && (
-                        <div className="flex items-center gap-2">
-                            <NavButton onClick={onLogin}>
-                                {labels?.login ?? "Log in"}
-                            </NavButton>
-                            <NavButton
-                                active
-                                onClick={onRegister}
-                            >
-                                {labels?.register ?? "Register"}
-                            </NavButton>
-                        </div>
-                    )}
+                <div className="flex items-center gap-3 min-w-0">
+                    {authButtons}
+                    {settingsDropdown}
                 </div>
-            </div>
-
-            {/* Mobile */}
-            <div
-                className="hidden max-md:flex flex-col"
-                ref={menuRef}
-            >
-                <div className="flex items-center justify-between py-2.5 px-4">
-                    {logoImg}
-                    {hamburger}
-                </div>
-
-                {isMobileMenuOpen && (
-                    <div className="border-t border-border py-3 px-4 flex flex-col gap-3 bg-background">
-                        <div className="flex items-center gap-2.5">
-                            <IconButton
-                                ariaLabel={themeLabel}
-                                icon={themeIcon}
-                                variant="default"
-                                onClick={onThemeToggle}
-                            />
-                            <div className="shrink-0">
-                                <LanguageSwitcher
-                                    value={language}
-                                    onChange={onLanguageChange}
-                                />
-                            </div>
-                        </div>
-                    </div>
-                )}
-
-                {hasAuthButtons && (
-                    <div className="flex items-center justify-end gap-2 py-2 px-4 pb-2.5 border-t border-border">
-                        <NavButton onClick={onLogin}>
-                            {labels?.login ?? "Log in"}
-                        </NavButton>
-                        <NavButton
-                            active
-                            onClick={onRegister}
-                        >
-                            {labels?.register ?? "Register"}
-                        </NavButton>
-                    </div>
-                )}
             </div>
         </header>
     );
