@@ -24,12 +24,12 @@ export function Textarea({
     return (
         <div className="flex flex-col gap-2 w-full">
             {label && (
-                <label className="text-sm font-bold text-(--color-text-primary)">
+                <label className="text-sm font-bold text-text-primary">
                     {label}
                 </label>
             )}
             <textarea
-                className="w-full p-3 border border-(--color-border) rounded-xl bg-(--color-input-bg) text-(--color-text-primary) text-sm leading-6 resize-y outline-none transition-[border-color,box-shadow] duration-200 placeholder:text-(--color-text-secondary) focus:border-(--color-primary) focus:shadow-[0_0_0_4px_rgba(17,173,50,0.12)] disabled:bg-(--color-bg) disabled:cursor-not-allowed box-border"
+                className="w-full p-3 border border-border rounded-xl bg-input text-text-primary text-sm leading-6 resize-y outline-none transition-[border-color,box-shadow] duration-200 placeholder:text-text-secondary focus:border-primary focus:shadow-focus disabled:bg-background disabled:cursor-not-allowed box-border"
                 name={name}
                 placeholder={placeholder}
                 value={value}

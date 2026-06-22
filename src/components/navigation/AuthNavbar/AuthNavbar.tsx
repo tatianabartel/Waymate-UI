@@ -78,7 +78,7 @@ export function AuthNavbar({
     const hamburger = (
         <button
             type="button"
-            className="bg-(--color-card) border border-(--color-border) rounded-[10px] w-10 h-10 cursor-pointer flex flex-col items-center justify-center gap-1.25 p-0 shadow-[0_1px_4px_rgba(0,0,0,0.1)] [&_span]:block [&_span]:w-4.5 [&_span]:h-0.5 [&_span]:bg-(--color-text-primary) [&_span]:rounded-sm"
+            className="bg-card border border-border rounded-[10px] w-10 h-10 cursor-pointer flex flex-col items-center justify-center gap-1.25 p-0 shadow-hairline [&_span]:block [&_span]:w-4.5 [&_span]:h-0.5 [&_span]:bg-text-primary [&_span]:rounded-sm"
             onClick={() => setIsMobileMenuOpen((c) => !c)}
             aria-label="Open menu"
             aria-expanded={isMobileMenuOpen}
@@ -90,7 +90,7 @@ export function AuthNavbar({
     );
 
     return (
-        <header className="w-full border-b border-(--color-border) bg-(--color-bg)">
+        <header className="w-full border-b border-border bg-background">
             {/* Desktop */}
             <div className="min-h-18 py-3 px-6 flex items-center justify-between max-md:hidden">
                 {logoImg}
@@ -132,7 +132,7 @@ export function AuthNavbar({
                 </div>
 
                 {isMobileMenuOpen && (
-                    <div className="border-t border-(--color-border) py-3 px-4 flex flex-col gap-3 bg-(--color-bg)">
+                    <div className="border-t border-border py-3 px-4 flex flex-col gap-3 bg-background">
                         <div className="flex items-center gap-2.5">
                             <IconButton
                                 ariaLabel={themeLabel}
@@ -151,7 +151,7 @@ export function AuthNavbar({
                 )}
 
                 {hasAuthButtons && (
-                    <div className="flex items-center justify-end gap-2 py-2 px-4 pb-2.5 border-t border-(--color-border)">
+                    <div className="flex items-center justify-end gap-2 py-2 px-4 pb-2.5 border-t border-border">
                         <NavButton onClick={onLogin}>
                             {labels?.login ?? "Log in"}
                         </NavButton>

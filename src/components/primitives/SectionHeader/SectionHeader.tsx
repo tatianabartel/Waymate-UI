@@ -15,7 +15,7 @@ export function SectionHeader({
         <div
             className={`flex items-center justify-between gap-4 w-full ${className}`.trim()}
         >
-            <h2 className="m-0 text-(--color-text-primary) text-2xl font-semibold leading-[1.3]">
+            <h2 className="m-0 text-text-primary text-2xl font-semibold leading-[1.3]">
                 {title}
             </h2>
             {action && (

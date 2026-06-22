@@ -22,17 +22,16 @@ const base =
     "inline-flex items-center justify-center gap-2 text-sm font-semibold cursor-pointer transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.97]";
 
 const variants: Record<Variant, string> = {
-    primary:
-        "py-3 px-4 rounded-xl bg-(--color-primary) text-(--color-card) hover:bg-(--color-primary-hover)",
+    primary: "py-3 px-4 rounded-xl bg-primary text-card hover:bg-primary-hover",
     secondary:
-        "py-3 px-4 rounded-xl border border-(--color-border) bg-(--color-secondary) text-(--color-text-secondary) hover:bg-(--color-border)",
-    red: "py-3 px-4 rounded-xl border border-(--color-red) bg-(--color-secondary) text-(--color-red) hover:bg-(--color-border)",
-    black: "py-3 px-4 rounded-xl bg-(--color-button) text-white hover:bg-(--color-button-hover)",
+        "py-3 px-4 rounded-xl border border-border bg-secondary text-text-secondary hover:bg-border",
+    red: "py-3 px-4 rounded-xl border border-red bg-secondary text-red hover:bg-border",
+    black: "py-3 px-4 rounded-xl bg-button text-white hover:bg-button-hover",
     outline:
-        "py-3 px-4 rounded-xl border border-(--color-border) bg-transparent text-(--color-text-secondary) hover:bg-(--color-border)",
-    ghost: "py-3 px-4 rounded-xl bg-transparent text-(--color-text-secondary) hover:bg-(--color-border)",
+        "py-3 px-4 rounded-xl border border-border bg-transparent text-text-secondary hover:bg-border",
+    ghost: "py-3 px-4 rounded-xl bg-transparent text-text-secondary hover:bg-border",
     outlineSuccess:
-        "py-2.5 px-5 rounded-full border-[1.5px] border-(--color-primary) bg-transparent text-(--color-primary) hover:bg-[color-mix(in_srgb,var(--color-primary)_8%,transparent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-primary)",
+        "py-2.5 px-5 rounded-full border-[1.5px] border-primary bg-transparent text-primary hover:bg-primary-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
     unstyled: "",
 };
 

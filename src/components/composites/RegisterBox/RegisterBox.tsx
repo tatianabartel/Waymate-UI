@@ -72,7 +72,7 @@ export function RegisterBox({
                         alt="WayMate logo"
                         className="w-[150px] h-[150px] object-contain"
                     />
-                    <h2 className="m-0 text-[28px] leading-[34px] font-bold text-(--color-text-primary)">
+                    <h2 className="m-0 text-panel-title leading-[34px] font-bold text-text-primary">
                         {labels?.title ?? "Create account"}
                     </h2>
                 </div>
@@ -95,7 +95,7 @@ export function RegisterBox({
                             leftIcon={<MailIcon />}
                         />
                         {emailError && (
-                            <p className="m-0 text-sm leading-5 text-(--color-red)">
+                            <p className="m-0 text-sm leading-5 text-red">
                                 {emailError}
                             </p>
                         )}
@@ -115,7 +115,7 @@ export function RegisterBox({
                             leftIcon={<LockIcon />}
                         />
                         {passwordError && (
-                            <p className="m-0 text-sm leading-5 text-(--color-red)">
+                            <p className="m-0 text-sm leading-5 text-red">
                                 {passwordError}
                             </p>
                         )}
@@ -137,14 +137,14 @@ export function RegisterBox({
                             leftIcon={<LockIcon />}
                         />
                         {confirmPasswordError && (
-                            <p className="m-0 text-sm leading-5 text-(--color-red)">
+                            <p className="m-0 text-sm leading-5 text-red">
                                 {confirmPasswordError}
                             </p>
                         )}
                     </div>
 
                     {message && (
-                        <p className="m-0 text-sm leading-5 text-(--color-red) text-center">
+                        <p className="m-0 text-sm leading-5 text-red text-center">
                             {message}
                         </p>
                     )}
@@ -176,7 +176,7 @@ export function RegisterBox({
                 </Button>
 
                 <div className="flex items-center justify-center gap-1 text-center">
-                    <span className="text-sm leading-5 text-(--color-text-secondary)">
+                    <span className="text-sm leading-5 text-text-secondary">
                         {labels?.alreadyHaveAccount ??
                             "Already have an account?"}
                     </span>

@@ -32,7 +32,7 @@ export function RatePassengerCard({
     const disabled = isLocked || isSubmitting;
 
     return (
-        <div className="py-5 px-6 bg-(--color-card) border border-(--color-border) rounded-2xl max-600:p-4">
+        <div className="py-5 px-6 bg-card border border-border rounded-2xl max-600:p-4">
             <div className="flex items-start gap-4 max-600:flex-col">
                 <Avatar
                     name={name}
@@ -40,7 +40,7 @@ export function RatePassengerCard({
                 />
                 <div className="flex flex-col gap-3 flex-1">
                     <div className="flex justify-between items-center max-600:flex-wrap max-600:gap-2">
-                        <span className="text-base font-semibold text-(--color-text-primary)">
+                        <span className="text-base font-semibold text-text-primary">
                             {name}
                         </span>
                         <RatingStars
@@ -75,7 +75,7 @@ export function RatePassengerCard({
                         </div>
                     )}
                     {isLocked && (
-                        <p className="m-0 text-sm text-(--color-text-secondary)">
+                        <p className="m-0 text-sm text-text-secondary">
                             {labels?.alreadyReviewed ?? "Rating submitted"}
                         </p>
                     )}

@@ -12,9 +12,8 @@ const base =
     "bg-transparent border-0 p-0 text-sm font-semibold cursor-pointer no-underline transition-colors duration-200";
 
 const variants = {
-    primary:
-        "text-(--color-primary) hover:text-(--color-primary-hover) hover:underline",
-    muted: "text-(--color-text-secondary) hover:text-(--color-text-primary) hover:underline",
+    primary: "text-primary hover:text-primary-hover hover:underline",
+    muted: "text-text-secondary hover:text-text-primary hover:underline",
 };
 
 export function TextLink({

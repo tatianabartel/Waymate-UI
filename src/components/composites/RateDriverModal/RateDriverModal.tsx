@@ -54,9 +54,9 @@ export function RateDriverModal({
             onClose={() => onOpenChange(false)}
             theme={theme}
         >
-            <div className="w-[min(580px,calc(100vw-32px))] py-10 pb-9 px-12 max-sm:py-7 max-sm:px-5 max-sm:pb-6 border border-(--color-border) rounded-3xl max-sm:rounded-[20px] bg-(--color-card) shadow-[0_12px_40px_rgba(0,0,0,0.18)]">
+            <div className="w-modal py-10 pb-9 px-12 max-sm:py-7 max-sm:px-5 max-sm:pb-6 border border-border rounded-3xl max-sm:rounded-[20px] bg-card shadow-modal">
                 <div className="mb-6 text-center">
-                    <h2 className="text-[32px] max-sm:text-[26px] font-bold leading-[1.2] text-(--color-text-primary)">
+                    <h2 className="text-title max-sm:text-mobile-title font-bold leading-[1.2] text-text-primary">
                         {resolvedTitle}
                     </h2>
                 </div>
@@ -72,7 +72,7 @@ export function RateDriverModal({
                     </div>
 
                     <textarea
-                        className="w-full min-h-28 py-[18px] px-5 border border-(--color-border) rounded-[18px] bg-(--color-input-bg) text-(--color-text-primary) text-base leading-6 resize-none box-border placeholder:text-(--color-text-secondary) outline-none focus:border-(--color-primary)"
+                        className="w-full min-h-28 py-[18px] px-5 border border-border rounded-[18px] bg-input text-text-primary text-base leading-6 resize-none box-border placeholder:text-text-secondary outline-none focus:border-primary"
                         placeholder={placeholder}
                         value={review}
                         onChange={(event) => setReview(event.target.value)}

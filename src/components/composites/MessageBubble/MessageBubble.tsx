@@ -16,10 +16,10 @@ export function MessageBubble({
             className={`flex w-full ${isOutgoing ? "justify-end" : "justify-start"}`}
         >
             <div
-                className={`max-w-[70%] px-3.5 py-3 rounded-[18px] flex flex-col gap-2 box-border ${
+                className={`max-w-message px-3.5 py-3 rounded-[18px] flex flex-col gap-2 box-border ${
                     isOutgoing
-                        ? "bg-(--color-primary) text-(--color-secondary) rounded-tr-[6px]"
-                        : "bg-(--color-card) border border-(--color-border) text-(--color-text-primary) rounded-tl-[6px]"
+                        ? "bg-primary text-secondary rounded-tr-[6px]"
+                        : "bg-card border border-border text-text-primary rounded-tl-[6px]"
                 }`}
             >
                 <p className="m-0 text-sm leading-[22px] break-words">
