@@ -8,6 +8,8 @@ export type SegmentedControlProps = {
     value: string;
     onChange: (value: string) => void;
     role?: "tabs" | "group";
+    size?: "md" | "sm";
+    className?: string;
 };
 
 export function SegmentedControl({
@@ -15,10 +17,14 @@ export function SegmentedControl({
     value,
     onChange,
     role = "group",
+    size = "md",
+    className,
 }: SegmentedControlProps) {
+    const isSmall = size === "sm";
+
     return (
         <div
-            className="inline-flex items-center gap-1 p-2.5 border border-border rounded-full bg-background shadow-control"
+            className={`inline-flex items-center gap-1 border border-border rounded-full bg-background shadow-control ${isSmall ? "p-1" : "p-2.5"}${className ? ` ${className}` : ""}`}
             role={role === "tabs" ? "tablist" : "group"}
         >
             {options.map((option) => {
@@ -31,7 +37,11 @@ export function SegmentedControl({
                         role={role === "tabs" ? "tab" : undefined}
                         aria-selected={role === "tabs" ? isActive : undefined}
                         aria-pressed={role === "group" ? isActive : undefined}
-                        className={`border-0 py-2.5 px-4.5 rounded-full cursor-pointer text-sm leading-none ${
+                        className={`border-0 rounded-full cursor-pointer leading-none ${
+                            isSmall
+                                ? "py-2 px-3 text-xs font-semibold"
+                                : "py-2.5 px-4.5 text-sm"
+                        } ${
                             isActive
                                 ? "bg-card text-text-primary shadow-control"
                                 : "bg-transparent text-text-secondary"
