@@ -3,7 +3,6 @@ import { UserIcon } from "../../icons/UserIcon";
 import { ListIcon } from "../../icons/ListIcon";
 import { MessageCircleIcon } from "../../icons/MessageCircleIcon";
 import { StarIcon } from "../../icons/StarIcon";
-import { SettingsIcon } from "../../icons/SettingsIcon";
 import { LogOutIcon } from "../../icons/LogOutIcon";
 
 type ProfileDropdownItemProps = {
@@ -43,7 +42,6 @@ export type ProfileDropdownLabels = {
     myRides?: string;
     messages?: string;
     ratings?: string;
-    settings?: string;
     logout?: string;
 };
 
@@ -54,7 +52,6 @@ export type ProfileDropdownProps = {
     onMyRidesClick?: () => void;
     onMessagesClick?: () => void;
     onRatingsClick?: () => void;
-    onSettingsClick?: () => void;
     onLogoutClick?: () => void;
     labels?: ProfileDropdownLabels;
 };
@@ -66,7 +63,6 @@ export function ProfileDropdown({
     onMyRidesClick,
     onMessagesClick,
     onRatingsClick,
-    onSettingsClick,
     onLogoutClick,
     labels,
 }: ProfileDropdownProps) {
@@ -101,11 +97,6 @@ export function ProfileDropdown({
                     icon={<StarIcon />}
                     label={labels?.ratings ?? "Ratings"}
                     onClick={onRatingsClick}
-                />
-                <ProfileDropdownItem
-                    icon={<SettingsIcon />}
-                    label={labels?.settings ?? "Settings"}
-                    onClick={onSettingsClick}
                 />
                 <ProfileDropdownItem
                     icon={<LogOutIcon />}

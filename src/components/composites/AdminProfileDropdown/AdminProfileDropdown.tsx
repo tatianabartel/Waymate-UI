@@ -1,15 +1,12 @@
-import { SettingsIcon } from "../../icons/SettingsIcon";
 import { LogOutIcon } from "../../icons/LogOutIcon";
 
 export type AdminProfileDropdownLabels = {
-    settings?: string;
     logout?: string;
 };
 
 export type AdminProfileDropdownProps = {
     name: string;
     email: string;
-    onSettingsClick?: () => void;
     onLogoutClick?: () => void;
     labels?: AdminProfileDropdownLabels;
 };
@@ -47,7 +44,6 @@ function Item({
 export function AdminProfileDropdown({
     name,
     email,
-    onSettingsClick,
     onLogoutClick,
     labels,
 }: AdminProfileDropdownProps) {
@@ -62,11 +58,6 @@ export function AdminProfileDropdown({
                 </p>
             </div>
             <div className="flex flex-col">
-                <Item
-                    icon={<SettingsIcon />}
-                    label={labels?.settings ?? "Settings"}
-                    onClick={onSettingsClick}
-                />
                 <Item
                     icon={<LogOutIcon />}
                     label={labels?.logout ?? "Logout"}
