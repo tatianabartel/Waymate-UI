@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import * as Popover from "@radix-ui/react-popover";
 import { DayPicker } from "react-day-picker";
 import { format } from "date-fns";
@@ -16,12 +16,24 @@ export type DatePickerProps = {
     disablePastDates?: boolean;
 };
 
+type Theme = "light" | "dark";
+
 function startOfDay(date: Date) {
     return new Date(date.getFullYear(), date.getMonth(), date.getDate());
 }
 
 function startOfMonth(date: Date) {
     return new Date(date.getFullYear(), date.getMonth(), 1);
+}
+
+function getElementTheme(element: HTMLElement | null): Theme | undefined {
+    const themeSource =
+        element?.closest<HTMLElement>("[data-theme]") ??
+        document.documentElement ??
+        document.body;
+    const theme = themeSource?.dataset.theme;
+
+    return theme === "light" || theme === "dark" ? theme : undefined;
 }
 
 const dayPickerClassNames = {
@@ -65,6 +77,8 @@ export function DatePicker({
     const currentMonth = startOfMonth(currentDay);
     const [open, setOpen] = useState(false);
     const [visibleMonth, setVisibleMonth] = useState(() => currentMonth);
+    const [theme, setTheme] = useState<Theme>();
+    const wrapperRef = useRef<HTMLDivElement>(null);
 
     const isPastDate = (date: Date) =>
         disablePastDates && startOfDay(date).getTime() < currentDayTime;
@@ -81,12 +95,18 @@ export function DatePicker({
     }, [value, disablePastDates, currentDayTime]);
 
     function handleOpenChange(isOpen: boolean) {
-        if (isOpen) setVisibleMonth(currentMonth);
+        if (isOpen) {
+            setVisibleMonth(currentMonth);
+            setTheme(getElementTheme(wrapperRef.current));
+        }
         setOpen(isOpen);
     }
 
     return (
-        <div className="relative w-full">
+        <div
+            ref={wrapperRef}
+            className="relative w-full"
+        >
             {label && (
                 <label className="block text-sm font-medium text-text-secondary mb-1.5">
                     {label}
@@ -125,6 +145,7 @@ export function DatePicker({
                 <Popover.Portal>
                     <Popover.Content
                         className="z-200 bg-card border border-border rounded-2xl shadow-dropdown p-2"
+                        data-theme={theme}
                         sideOffset={8}
                         align="end"
                         avoidCollisions

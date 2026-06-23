@@ -1,6 +1,7 @@
 import "./styles/index.css";
 export * from "./components/primitives/Button";
 export * from "./components/controls/SegmentedControl";
+export * from "./components/controls/BottomTabBar";
 export * from "./components/primitives/IconButton";
 export * from "./components/primitives/Card";
 export * from "./components/primitives/Input";
